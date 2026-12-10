@@ -1,0 +1,346 @@
+{% extends "base.html" %}
+
+{% block title %}How Pingpal Fixes Issues - Demo{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-lg-10 mx-auto">
+            <div class="text-center mb-5">
+                <h1 class="mb-3" style="color: #ffffff;">How Pingpal Fixes Your IT Issues</h1>
+                <p class="lead text-muted">See how Pingpal automatically diagnoses and fixes common IT problems</p>
+                <a href="{{ url_for('chat') }}" class="btn btn-primary btn-lg mt-3">
+                    <i class="fas fa-rocket me-2"></i>Try the Chatbot
+                </a>
+            </div>
+
+            {% set issue_type = request.args.get('issue', 'slow-computer') %}
+            
+            {% if issue_type == 'slow-computer' %}
+            <!-- Slow Computer Demo -->
+            <div class="card mb-4" style="background: #252526; border: 1px solid #3c3c3c;">
+                <div class="card-header" style="background: #2d2d30; border-bottom: 1px solid #3c3c3c;">
+                    <h3 class="mb-0" style="color: #4ec9b0;">
+                        <i class="fas fa-tachometer-alt me-2"></i>Issue: Computer is Slow
+                    </h3>
+                </div>
+                <div class="card-body" style="color: #cccccc;">
+                    <div class="mb-4">
+                        <h5 style="color: #ffffff;">What You Say:</h5>
+                        <div class="alert alert-info" style="background: #1e3a5f; border: 1px solid #4ec9b0; color: #ffffff;">
+                            <i class="fas fa-user me-2"></i>"My computer is really slow"
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <h5 style="color: #ffffff;">What Pingpal Does:</h5>
+                        <ol>
+                            <li class="mb-2"><strong>Diagnoses the Problem:</strong>
+                                <ul>
+                                    <li>Checks CPU usage and processes</li>
+                                    <li>Analyzes memory consumption</li>
+                                    <li>Identifies startup programs</li>
+                                    <li>Scans for resource-heavy applications</li>
+                                </ul>
+                            </li>
+                            <li class="mb-2"><strong>Automatically Fixes:</strong>
+                                <ul>
+                                    <li>Kills unnecessary background processes</li>
+                                    <li>Clears system cache and temporary files</li>
+                                    <li>Optimizes memory usage</li>
+                                    <li>Disables unnecessary startup programs</li>
+                                </ul>
+                            </li>
+                            <li class="mb-2"><strong>Reports Results:</strong>
+                                <ul>
+                                    <li>Shows what was fixed</li>
+                                    <li>Displays performance improvements</li>
+                                    <li>Provides recommendations for future</li>
+                                </ul>
+                            </li>
+                        </ol>
+                    </div>
+
+                    <div class="alert alert-success" style="background: #1e3a5f; border: 1px solid #28a745; color: #ffffff;">
+                        <i class="fas fa-check-circle me-2"></i><strong>Result:</strong> Your computer runs faster, and you didn't have to do anything!
+                    </div>
+                </div>
+            </div>
+
+            {% elif issue_type == 'no-internet' %}
+            <!-- No Internet Demo -->
+            <div class="card mb-4" style="background: #252526; border: 1px solid #3c3c3c;">
+                <div class="card-header" style="background: #2d2d30; border-bottom: 1px solid #3c3c3c;">
+                    <h3 class="mb-0" style="color: #4ec9b0;">
+                        <i class="fas fa-wifi me-2"></i>Issue: No Internet Connection
+                    </h3>
+                </div>
+                <div class="card-body" style="color: #cccccc;">
+                    <div class="mb-4">
+                        <h5 style="color: #ffffff;">What You Say:</h5>
+                        <div class="alert alert-info" style="background: #1e3a5f; border: 1px solid #4ec9b0; color: #ffffff;">
+                            <i class="fas fa-user me-2"></i>"I can't connect to the internet"
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <h5 style="color: #ffffff;">What Pingpal Does:</h5>
+                        <ol>
+                            <li class="mb-2"><strong>Diagnoses the Problem:</strong>
+                                <ul>
+                                    <li>Tests network connectivity</li>
+                                    <li>Checks DNS settings</li>
+                                    <li>Verifies network adapter status</li>
+                                    <li>Tests router connectivity</li>
+                                </ul>
+                            </li>
+                            <li class="mb-2"><strong>Automatically Fixes:</strong>
+                                <ul>
+                                    <li>Resets network adapter</li>
+                                    <li>Flushes DNS cache</li>
+                                    <li>Renews IP address</li>
+                                    <li>Restarts network services</li>
+                                </ul>
+                            </li>
+                            <li class="mb-2"><strong>Verifies Fix:</strong>
+                                <ul>
+                                    <li>Tests connection after fixes</li>
+                                    <li>Confirms internet is working</li>
+                                    <li>Reports success or suggests next steps</li>
+                                </ul>
+                            </li>
+                        </ol>
+                    </div>
+
+                    <div class="alert alert-success" style="background: #1e3a5f; border: 1px solid #28a745; color: #ffffff;">
+                        <i class="fas fa-check-circle me-2"></i><strong>Result:</strong> Internet connection restored automatically!
+                    </div>
+                </div>
+            </div>
+
+            {% elif issue_type == 'printer' %}
+            <!-- Printer Issues Demo -->
+            <div class="card mb-4" style="background: #252526; border: 1px solid #3c3c3c;">
+                <div class="card-header" style="background: #2d2d30; border-bottom: 1px solid #3c3c3c;">
+                    <h3 class="mb-0" style="color: #4ec9b0;">
+                        <i class="fas fa-print me-2"></i>Issue: Printer Not Working
+                    </h3>
+                </div>
+                <div class="card-body" style="color: #cccccc;">
+                    <div class="mb-4">
+                        <h5 style="color: #ffffff;">What You Say:</h5>
+                        <div class="alert alert-info" style="background: #1e3a5f; border: 1px solid #4ec9b0; color: #ffffff;">
+                            <i class="fas fa-user me-2"></i>"My printer won't print"
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <h5 style="color: #ffffff;">What Pingpal Does:</h5>
+                        <ol>
+                            <li class="mb-2"><strong>Diagnoses the Problem:</strong>
+                                <ul>
+                                    <li>Checks if printer is online</li>
+                                    <li>Verifies printer drivers</li>
+                                    <li>Tests printer connectivity</li>
+                                    <li>Checks for print queue issues</li>
+                                </ul>
+                            </li>
+                            <li class="mb-2"><strong>Automatically Fixes:</strong>
+                                <ul>
+                                    <li>Sets printer to online mode</li>
+                                    <li>Clears stuck print jobs</li>
+                                    <li>Restarts print spooler service</li>
+                                    <li>Reinstalls printer drivers if needed</li>
+                                </ul>
+                            </li>
+                            <li class="mb-2"><strong>Tests Printing:</strong>
+                                <ul>
+                                    <li>Sends test print job</li>
+                                    <li>Verifies printer responds</li>
+                                    <li>Confirms fix is working</li>
+                                </ul>
+                            </li>
+                        </ol>
+                    </div>
+
+                    <div class="alert alert-success" style="background: #1e3a5f; border: 1px solid #28a745; color: #ffffff;">
+                        <i class="fas fa-check-circle me-2"></i><strong>Result:</strong> Printer is working again!
+                    </div>
+                </div>
+            </div>
+
+            {% elif issue_type == 'disk-full' %}
+            <!-- Disk Full Demo -->
+            <div class="card mb-4" style="background: #252526; border: 1px solid #3c3c3c;">
+                <div class="card-header" style="background: #2d2d30; border-bottom: 1px solid #3c3c3c;">
+                    <h3 class="mb-0" style="color: #4ec9b0;">
+                        <i class="fas fa-hdd me-2"></i>Issue: Disk Full
+                    </h3>
+                </div>
+                <div class="card-body" style="color: #cccccc;">
+                    <div class="mb-4">
+                        <h5 style="color: #ffffff;">What You Say:</h5>
+                        <div class="alert alert-info" style="background: #1e3a5f; border: 1px solid #4ec9b0; color: #ffffff;">
+                            <i class="fas fa-user me-2"></i>"I'm running out of disk space"
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <h5 style="color: #ffffff;">What Pingpal Does:</h5>
+                        <ol>
+                            <li class="mb-2"><strong>Diagnoses the Problem:</strong>
+                                <ul>
+                                    <li>Scans disk usage</li>
+                                    <li>Identifies large files and folders</li>
+                                    <li>Finds temporary files and cache</li>
+                                    <li>Checks for duplicate files</li>
+                                </ul>
+                            </li>
+                            <li class="mb-2"><strong>Automatically Fixes:</strong>
+                                <ul>
+                                    <li>Clears system temporary files</li>
+                                    <li>Removes browser cache</li>
+                                    <li>Deletes old log files</li>
+                                    <li>Cleans up package caches</li>
+                                    <li>Empties trash/recycle bin</li>
+                                </ul>
+                            </li>
+                            <li class="mb-2"><strong>Reports Results:</strong>
+                                <ul>
+                                    <li>Shows space freed up</li>
+                                    <li>Lists what was cleaned</li>
+                                    <li>Provides recommendations for more space</li>
+                                </ul>
+                            </li>
+                        </ol>
+                    </div>
+
+                    <div class="alert alert-success" style="background: #1e3a5f; border: 1px solid #28a745; color: #ffffff;">
+                        <i class="fas fa-check-circle me-2"></i><strong>Result:</strong> Disk space freed up automatically!
+                    </div>
+                </div>
+            </div>
+
+            {% elif issue_type == 'app-crash' %}
+            <!-- App Crashing Demo -->
+            <div class="card mb-4" style="background: #252526; border: 1px solid #3c3c3c;">
+                <div class="card-header" style="background: #2d2d30; border-bottom: 1px solid #3c3c3c;">
+                    <h3 class="mb-0" style="color: #4ec9b0;">
+                        <i class="fas fa-exclamation-triangle me-2"></i>Issue: App Crashing
+                    </h3>
+                </div>
+                <div class="card-body" style="color: #cccccc;">
+                    <div class="mb-4">
+                        <h5 style="color: #ffffff;">What You Say:</h5>
+                        <div class="alert alert-info" style="background: #1e3a5f; border: 1px solid #4ec9b0; color: #ffffff;">
+                            <i class="fas fa-user me-2"></i>"This application keeps crashing"
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <h5 style="color: #ffffff;">What Pingpal Does:</h5>
+                        <ol>
+                            <li class="mb-2"><strong>Diagnoses the Problem:</strong>
+                                <ul>
+                                    <li>Checks application logs</li>
+                                    <li>Identifies error patterns</li>
+                                    <li>Verifies application files</li>
+                                    <li>Checks for compatibility issues</li>
+                                </ul>
+                            </li>
+                            <li class="mb-2"><strong>Automatically Fixes:</strong>
+                                <ul>
+                                    <li>Repairs corrupted application files</li>
+                                    <li>Reinstalls missing dependencies</li>
+                                    <li>Clears application cache</li>
+                                    <li>Resets application preferences</li>
+                                    <li>Updates application if needed</li>
+                                </ul>
+                            </li>
+                            <li class="mb-2"><strong>Tests Fix:</strong>
+                                <ul>
+                                    <li>Launches application</li>
+                                    <li>Verifies it runs without crashing</li>
+                                    <li>Confirms stability</li>
+                                </ul>
+                            </li>
+                        </ol>
+                    </div>
+
+                    <div class="alert alert-success" style="background: #1e3a5f; border: 1px solid #28a745; color: #ffffff;">
+                        <i class="fas fa-check-circle me-2"></i><strong>Result:</strong> Application runs smoothly again!
+                    </div>
+                </div>
+            </div>
+
+            {% elif issue_type == 'updates' %}
+            <!-- System Updates Demo -->
+            <div class="card mb-4" style="background: #252526; border: 1px solid #3c3c3c;">
+                <div class="card-header" style="background: #2d2d30; border-bottom: 1px solid #3c3c3c;">
+                    <h3 class="mb-0" style="color: #4ec9b0;">
+                        <i class="fas fa-sync-alt me-2"></i>Issue: System Updates Needed
+                    </h3>
+                </div>
+                <div class="card-body" style="color: #cccccc;">
+                    <div class="mb-4">
+                        <h5 style="color: #ffffff;">What You Say:</h5>
+                        <div class="alert alert-info" style="background: #1e3a5f; border: 1px solid #4ec9b0; color: #ffffff;">
+                            <i class="fas fa-user me-2"></i>"I need to update my system"
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <h5 style="color: #ffffff;">What Pingpal Does:</h5>
+                        <ol>
+                            <li class="mb-2"><strong>Diagnoses the Problem:</strong>
+                                <ul>
+                                    <li>Checks for available updates</li>
+                                    <li>Identifies security patches</li>
+                                    <li>Lists pending updates</li>
+                                    <li>Checks update service status</li>
+                                </ul>
+                            </li>
+                            <li class="mb-2"><strong>Automatically Fixes:</strong>
+                                <ul>
+                                    <li>Downloads available updates</li>
+                                    <li>Installs security patches</li>
+                                    <li>Updates system components</li>
+                                    <li>Restarts services if needed</li>
+                                </ul>
+                            </li>
+                            <li class="mb-2"><strong>Reports Results:</strong>
+                                <ul>
+                                    <li>Shows what was updated</li>
+                                    <li>Confirms system is up to date</li>
+                                    <li>Provides security status</li>
+                                </ul>
+                            </li>
+                        </ol>
+                    </div>
+
+                    <div class="alert alert-success" style="background: #1e3a5f; border: 1px solid #28a745; color: #ffffff;">
+                        <i class="fas fa-check-circle me-2"></i><strong>Result:</strong> System is updated and secure!
+                    </div>
+                </div>
+            </div>
+
+            {% endif %}
+
+            <div class="text-center mt-5 mb-5">
+                <a href="{{ url_for('index') }}" class="btn btn-outline-secondary me-2">
+                    <i class="fas fa-arrow-left me-2"></i>Back to Home
+                </a>
+                <a href="{{ url_for('chat') }}" class="btn btn-primary">
+                    <i class="fas fa-comments me-2"></i>Start Chatting
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+
+
+
+
+

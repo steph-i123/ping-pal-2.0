@@ -1,0 +1,469 @@
+{% extends "base.html" %}
+
+{% block title %}Sign Up - Pingpal{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-10">
+            <div class="text-center mb-4">
+                <img src="{{ url_for('static', filename='assets/logo.svg') }}" alt="Pingpal Logo" class="hero-logo mb-3" style="height: 80px; width: 80px;">
+                <h2 class="fw-bold" style="color: #ffffff;">Pick Your Plan</h2>
+                <p class="text-muted">Choose your plan and get started with Pingpal</p>
+            </div>
+            
+            <!-- Plan Selection -->
+            <div class="row mb-4" id="planSelection">
+                <div class="col-md-6 mb-3">
+                    <div class="card h-100 border-primary shadow-lg plan-card" onclick="selectPlan('solo')" style="cursor: pointer; transition: all 0.3s ease;">
+                        <div class="card-body p-4 text-center">
+                            <h3 class="card-title mb-3" style="color: #007acc;">Pingpal Solo</h3>
+                            <h2 class="mb-3" style="color: #ffffff;">$4.99<span class="fs-6 text-muted">/month</span></h2>
+                            <ul class="list-unstyled text-start mb-4" style="color: #cccccc;">
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Single user account</li>
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Unlimited IT fixes</li>
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Proactive system scans</li>
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Priority support</li>
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Fix history tracking</li>
+                            </ul>
+                            <div class="plan-selected-indicator" style="display: none;">
+                                <i class="fas fa-check-circle fa-2x text-primary"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <div class="card h-100 border-success shadow-lg plan-card" onclick="selectPlan('family')" style="cursor: pointer; transition: all 0.3s ease;">
+                        <div class="card-body p-4 text-center">
+                            <h3 class="card-title mb-3" style="color: #4ec9b0;">Pingpal Family</h3>
+                            <h2 class="mb-3" style="color: #ffffff;">$9.99<span class="fs-6 text-muted">/month</span></h2>
+                            <ul class="list-unstyled text-start mb-4" style="color: #cccccc;">
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Up to 7 users</li>
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Unlimited IT fixes for all</li>
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Family dashboard</li>
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i>$1 one-time fee per additional member</li>
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Priority support</li>
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i>All Solo features</li>
+                            </ul>
+                            <div class="plan-selected-indicator" style="display: none;">
+                                <i class="fas fa-check-circle fa-2x text-success"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Signup Form (Hidden initially) -->
+            <div class="card shadow-lg" id="signupFormCard" style="display: none;">
+                <div class="card-body p-5">
+                    <form id="signupForm" novalidate>
+                        <input type="hidden" id="selected_plan" name="selected_plan">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="first_name" class="form-label" style="color: #cccccc;">First Name <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="first_name" name="first_name" required
+                                       style="background: #1e1e1e; border: 1px solid #3c3c3c; color: #ffffff;"
+                                       placeholder="Enter your first name">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="last_name" class="form-label" style="color: #cccccc;">Last Name <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="last_name" name="last_name" required
+                                       style="background: #1e1e1e; border: 1px solid #3c3c3c; color: #ffffff;"
+                                       placeholder="Enter your last name">
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="email" class="form-label" style="color: #cccccc;">Email</label>
+                            <input type="email" class="form-control" id="email" name="email" required
+                                   style="background: #1e1e1e; border: 1px solid #3c3c3c; color: #ffffff;">
+                        </div>
+                        <div class="mb-3">
+                            <label for="password" class="form-label" style="color: #cccccc;">Password <span class="text-danger">*</span></label>
+                            <div class="input-group">
+                                <input type="password" class="form-control" id="password" name="password" required
+                                       minlength="8" maxlength="128"
+                                       style="background: #1e1e1e; border: 1px solid #3c3c3c; color: #ffffff;"
+                                       oninput="validatePassword(); hidePasswordErrors(); clearPasswordFieldErrors()"
+                                       onfocus="hidePasswordErrors(); clearPasswordFieldErrors()"
+                                       placeholder="Create a strong password">
+                                <button class="btn btn-outline-secondary" type="button" id="togglePassword" 
+                                        onclick="togglePasswordVisibility('password', 'togglePassword')"
+                                        style="background: #2d2d30; border: 1px solid #3c3c3c; color: #cccccc;">
+                                    <i class="fas fa-eye" id="passwordEyeIcon"></i>
+                                </button>
+                            </div>
+                            <small class="text-muted" id="passwordHelp">
+                                Password must be at least 8 characters and include: uppercase, lowercase, number, and special character (e.g., @$!%*?&#)
+                            </small>
+                            <div id="passwordStrength" class="mt-2" style="display: none;">
+                                <div class="progress" style="height: 5px;">
+                                    <div class="progress-bar" id="passwordStrengthBar" role="progressbar" style="width: 0%"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="confirm_password" class="form-label" style="color: #cccccc;">Confirm Password <span class="text-danger">*</span></label>
+                            <div class="input-group">
+                                <input type="password" class="form-control" id="confirm_password" name="confirm_password" required
+                                       style="background: #1e1e1e; border: 1px solid #3c3c3c; color: #ffffff;"
+                                       placeholder="Re-enter your password"
+                                       oninput="validatePasswordMatch(); hidePasswordErrors(); clearPasswordFieldErrors()"
+                                       onfocus="hidePasswordErrors(); clearPasswordFieldErrors()">
+                                <button class="btn btn-outline-secondary" type="button" id="toggleConfirmPassword" 
+                                        onclick="togglePasswordVisibility('confirm_password', 'toggleConfirmPassword')"
+                                        style="background: #2d2d30; border: 1px solid #3c3c3c; color: #cccccc;">
+                                    <i class="fas fa-eye" id="confirmPasswordEyeIcon"></i>
+                                </button>
+                            </div>
+                            <small class="text-danger" id="passwordMatchError" style="display: none;">
+                                <i class="fas fa-exclamation-circle me-1"></i>Passwords do not match
+                            </small>
+                            <small class="text-success" id="passwordMatchSuccess" style="display: none;">
+                                <i class="fas fa-check-circle me-1"></i>Passwords match
+                            </small>
+                        </div>
+                        <div class="mb-3">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="acknowledgeRisks" required
+                                       style="width: 18px; height: 18px; cursor: pointer; accent-color: #4ec9b0;">
+                                <label class="form-check-label" for="acknowledgeRisks" style="color: #cccccc; cursor: pointer; margin-left: 8px;">
+                                    I acknowledge that Pingpal executes system commands on my computer and I use the service at my own risk. 
+                                    I have read and agree to the <a href="{{ url_for('terms') }}" target="_blank" style="color: #4ec9b0; text-decoration: underline;">Terms of Service</a> 
+                                    and <a href="{{ url_for('privacy') }}" target="_blank" style="color: #4ec9b0; text-decoration: underline;">Privacy Policy</a>.
+                                </label>
+                            </div>
+                            <small class="text-danger" id="termsError" style="display: none; margin-top: 5px;">
+                                <i class="fas fa-exclamation-circle me-1"></i>You must agree to the Terms of Service and Privacy Policy to create an account.
+                            </small>
+                        </div>
+                        <div class="mb-3" id="inviteCodeSection" style="display: none;">
+                            <div class="alert alert-info mb-3" style="background: #1e3a5f; border: 1px solid #4ec9b0; color: #ffffff;">
+                                <i class="fas fa-info-circle me-2" style="color: #4ec9b0;"></i>
+                                <strong>Joining a Family Plan?</strong>
+                                <p class="mb-0 mt-2" style="font-size: 0.9rem;">
+                                    If you received an invite code from a Family Plan owner, enter it below. 
+                                    If you don't have an invite code, leave this blank to create your own account.
+                                </p>
+                            </div>
+                            <label for="invite_code" class="form-label" style="color: #ffffff; font-weight: 600;">
+                                <i class="fas fa-key me-2" style="color: #4ec9b0;"></i>Invite Code
+                                <span class="text-muted">(Optional)</span>
+                            </label>
+                            <input type="text" class="form-control invite-code-input" id="invite_code" name="invite_code"
+                                   placeholder="Enter your invite code if you have one (e.g., ABC123XYZ)"
+                                   style="background: #1e1e1e; border: 1px solid #3c3c3c; color: #ffffff; font-size: 1rem; padding: 12px;">
+                            <div class="mt-2">
+                                <small class="text-muted d-block mb-1">
+                                    <i class="fas fa-question-circle me-1"></i><strong>What is an invite code?</strong>
+                                </small>
+                                <small class="text-muted d-block mb-1" style="margin-left: 20px;">
+                                    An invite code is sent by the Family Plan owner when they add you to their account. 
+                                    Check your email for the invite code and link.
+                                </small>
+                                <small class="text-muted d-block mb-1 mt-2">
+                                    <i class="fas fa-info-circle me-1"></i><strong>No invite code?</strong>
+                                </small>
+                                <small class="text-muted d-block" style="margin-left: 20px;">
+                                    Leave this blank to create your own account. You can then create a Family Plan and invite others.
+                                </small>
+                            </div>
+                        </div>
+                        <div class="d-grid gap-2">
+                            <button type="button" class="btn btn-outline-secondary" onclick="goBackToPlans()">
+                                <i class="fas fa-arrow-left me-2"></i>Back to Plans
+                            </button>
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="fas fa-user-plus me-2"></i>Create Account
+                            </button>
+                        </div>
+                    </form>
+                    
+                    <div id="errorMessage" class="alert alert-danger mt-3" style="display: none;"></div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-3">
+                <p class="mb-0" style="color: #cccccc;">
+                    Already have an account? 
+                    <a href="{{ url_for('login') }}" style="color: #007acc;">Sign in</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+let selectedPlan = null;
+
+function selectPlan(planType) {
+    selectedPlan = planType;
+    
+    // Update visual selection
+    document.querySelectorAll('.plan-card').forEach(card => {
+        card.style.borderWidth = '1px';
+        card.style.boxShadow = '0 2px 8px rgba(0, 0, 0, 0.3)';
+        card.querySelector('.plan-selected-indicator').style.display = 'none';
+    });
+    
+    const selectedCard = event.currentTarget;
+    selectedCard.style.borderWidth = '3px';
+    selectedCard.style.boxShadow = '0 4px 16px rgba(0, 122, 204, 0.4)';
+    selectedCard.querySelector('.plan-selected-indicator').style.display = 'block';
+    
+    // Show signup form after a brief delay
+    setTimeout(() => {
+        document.getElementById('planSelection').style.display = 'none';
+        document.getElementById('signupFormCard').style.display = 'block';
+        document.getElementById('selected_plan').value = planType;
+        
+        // Show invite code section for family plan (optional)
+        if (planType === 'family') {
+            document.getElementById('inviteCodeSection').style.display = 'block';
+            document.getElementById('invite_code').required = false; // Optional
+        } else {
+            document.getElementById('inviteCodeSection').style.display = 'none';
+            document.getElementById('invite_code').required = false;
+        }
+    }, 300);
+}
+
+function goBackToPlans() {
+    document.getElementById('planSelection').style.display = 'flex';
+    document.getElementById('signupFormCard').style.display = 'none';
+    selectedPlan = null;
+}
+
+document.getElementById('signupForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    
+    const first_name = document.getElementById('first_name').value.trim();
+    const last_name = document.getElementById('last_name').value.trim();
+    const full_name = `${first_name} ${last_name}`.trim();
+    const email = document.getElementById('email').value.trim();
+    const password = document.getElementById('password').value;
+    const confirm_password = document.getElementById('confirm_password').value;
+    const invite_code = document.getElementById('invite_code') ? document.getElementById('invite_code').value.trim() : '';
+    const planType = document.getElementById('selected_plan').value;
+    const acknowledgeRisks = document.getElementById('acknowledgeRisks').checked;
+    const errorDiv = document.getElementById('errorMessage');
+    const termsError = document.getElementById('termsError');
+    
+    // Clear all errors at the start
+    errorDiv.style.display = 'none';
+    errorDiv.innerHTML = '';
+    if (termsError) termsError.style.display = 'none';
+    
+    // Hide password match indicators
+    const matchError = document.getElementById('passwordMatchError');
+    const matchSuccess = document.getElementById('passwordMatchSuccess');
+    if (matchError) matchError.style.display = 'none';
+    if (matchSuccess) matchSuccess.style.display = 'none';
+    
+    // Validate first and last name
+    if (!first_name || !last_name) {
+        errorDiv.innerHTML = '<i class="fas fa-exclamation-circle me-2"></i>Both first name and last name are required';
+        errorDiv.style.display = 'block';
+        return;
+    }
+    
+    // Validate Terms of Service acceptance
+    if (!acknowledgeRisks) {
+        errorDiv.innerHTML = '<i class="fas fa-exclamation-circle me-2"></i>You must agree to the Terms of Service and Privacy Policy to create an account.';
+        errorDiv.style.display = 'block';
+        if (termsError) termsError.style.display = 'block';
+        document.getElementById('acknowledgeRisks').focus();
+        return;
+    }
+    
+    // Validate password match
+    if (password !== confirm_password) {
+        errorDiv.innerHTML = '<i class="fas fa-exclamation-circle me-2"></i>Passwords do not match. Please make sure both password fields are identical.';
+        errorDiv.style.display = 'block';
+        const matchError = document.getElementById('passwordMatchError');
+        const matchSuccess = document.getElementById('passwordMatchSuccess');
+        if (matchError) matchError.style.display = 'block';
+        if (matchSuccess) matchSuccess.style.display = 'none';
+        return;
+    }
+    
+    // Validate password strength
+    if (password.length < 8) {
+        errorDiv.innerHTML = '<i class="fas fa-exclamation-circle me-2"></i>Password must be at least 8 characters long';
+        errorDiv.style.display = 'block';
+        return;
+    }
+    
+    // More lenient password validation - check each requirement separately
+    // Allow common special characters: @$!%*?&#^+=_-[]{}|;:,.<>
+    const hasLowercase = /[a-z]/.test(password);
+    const hasUppercase = /[A-Z]/.test(password);
+    const hasNumber = /\d/.test(password);
+    const hasSpecial = /[@$!%*?&#^+=_\-\[\]{}|;:,.<>]/.test(password);
+    
+    if (!hasLowercase || !hasUppercase || !hasNumber || !hasSpecial) {
+        const missing = [];
+        if (!hasLowercase) missing.push('lowercase letter');
+        if (!hasUppercase) missing.push('uppercase letter');
+        if (!hasNumber) missing.push('number');
+        if (!hasSpecial) missing.push('special character (e.g., @$!%*?&#)');
+        
+        errorDiv.innerHTML = '<i class="fas fa-exclamation-circle me-2"></i>Password must include: ' + missing.join(', ');
+        errorDiv.style.display = 'block';
+        return;
+    }
+    
+    // Clear any password errors before submitting
+    hidePasswordErrors();
+    
+    // First create the user account
+    try {
+        const signupResponse = await fetch('/signup', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ 
+                full_name,
+                first_name,
+                last_name,
+                email, 
+                password, 
+                invite_code: invite_code || null,
+                plan_type: planType  // Include the selected plan type
+            })
+        });
+        
+        let signupData;
+        try {
+            // Get response text first to see what we're dealing with
+            const responseText = await signupResponse.text();
+            console.log('Signup response status:', signupResponse.status);
+            console.log('Signup response text:', responseText);
+            
+            // Try to parse as JSON
+            try {
+                signupData = JSON.parse(responseText);
+            } catch (parseError) {
+                // If it's not JSON, show the raw text
+                console.error('Failed to parse response as JSON:', parseError);
+                errorDiv.innerHTML = '<i class="fas fa-exclamation-circle me-2"></i>Server error: ' + (responseText.substring(0, 200) || 'Please try again.');
+                errorDiv.style.display = 'block';
+                return;
+            }
+        } catch (e) {
+            console.error('Error processing response:', e);
+            errorDiv.innerHTML = '<i class="fas fa-exclamation-circle me-2"></i>Network error. Please check your connection and try again.';
+            errorDiv.style.display = 'block';
+            return;
+        }
+        
+        if (!signupResponse.ok || !signupData.success) {
+            const errorMsg = signupData.error || signupData.message || `Server returned error (Status: ${signupResponse.status}). Please try again.`;
+            errorDiv.innerHTML = '<i class="fas fa-exclamation-circle me-2"></i>' + errorMsg;
+            errorDiv.style.display = 'block';
+            console.error('Signup failed - Status:', signupResponse.status, 'Status Text:', signupResponse.statusText, 'Response:', signupData);
+            return;
+        }
+        
+        if (signupData.success) {
+            // Account created successfully - redirect to dashboard
+            // User can subscribe to a plan from the dashboard
+            console.log('Account created successfully, redirecting to dashboard...');
+            window.location.href = '/dashboard';
+        } else {
+            errorDiv.innerHTML = '<i class="fas fa-exclamation-circle me-2"></i>' + (signupData.error || 'Failed to create account');
+            errorDiv.style.display = 'block';
+        }
+    } catch (error) {
+        console.error('Signup error:', error);
+        errorDiv.innerHTML = '<i class="fas fa-exclamation-circle me-2"></i>An error occurred. Please try again.';
+        errorDiv.style.display = 'block';
+    }
+});
+
+function validatePassword() {
+    const password = document.getElementById('password').value;
+    const strengthDiv = document.getElementById('passwordStrength');
+    const strengthBar = document.getElementById('passwordStrengthBar');
+    
+    // Always hide password errors while typing
+    hidePasswordErrors();
+    
+    if (password.length === 0) {
+        strengthDiv.style.display = 'none';
+        return;
+    }
+    
+    strengthDiv.style.display = 'block';
+    
+    let strength = 0;
+    if (password.length >= 8) strength += 25;
+    if (password.length >= 12) strength += 10;
+    if (/[a-z]/.test(password)) strength += 15;
+    if (/[A-Z]/.test(password)) strength += 15;
+    if (/\d/.test(password)) strength += 15;
+    // Allow common special characters (properly escaped)
+    if (/[@$!%*?&#^+=_\-\[\]{}|;:,.<>]/.test(password)) strength += 20;
+    
+    strengthBar.style.width = Math.min(strength, 100) + '%';
+    
+    if (strength < 50) {
+        strengthBar.className = 'progress-bar bg-danger';
+    } else if (strength < 75) {
+        strengthBar.className = 'progress-bar bg-warning';
+    } else {
+        strengthBar.className = 'progress-bar bg-success';
+    }
+    
+    // Also check password match if confirm password is filled
+    validatePasswordMatch();
+}
+
+function hidePasswordErrors() {
+    // Hide error messages while user is typing in password field
+    const errorDiv = document.getElementById('errorMessage');
+    if (errorDiv) {
+        // Always hide the error div while typing - validation happens on submit
+        errorDiv.style.display = 'none';
+        errorDiv.innerHTML = ''; // Clear error message content
+    }
+    
+    // Also hide the password match error indicators while typing
+    const matchError = document.getElementById('passwordMatchError');
+    const matchSuccess = document.getElementById('passwordMatchSuccess');
+    if (matchError) matchError.style.display = 'none';
+    if (matchSuccess) matchSuccess.style.display = 'none';
+}
+
+function clearPasswordFieldErrors() {
+    // Clear any HTML5 validation messages and custom validity
+    const passwordField = document.getElementById('password');
+    const confirmPasswordField = document.getElementById('confirm_password');
+    
+    if (passwordField) {
+        passwordField.setCustomValidity(''); // Clear any custom validation message
+    }
+    if (confirmPasswordField) {
+        confirmPasswordField.setCustomValidity(''); // Clear any custom validation message
+    }
+}
+
+function togglePasswordVisibility(fieldId, buttonId) {
+    const field = document.getElementById(fieldId);
+    const iconId = fieldId === 'password' ? 'passwordEyeIcon' : 'confirmPasswordEyeIcon';
+    const icon = document.getElementById(iconId);
+    
+    if (field.type === 'password') {
+        field.type = 'text';
+        icon.classList.remove('fa-eye');
+        icon.classList.add('fa-eye-slash');
+    } else {
+        field.type = 'password';
+        icon.classList.remove('fa-eye-slash');
+        icon.classList.add('fa-eye');
+    }
+}
+</script>
+{% endblock %}

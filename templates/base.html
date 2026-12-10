@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Pingpal{% endblock %}</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/product.css') }}?v=20260813e" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/chat-arena.css') }}?v=20260816a" rel="stylesheet">
+
+    {% block extra_css %}{% endblock %}
+</head>
+<body class="{% block body_class %}{% endblock %}">
+    <nav class="navbar navbar-expand-lg navbar-dark pp-nav sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="{{ url_for('index') }}">
+                <img src="{{ url_for('static', filename='assets/logo.svg') }}?v=3" alt="" class="navbar-logo me-2">
+                <span>Pingpal</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.endpoint == 'index' %}active{% endif %}" href="{{ url_for('index') }}">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.endpoint == 'chat' %}active{% endif %}" href="{{ url_for('chat') }}">Chat</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.endpoint == 'help_center' %}active{% endif %}" href="{{ url_for('help_center') }}">Help</a>
+                    </li>
+                    <li class="nav-item d-none d-lg-block">
+                        <a class="nav-link pp-nav-cta" href="{{ url_for('chat') }}">Open chat</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container-fluid px-0">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="pp-footer">
+        <div class="container">
+            <div class="row align-items-center gy-2">
+                <div class="col-md-6">
+                    <p class="mb-0">&copy; 2026 Pingpal. Local-first IT help.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p class="mb-0">
+                        <a href="{{ url_for('terms') }}" class="me-3">Terms</a>
+                        <a href="{{ url_for('privacy') }}" class="me-3">Privacy</a>
+                        <a href="{{ url_for('data_retention') }}">Data retention</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div id="cookie-consent-banner" class="cookie-consent-banner" style="display: none;">
+        <div class="cookie-consent-content">
+            <div class="cookie-consent-text">
+                <span>We use cookies to improve Pingpal. <a href="{{ url_for('privacy') }}#cookie-policy" target="_blank" style="color: #3dbaa0; text-decoration: underline;">Learn more</a></span>
+            </div>
+            <div class="cookie-consent-buttons">
+                <button class="btn btn-sm btn-outline-secondary" onclick="rejectCookies()" style="margin-right: 10px;">Reject</button>
+                <button class="btn btn-sm btn-primary" onclick="acceptCookies()">Accept</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.2/socket.io.js"></script>
+    <script src="{{ url_for('static', filename='js/main.js') }}?v=20260630-fetch-debug"></script>
+    <script>
+        function getCookieConsent() { return localStorage.getItem('cookieConsent'); }
+        function setCookieConsent(value) {
+            localStorage.setItem('cookieConsent', value);
+            localStorage.setItem('cookieConsentDate', new Date().toISOString());
+        }
+        function showCookieBanner() {
+            if (!getCookieConsent()) {
+                document.getElementById('cookie-consent-banner').style.display = 'block';
+            }
+        }
+        function acceptCookies() {
+            setCookieConsent('accepted');
+            document.getElementById('cookie-consent-banner').style.display = 'none';
+        }
+        function rejectCookies() {
+            setCookieConsent('rejected');
+            document.getElementById('cookie-consent-banner').style.display = 'none';
+        }
+        document.addEventListener('DOMContentLoaded', showCookieBanner);
+    </script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

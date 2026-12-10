@@ -1,0 +1,30 @@
+<svg width="200" height="200" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">Pingpal Logo</title>
+  <desc id="desc">A friendly AI IT support logo with a chat bubble, pulse line, and repair node.</desc>
+  <defs>
+    <linearGradient id="shell" x1="32" y1="24" x2="168" y2="176" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#36D1DC"/>
+      <stop offset="0.52" stop-color="#007ACC"/>
+      <stop offset="1" stop-color="#4EC9B0"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="68" y1="42" x2="133" y2="158" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#D7FFF7" stop-opacity="0.78"/>
+    </linearGradient>
+    <filter id="softGlow" x="18" y="18" width="164" height="164" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#007ACC" flood-opacity="0.32"/>
+      <feDropShadow dx="0" dy="0" stdDeviation="8" flood-color="#4EC9B0" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+
+  <rect x="24" y="24" width="152" height="152" rx="40" fill="#101820"/>
+  <rect x="26" y="26" width="148" height="148" rx="38" fill="url(#shell)" filter="url(#softGlow)"/>
+  <path d="M55 67C55 55.954 63.954 47 75 47H125C136.046 47 145 55.954 145 67V100C145 111.046 136.046 120 125 120H103.5L80.5 140V120H75C63.954 120 55 111.046 55 100V67Z" fill="#0E1B2A" fill-opacity="0.28"/>
+  <path d="M61 64C61 55.716 67.716 49 76 49H124C132.284 49 139 55.716 139 64V97C139 105.284 132.284 112 124 112H101.5L83 128V112H76C67.716 112 61 105.284 61 97V64Z" fill="url(#shine)"/>
+  <path d="M76 83H87.5L95 70L107 100L115.5 83H124" stroke="#007ACC" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="126" cy="73" r="13" fill="#101820"/>
+  <path d="M126 64V82M117 73H135" stroke="#4EC9B0" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="126" cy="73" r="21" stroke="#FFFFFF" stroke-opacity="0.42" stroke-width="4"/>
+  <path d="M47 57C51.763 47.947 59.127 40.651 68 36" stroke="#FFFFFF" stroke-opacity="0.42" stroke-width="5" stroke-linecap="round"/>
+  <path d="M145 143C153.134 137.658 159.118 129.609 162 120" stroke="#D7FFF7" stroke-opacity="0.48" stroke-width="5" stroke-linecap="round"/>
+</svg>

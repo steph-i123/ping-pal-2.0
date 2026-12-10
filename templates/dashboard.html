@@ -1,0 +1,1375 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Pingpal{% endblock %}
+
+{% block content %}
+<div class="container-fluid mt-4 px-4">
+    <!-- Enhanced Header with Welcome -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center flex-wrap">
+                <div>
+                    <div class="d-flex align-items-center mb-2">
+                        <div style="width: 50px; height: 50px; background: linear-gradient(135deg, #4ec9b0 0%, #007acc 100%); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-right: 15px; box-shadow: 0 4px 12px rgba(78, 201, 176, 0.3);">
+                            <i class="fas fa-user-circle" style="color: #ffffff; font-size: 1.5rem;"></i>
+                        </div>
+                        <div>
+                            <h1 class="fw-bold mb-1" style="color: #ffffff; font-size: 2rem;">Welcome back, {{ session.user_name or 'User' }}!</h1>
+                            <p class="text-muted mb-0" style="font-size: 0.95rem;">Here's what's happening with your IT support</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-3 mt-md-0">
+                    <a href="{{ url_for('chat') }}" class="btn btn-primary btn-lg" style="background: linear-gradient(135deg, #4ec9b0 0%, #007acc 100%); border: none; box-shadow: 0 4px 12px rgba(78, 201, 176, 0.3); padding: 12px 24px;">
+                        <i class="fas fa-comments me-2"></i>Start Chat
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Enhanced Stats Cards with Modern Design -->
+    <div class="row mb-4 g-4">
+        <div class="col-md-3 col-sm-6">
+            <div class="card h-100 stats-card" 
+                 style="background: linear-gradient(135deg, rgba(0, 122, 204, 0.1) 0%, rgba(0, 122, 204, 0.05) 100%); border: 1px solid rgba(0, 122, 204, 0.3); border-radius: 16px; transition: all 0.3s ease; cursor: pointer;"
+                 onmouseover="this.style.transform='translateY(-5px)'; this.style.boxShadow='0 8px 24px rgba(0, 122, 204, 0.2)'"
+                 onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none'"
+                 data-bs-toggle="tooltip" data-bs-placement="top" title="Total number of IT issues Pingpal has automatically fixed for you">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <div class="stats-icon" style="width: 48px; height: 48px; background: linear-gradient(135deg, #007acc 0%, #005a9e 100%); border-radius: 12px; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(0, 122, 204, 0.3);">
+                            <i class="fas fa-tools" style="color: #ffffff; font-size: 1.3rem;"></i>
+                        </div>
+                    </div>
+                    <div>
+                        <p class="text-muted mb-2 small" style="font-size: 0.85rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.5px;">Total Fixes</p>
+                        <h2 class="mb-0 fw-bold" style="color: #007acc; font-size: 2.5rem;">{{ total_fixes }}</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+            <div class="card h-100 stats-card" 
+                 style="background: linear-gradient(135deg, rgba(78, 201, 176, 0.1) 0%, rgba(78, 201, 176, 0.05) 100%); border: 1px solid rgba(78, 201, 176, 0.3); border-radius: 16px; transition: all 0.3s ease; cursor: pointer;"
+                 onmouseover="this.style.transform='translateY(-5px)'; this.style.boxShadow='0 8px 24px rgba(78, 201, 176, 0.2)'"
+                 onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none'"
+                 data-bs-toggle="tooltip" data-bs-placement="top" title="Percentage of issues that were successfully resolved automatically">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <div class="stats-icon" style="width: 48px; height: 48px; background: linear-gradient(135deg, #4ec9b0 0%, #3da89a 100%); border-radius: 12px; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(78, 201, 176, 0.3);">
+                            <i class="fas fa-chart-line" style="color: #ffffff; font-size: 1.3rem;"></i>
+                        </div>
+                    </div>
+                    <div>
+                        <p class="text-muted mb-2 small" style="font-size: 0.85rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.5px;">Success Rate</p>
+                        <h2 class="mb-0 fw-bold" style="color: #4ec9b0; font-size: 2.5rem;">{{ "%.0f"|format(success_rate) }}%</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+            <div class="card h-100 stats-card" 
+                 style="background: linear-gradient(135deg, rgba(23, 162, 184, 0.1) 0%, rgba(23, 162, 184, 0.05) 100%); border: 1px solid rgba(23, 162, 184, 0.3); border-radius: 16px; transition: all 0.3s ease; cursor: pointer;"
+                 onmouseover="this.style.transform='translateY(-5px)'; this.style.boxShadow='0 8px 24px rgba(23, 162, 184, 0.2)'"
+                 onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none'"
+                 data-bs-toggle="tooltip" data-bs-placement="top" title="Your current subscription plan (Solo or Family)">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <div class="stats-icon" style="width: 48px; height: 48px; background: linear-gradient(135deg, #17a2b8 0%, #138496 100%); border-radius: 12px; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(23, 162, 184, 0.3);">
+                            <i class="fas fa-credit-card" style="color: #ffffff; font-size: 1.3rem;"></i>
+                        </div>
+                    </div>
+                    <div>
+                        <p class="text-muted mb-2 small" style="font-size: 0.85rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.5px;">Current Plan</p>
+                        <h5 class="mb-0 fw-bold" style="color: #17a2b8; font-size: 1.3rem;">{{ subscription.plan_name if subscription else 'No Plan' }}</h5>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% if is_family_plan %}
+        <div class="col-md-3 col-sm-6">
+            <div class="card h-100 stats-card" 
+                 style="background: linear-gradient(135deg, rgba(255, 193, 7, 0.1) 0%, rgba(255, 193, 7, 0.05) 100%); border: 1px solid rgba(255, 193, 7, 0.3); border-radius: 16px; transition: all 0.3s ease; cursor: pointer;"
+                 onmouseover="this.style.transform='translateY(-5px)'; this.style.boxShadow='0 8px 24px rgba(255, 193, 7, 0.2)'"
+                 onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none'"
+                 data-bs-toggle="tooltip" data-bs-placement="top" title="Number of family members on your account (Family plan only)">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <div class="stats-icon" style="width: 48px; height: 48px; background: linear-gradient(135deg, #ffc107 0%, #e0a800 100%); border-radius: 12px; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(255, 193, 7, 0.3);">
+                            <i class="fas fa-users" style="color: #ffffff; font-size: 1.3rem;"></i>
+                        </div>
+                    </div>
+                    <div>
+                        <p class="text-muted mb-2 small" style="font-size: 0.85rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.5px;">Family Members</p>
+                        <h2 class="mb-0 fw-bold" style="color: #ffc107; font-size: 2.5rem;">{{ family_members|length if family_members else 0 }}</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% else %}
+        <div class="col-md-3 col-sm-6">
+            <div class="card h-100 stats-card" 
+                 style="background: linear-gradient(135deg, rgba(255, 193, 7, 0.1) 0%, rgba(255, 193, 7, 0.05) 100%); border: 1px solid rgba(255, 193, 7, 0.3); border-radius: 16px; transition: all 0.3s ease; cursor: pointer;"
+                 onmouseover="this.style.transform='translateY(-5px)'; this.style.boxShadow='0 8px 24px rgba(255, 193, 7, 0.2)'"
+                 onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none'"
+                 data-bs-toggle="tooltip" data-bs-placement="top" title="Number of issues resolved today">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <div class="stats-icon" style="width: 48px; height: 48px; background: linear-gradient(135deg, #ffc107 0%, #e0a800 100%); border-radius: 12px; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(255, 193, 7, 0.3);">
+                            <i class="fas fa-calendar-day" style="color: #ffffff; font-size: 1.3rem;"></i>
+                        </div>
+                    </div>
+                    <div>
+                        <p class="text-muted mb-2 small" style="font-size: 0.85rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.5px;">Resolved Today</p>
+                        <h2 class="mb-0 fw-bold" style="color: #ffc107; font-size: 2.5rem;">{{ fixes_today }}</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- AI Learning Stats -->
+    <div class="row mb-4 g-4">
+        <div class="col-md-4">
+            <div class="card h-100" style="background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.05) 100%); border: 1px solid rgba(102, 126, 234, 0.3); border-radius: 16px;">
+                <div class="card-body p-4">
+                    <div style="width: 48px; height: 48px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 12px;">
+                        <i class="fas fa-brain" style="color: #fff; font-size: 1.3rem;"></i>
+                    </div>
+                    <p class="text-muted mb-1 small" style="text-transform: uppercase; letter-spacing: 0.5px;">Learned Fixes</p>
+                    <h2 class="mb-0 fw-bold" style="color: #667eea; font-size: 2.5rem;">{{ learned_stats.total_learned_fixes or 0 }}</h2>
+                    <small class="text-muted">Fixes PingPal remembers from past sessions</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100" style="background: linear-gradient(135deg, rgba(78, 201, 176, 0.1) 0%, rgba(78, 201, 176, 0.05) 100%); border: 1px solid rgba(78, 201, 176, 0.3); border-radius: 16px;">
+                <div class="card-body p-4">
+                    <div style="width: 48px; height: 48px; background: linear-gradient(135deg, #4ec9b0 0%, #3da89a 100%); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 12px;">
+                        <i class="fas fa-check-double" style="color: #fff; font-size: 1.3rem;"></i>
+                    </div>
+                    <p class="text-muted mb-1 small" style="text-transform: uppercase; letter-spacing: 0.5px;">Reliable Fixes</p>
+                    <h2 class="mb-0 fw-bold" style="color: #4ec9b0; font-size: 2.5rem;">{{ learned_stats.reliable_fixes or 0 }}</h2>
+                    <small class="text-muted">Proven fixes with high success rate</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100" style="background: linear-gradient(135deg, rgba(0, 122, 204, 0.1) 0%, rgba(0, 122, 204, 0.05) 100%); border: 1px solid rgba(0, 122, 204, 0.3); border-radius: 16px;">
+                <div class="card-body p-4">
+                    <div style="width: 48px; height: 48px; background: linear-gradient(135deg, #007acc 0%, #005a9e 100%); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 12px;">
+                        <i class="fas fa-sync" style="color: #fff; font-size: 1.3rem;"></i>
+                    </div>
+                    <p class="text-muted mb-1 small" style="text-transform: uppercase; letter-spacing: 0.5px;">Times Applied</p>
+                    <h2 class="mb-0 fw-bold" style="color: #007acc; font-size: 2.5rem;">{{ learned_stats.total_uses or 0 }}</h2>
+                    <small class="text-muted">Learned fixes reused automatically</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Enhanced Success Rate Metrics -->
+    {% if total_fixes > 0 %}
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card" style="background: #252526; border: 1px solid #3c3c3c; border-radius: 16px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);">
+                <div class="card-header" style="background: linear-gradient(135deg, #2d2d30 0%, #252526 100%); border-bottom: 1px solid #3c3c3c; border-radius: 16px 16px 0 0; padding: 20px 24px;">
+                    <div class="d-flex align-items-center">
+                        <div style="width: 40px; height: 40px; background: linear-gradient(135deg, #4ec9b0 0%, #007acc 100%); border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-right: 12px;">
+                            <i class="fas fa-chart-bar" style="color: #ffffff;"></i>
+                        </div>
+                        <div>
+                            <h5 class="mb-0" style="color: #ffffff; font-weight: 600;">Success Rate Analytics</h5>
+                            <p class="mb-0 small text-muted">Performance overview across different time periods</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body" style="padding: 24px;">
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <div class="text-center p-3" style="background: #1e1e1e; border-radius: 8px;">
+                                <p class="text-muted mb-1 small">This Week</p>
+                                <h4 style="color: #4ec9b0;">{{ "%.1f"|format(success_rate_week) }}%</h4>
+                                <small class="text-muted">{{ fixes_this_week }} fixes</small>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="text-center p-3" style="background: #1e1e1e; border-radius: 8px;">
+                                <p class="text-muted mb-1 small">This Month</p>
+                                <h4 style="color: #4ec9b0;">{{ "%.1f"|format(success_rate_month) }}%</h4>
+                                <small class="text-muted">{{ fixes_this_month }} fixes</small>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="text-center p-3" style="background: #1e1e1e; border-radius: 8px;">
+                                <p class="text-muted mb-1 small">All Time</p>
+                                <h4 style="color: #4ec9b0;">{{ "%.1f"|format(success_rate) }}%</h4>
+                                <small class="text-muted">{{ total_fixes }} total fixes</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row mt-3">
+                        <div class="col-12">
+                            <div class="progress" style="height: 25px; background: #1e1e1e;">
+                                <div class="progress-bar bg-success" role="progressbar" 
+                                     style="width: {{ success_rate }}%" 
+                                     aria-valuenow="{{ success_rate }}" 
+                                     aria-valuemin="0" 
+                                     aria-valuemax="100">
+                                    {{ "%.0f"|format(success_rate) }}% Success
+                                </div>
+                                <div class="progress-bar bg-danger" role="progressbar" 
+                                     style="width: {{ 100 - success_rate }}%" 
+                                     aria-valuenow="{{ 100 - success_rate }}" 
+                                     aria-valuemin="0" 
+                                     aria-valuemax="100">
+                                    {{ "%.0f"|format(100 - success_rate) }}% Failed
+                                </div>
+                            </div>
+                            <div class="d-flex justify-content-between mt-2">
+                                <small class="text-muted">Successful: {{ successful_fixes }}</small>
+                                <small class="text-muted">Failed: {{ failed_fixes }}</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <div class="row g-4">
+        <!-- Left Column - Main Content -->
+        <div class="col-lg-8">
+            <!-- Recent Fixes -->
+            <div class="card mb-4" style="background: #252526; border: 1px solid #3c3c3c; border-radius: 16px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);">
+                <div class="card-header" style="background: linear-gradient(135deg, #2d2d30 0%, #252526 100%); color: #cccccc; border-bottom: 1px solid #3c3c3c; border-radius: 16px 16px 0 0; padding: 20px 24px;">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div class="d-flex align-items-center">
+                            <div style="width: 40px; height: 40px; background: linear-gradient(135deg, #4ec9b0 0%, #007acc 100%); border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-right: 12px;">
+                                <i class="fas fa-history" style="color: #ffffff;"></i>
+                            </div>
+                            <div>
+                                <h5 class="mb-0" style="color: #ffffff; font-weight: 600;">Recent Fixes</h5>
+                                <p class="mb-0 small text-muted">Your latest IT issue resolutions</p>
+                            </div>
+                        </div>
+                        <a href="{{ url_for('chat') }}" class="btn btn-sm btn-primary" style="background: linear-gradient(135deg, #4ec9b0 0%, #007acc 100%); border: none; box-shadow: 0 2px 8px rgba(78, 201, 176, 0.3);">
+                            <i class="fas fa-plus me-1"></i>New Fix
+                        </a>
+                    </div>
+                </div>
+                <div class="card-body" style="background: #252526; padding: 24px;">
+                    {% if fix_history %}
+                    <div class="list-group list-group-flush">
+                        {% for fix in fix_history[:10] %}
+                        <div class="list-group-item mb-2" 
+                             style="background: linear-gradient(135deg, rgba(78, 201, 176, 0.05) 0%, rgba(0, 122, 204, 0.05) 100%); border: 1px solid rgba(78, 201, 176, 0.2); border-radius: 12px; color: #cccccc; padding: 16px; transition: all 0.2s ease;"
+                             onmouseover="this.style.borderColor='#4ec9b0'; this.style.boxShadow='0 4px 12px rgba(78, 201, 176, 0.15)'"
+                             onmouseout="this.style.borderColor='rgba(78, 201, 176, 0.2)'; this.style.boxShadow='none'">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div class="flex-grow-1">
+                                    <div class="d-flex align-items-center mb-2">
+                                        <div style="width: 36px; height: 36px; background: {% if fix.success %}linear-gradient(135deg, #4ec9b0 0%, #3da89a 100%){% else %}linear-gradient(135deg, #ffc107 0%, #e0a800 100%){% endif %}; border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-right: 12px;">
+                                            <i class="fas fa-{% if fix.success %}check{% else %}exclamation-triangle{% endif %}" style="color: #ffffff; font-size: 0.9rem;"></i>
+                                        </div>
+                                        <div class="flex-grow-1">
+                                            <h6 class="mb-1" style="color: #ffffff; font-weight: 500; font-size: 0.95rem;">{{ fix.issue_description or 'IT Issue' }}</h6>
+                                            <p class="mb-0 small text-muted" style="font-size: 0.8rem;">
+                                                <i class="fas fa-calendar me-1"></i>{{ fix.created_at[:19] if fix.created_at else 'N/A' }}
+                                                {% if fix.commands_executed %}
+                                                <span class="ms-3"><i class="fas fa-terminal me-1"></i>{{ fix.commands_executed.split(',')|length }} commands</span>
+                                                {% endif %}
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="ms-3">
+                                    {% if fix.success %}
+                                    <span class="badge bg-success" style="padding: 6px 12px; border-radius: 6px; font-weight: 500;">
+                                        <i class="fas fa-check me-1"></i>Success
+                                    </span>
+                                    {% else %}
+                                    <span class="badge bg-warning text-dark" style="padding: 6px 12px; border-radius: 6px; font-weight: 500;">
+                                        <i class="fas fa-exclamation-triangle me-1"></i>Partial
+                                    </span>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% else %}
+                    <div class="text-center py-5">
+                        <div style="width: 80px; height: 80px; background: linear-gradient(135deg, rgba(78, 201, 176, 0.2) 0%, rgba(0, 122, 204, 0.2) 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;">
+                            <i class="fas fa-inbox" style="color: #4ec9b0; font-size: 2rem;"></i>
+                        </div>
+                        <h5 style="color: #ffffff; margin-bottom: 10px;">No fixes yet</h5>
+                        <p class="text-muted mb-4">Start chatting to get help with your IT issues!</p>
+                        <a href="{{ url_for('chat') }}" class="btn btn-primary" style="background: linear-gradient(135deg, #4ec9b0 0%, #007acc 100%); border: none; box-shadow: 0 4px 12px rgba(78, 201, 176, 0.3); padding: 12px 24px; border-radius: 10px;">
+                            <i class="fas fa-comments me-2"></i>Start Chat
+                        </a>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Subscription Details -->
+            <div class="card" style="background: #252526; border: 1px solid #3c3c3c; border-radius: 16px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);">
+                <div class="card-header" style="background: linear-gradient(135deg, #2d2d30 0%, #252526 100%); color: #cccccc; border-bottom: 1px solid #3c3c3c; border-radius: 16px 16px 0 0; padding: 20px 24px;">
+                    <div class="d-flex align-items-center">
+                        <div style="width: 40px; height: 40px; background: linear-gradient(135deg, #17a2b8 0%, #138496 100%); border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-right: 12px;">
+                            <i class="fas fa-credit-card" style="color: #ffffff;"></i>
+                        </div>
+                        <div>
+                            <h5 class="mb-0" style="color: #ffffff; font-weight: 600;">Subscription Details</h5>
+                            <p class="mb-0 small text-muted">Manage your plan and billing</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body" style="background: #252526; padding: 24px;">
+                    {% if subscription %}
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <div class="p-3" style="background: linear-gradient(135deg, rgba(78, 201, 176, 0.05) 0%, rgba(0, 122, 204, 0.05) 100%); border-radius: 12px; border: 1px solid rgba(78, 201, 176, 0.2);">
+                                <p class="mb-2 small text-muted" style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px;">Plan</p>
+                                <h5 class="mb-0" style="color: #4ec9b0; font-weight: 600;">{{ subscription.plan_name }}</h5>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="p-3" style="background: linear-gradient(135deg, rgba(78, 201, 176, 0.05) 0%, rgba(0, 122, 204, 0.05) 100%); border-radius: 12px; border: 1px solid rgba(78, 201, 176, 0.2);">
+                                <p class="mb-2 small text-muted" style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px;">Price</p>
+                                <h5 class="mb-0" style="color: #ffffff; font-weight: 600;">${{ "%.2f"|format(subscription.price_monthly) }}/month</h5>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="p-3" style="background: linear-gradient(135deg, rgba(78, 201, 176, 0.05) 0%, rgba(0, 122, 204, 0.05) 100%); border-radius: 12px; border: 1px solid rgba(78, 201, 176, 0.2);">
+                                <p class="mb-2 small text-muted" style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px;">Status</p>
+                                <span class="badge bg-success" style="padding: 6px 12px; border-radius: 6px; font-weight: 500;">
+                                    <i class="fas fa-check-circle me-1"></i>Active
+                                </span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="p-3" style="background: linear-gradient(135deg, rgba(78, 201, 176, 0.05) 0%, rgba(0, 122, 204, 0.05) 100%); border-radius: 12px; border: 1px solid rgba(78, 201, 176, 0.2);">
+                                <p class="mb-2 small text-muted" style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px;">Renews</p>
+                                <p class="mb-0" style="color: #ffffff; font-weight: 500;">{{ subscription.period_end[:10] if subscription.period_end else 'N/A' }}</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-4 pt-4" style="border-top: 1px solid #3c3c3c;">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <p class="mb-1 small text-muted" style="text-transform: uppercase; letter-spacing: 0.5px;">Plan Features</p>
+                                <p class="mb-0 small" style="color: #cccccc;">{{ subscription.features }}</p>
+                            </div>
+                            {% if is_solo_plan %}
+                            <button class="btn btn-sm btn-primary" onclick="showPlans()" style="background: linear-gradient(135deg, #4ec9b0 0%, #007acc 100%); border: none; box-shadow: 0 2px 8px rgba(78, 201, 176, 0.3); border-radius: 8px; padding: 8px 16px;">
+                                <i class="fas fa-arrow-up me-1"></i>Upgrade
+                            </button>
+                            {% else %}
+                            <button class="btn btn-sm btn-outline-primary" onclick="showPlans()" style="border-radius: 8px; padding: 8px 16px;">
+                                <i class="fas fa-exchange-alt me-1"></i>Change Plan
+                            </button>
+                            {% endif %}
+                        </div>
+                    </div>
+                    {% else %}
+                    <div class="text-center py-5">
+                        <div style="width: 80px; height: 80px; background: linear-gradient(135deg, rgba(78, 201, 176, 0.2) 0%, rgba(0, 122, 204, 0.2) 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;">
+                            <i class="fas fa-credit-card" style="color: #4ec9b0; font-size: 2rem;"></i>
+                        </div>
+                        <h5 style="color: #ffffff; margin-bottom: 10px;">No active subscription</h5>
+                        <p class="text-muted mb-4">Subscribe to a plan to get started with Pingpal</p>
+                        <button class="btn btn-primary" onclick="showPlans()" style="background: linear-gradient(135deg, #4ec9b0 0%, #007acc 100%); border: none; box-shadow: 0 4px 12px rgba(78, 201, 176, 0.3); padding: 12px 24px; border-radius: 10px;">
+                            <i class="fas fa-rocket me-2"></i>Choose a Plan
+                        </button>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Column - Sidebar -->
+        <div class="col-lg-4 mb-4">
+            <!-- Quick Actions -->
+            <div class="card mb-4" style="background: #252526; border: 1px solid #3c3c3c; border-radius: 16px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);">
+                <div class="card-header" style="background: linear-gradient(135deg, #2d2d30 0%, #252526 100%); color: #cccccc; border-bottom: 1px solid #3c3c3c; border-radius: 16px 16px 0 0; padding: 20px 24px;">
+                    <div class="d-flex align-items-center">
+                        <div style="width: 40px; height: 40px; background: linear-gradient(135deg, #4ec9b0 0%, #007acc 100%); border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-right: 12px;">
+                            <i class="fas fa-bolt" style="color: #ffffff;"></i>
+                        </div>
+                        <div>
+                            <h5 class="mb-0" style="color: #ffffff; font-weight: 600;">Quick Actions</h5>
+                            <p class="mb-0 small text-muted">Common tasks and shortcuts</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body" style="background: #252526; padding: 20px;">
+                    <div class="d-grid gap-3">
+                        <a href="{{ url_for('chat') }}" class="btn btn-outline-primary" style="border-radius: 10px; padding: 12px; text-align: left; transition: all 0.2s ease;"
+                           onmouseover="this.style.background='linear-gradient(135deg, rgba(78, 201, 176, 0.1) 0%, rgba(0, 122, 204, 0.1) 100%)'; this.style.borderColor='#4ec9b0'"
+                           onmouseout="this.style.background='transparent'; this.style.borderColor='#3c3c3c'">
+                            <i class="fas fa-comments me-2"></i>Start New Chat
+                        </a>
+                        <button class="btn btn-outline-primary" onclick="showFixHistory()" style="border-radius: 10px; padding: 12px; text-align: left; transition: all 0.2s ease;"
+                                onmouseover="this.style.background='linear-gradient(135deg, rgba(78, 201, 176, 0.1) 0%, rgba(0, 122, 204, 0.1) 100%)'; this.style.borderColor='#4ec9b0'"
+                                onmouseout="this.style.background='transparent'; this.style.borderColor='#3c3c3c'">
+                            <i class="fas fa-history me-2"></i>View All Fixes
+                        </button>
+                        <button class="btn btn-outline-primary" onclick="showShareModal()" style="border-radius: 10px; padding: 12px; text-align: left; transition: all 0.2s ease;"
+                                onmouseover="this.style.background='linear-gradient(135deg, rgba(78, 201, 176, 0.1) 0%, rgba(0, 122, 204, 0.1) 100%)'; this.style.borderColor='#4ec9b0'"
+                                onmouseout="this.style.background='transparent'; this.style.borderColor='#3c3c3c'">
+                            <i class="fas fa-share-alt me-2"></i>Share Fixes
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Account Settings -->
+            <div class="card mb-4" style="background: #252526; border: 1px solid #3c3c3c; border-radius: 16px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);">
+                <div class="card-header" style="background: linear-gradient(135deg, #2d2d30 0%, #252526 100%); color: #cccccc; border-bottom: 1px solid #3c3c3c; border-radius: 16px 16px 0 0; padding: 20px 24px;">
+                    <div class="d-flex align-items-center">
+                        <div style="width: 40px; height: 40px; background: linear-gradient(135deg, #4ec9b0 0%, #007acc 100%); border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-right: 12px;">
+                            <i class="fas fa-cog" style="color: #ffffff;"></i>
+                        </div>
+                        <div>
+                            <h5 class="mb-0" style="color: #ffffff; font-weight: 600;">Account Settings</h5>
+                            <p class="mb-0 small text-muted">Manage your account preferences</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body" style="background: #252526; padding: 20px;">
+                    <div class="d-grid gap-3">
+                        <a href="{{ url_for('settings') }}" class="btn btn-outline-primary" style="border-radius: 10px; padding: 12px; text-align: left; transition: all 0.2s ease;"
+                           onmouseover="this.style.background='linear-gradient(135deg, rgba(78, 201, 176, 0.1) 0%, rgba(0, 122, 204, 0.1) 100%)'; this.style.borderColor='#4ec9b0'"
+                           onmouseout="this.style.background='transparent'; this.style.borderColor='#3c3c3c'">
+                            <i class="fas fa-user me-2"></i>Profile Settings
+                        </a>
+                        <a href="{{ url_for('billing') }}" class="btn btn-outline-primary" style="border-radius: 10px; padding: 12px; text-align: left; transition: all 0.2s ease;"
+                           onmouseover="this.style.background='linear-gradient(135deg, rgba(78, 201, 176, 0.1) 0%, rgba(0, 122, 204, 0.1) 100%)'; this.style.borderColor='#4ec9b0'"
+                           onmouseout="this.style.background='transparent'; this.style.borderColor='#3c3c3c'">
+                            <i class="fas fa-receipt me-2"></i>Billing & Payments
+                        </a>
+                        {% if is_family_plan and session.is_owner %}
+                        <a href="{{ url_for('family_management') }}" class="btn btn-outline-primary" style="border-radius: 10px; padding: 12px; text-align: left; transition: all 0.2s ease;"
+                           onmouseover="this.style.background='linear-gradient(135deg, rgba(78, 201, 176, 0.1) 0%, rgba(0, 122, 204, 0.1) 100%)'; this.style.borderColor='#4ec9b0'"
+                           onmouseout="this.style.background='transparent'; this.style.borderColor='#3c3c3c'">
+                            <i class="fas fa-users me-2"></i>Manage Members
+                        </a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Family Members (Owner Only) -->
+            {% if session.is_owner and family_members %}
+            <div class="card" style="background: #252526; border: 1px solid #3c3c3c; border-radius: 16px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);">
+                <div class="card-header" style="background: linear-gradient(135deg, #2d2d30 0%, #252526 100%); color: #cccccc; border-bottom: 1px solid #3c3c3c; border-radius: 16px 16px 0 0; padding: 20px 24px;">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div class="d-flex align-items-center">
+                            <div style="width: 40px; height: 40px; background: linear-gradient(135deg, #ffc107 0%, #e0a800 100%); border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-right: 12px;">
+                                <i class="fas fa-users" style="color: #ffffff;"></i>
+                            </div>
+                            <div>
+                                <h5 class="mb-0" style="color: #ffffff; font-weight: 600;">Family Members</h5>
+                                <p class="mb-0 small text-muted">{{ family_members|length }} member{{ 's' if family_members|length != 1 else '' }}</p>
+                            </div>
+                        </div>
+                        <a href="{{ url_for('family_management') }}" class="btn btn-sm btn-primary" style="background: linear-gradient(135deg, #4ec9b0 0%, #007acc 100%); border: none; box-shadow: 0 2px 8px rgba(78, 201, 176, 0.3); border-radius: 8px;">
+                            <i class="fas fa-plus me-1"></i>Add Member
+                        </a>
+                    </div>
+                </div>
+                <div class="card-body" style="background: #252526; padding: 0;">
+                    <div class="members-list-container" style="max-height: 300px; overflow-y: auto; padding: 20px;">
+                        <style>
+                            .members-list-container::-webkit-scrollbar {
+                                width: 8px;
+                            }
+                            .members-list-container::-webkit-scrollbar-track {
+                                background: #1e1e1e;
+                                border-radius: 4px;
+                            }
+                            .members-list-container::-webkit-scrollbar-thumb {
+                                background: #4ec9b0;
+                                border-radius: 4px;
+                            }
+                            .members-list-container::-webkit-scrollbar-thumb:hover {
+                                background: #3da89a;
+                            }
+                        </style>
+                        <div class="list-group list-group-flush">
+                            {% for member in family_members %}
+                            <div class="list-group-item d-flex justify-content-between align-items-center mb-2" 
+                                 onclick="window.location.href='{{ url_for('family_management') }}'"
+                                 style="background: #1e1e1e; border: 1px solid #3c3c3c; border-radius: 8px; color: #cccccc; cursor: pointer; transition: all 0.2s ease;"
+                                 onmouseover="this.style.borderColor='#4ec9b0'; this.style.transform='translateX(3px)'"
+                                 onmouseout="this.style.borderColor='#3c3c3c'; this.style.transform='translateX(0)'">
+                                <div class="flex-grow-1">
+                                    <div class="d-flex align-items-center mb-1">
+                                        <p class="mb-0 me-2" style="color: #ffffff; font-size: 0.9rem;">{{ member.full_name or member.email }}</p>
+                                        {% if member.status == 'pending' %}
+                                        <span class="badge bg-warning text-dark" style="font-size: 0.7rem;">
+                                            <i class="fas fa-clock me-1"></i>Pending
+                                        </span>
+                                        {% else %}
+                                        <span class="badge bg-success" style="font-size: 0.7rem;">
+                                            <i class="fas fa-check me-1"></i>Active
+                                        </span>
+                                        {% endif %}
+                                    </div>
+                                    <p class="mb-0 small text-muted" style="font-size: 0.8rem;">{{ member.email }}</p>
+                                    {% if member.status == 'pending' %}
+                                    <p class="mb-0 small text-info mt-1" style="font-size: 0.75rem;">
+                                        <i class="fas fa-key me-1"></i>Invite Code: <code style="background: #252526; padding: 2px 6px; border-radius: 3px; color: #4ec9b0;">{{ member.invite_code }}</code>
+                                    </p>
+                                    {% endif %}
+                                </div>
+                                <i class="fas fa-chevron-right text-muted ms-2" style="font-size: 0.8rem;"></i>
+                            </div>
+                            {% endfor %}
+                        </div>
+                        <div class="text-center mt-2">
+                            <small class="text-muted">
+                                <i class="fas fa-info-circle me-1"></i>Click a member or <a href="{{ url_for('family_management') }}" style="color: #4ec9b0;">manage all members</a>
+                            </small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<!-- Share Fixes Modal -->
+<div class="modal fade" id="shareModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content" style="background: #252526; border: 1px solid #3c3c3c;">
+            <div class="modal-header" style="border-bottom: 1px solid #3c3c3c;">
+                <h5 class="modal-title" style="color: #ffffff;">
+                    <i class="fas fa-share-alt me-2"></i>Share Your Fixes
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" style="color: #cccccc;">
+                <p>Share your successful fixes with friends and help them solve similar issues!</p>
+                <div class="mb-3">
+                    <label class="form-label">Select a fix to share:</label>
+                    <select class="form-select" id="shareFixSelect" style="background: #1e1e1e; border: 1px solid #3c3c3c; color: #ffffff;">
+                        <option>Loading fixes...</option>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Share via:</label>
+                    <div class="d-grid gap-2">
+                        <button class="btn btn-outline-primary" onclick="shareViaEmail()">
+                            <i class="fas fa-envelope me-2"></i>Email
+                        </button>
+                        <button class="btn btn-outline-info" onclick="shareViaLink()">
+                            <i class="fas fa-link me-2"></i>Copy Link
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Plans Modal -->
+<div class="modal fade" id="plansModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content" style="background: #252526; border: 1px solid #3c3c3c;">
+            <div class="modal-header" style="border-bottom: 1px solid #3c3c3c;">
+                <h5 class="modal-title" style="color: #ffffff;">
+                    <i class="fas fa-credit-card me-2"></i>{% if is_solo_plan %}Upgrade Your Plan{% else %}Choose Your Plan{% endif %}
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" style="color: #cccccc;">
+                <div id="plansContent">
+                    <div class="text-center py-4">
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="visually-hidden">Loading...</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Share Modal
+function showShareModal() {
+    const modal = new bootstrap.Modal(document.getElementById('shareModal'));
+    modal.show();
+    
+    // Load fix history for sharing
+    fetch('/api/fixes/history')
+        .then(response => response.json())
+        .then(data => {
+            if (data.success && data.history.length > 0) {
+                const select = document.getElementById('shareFixSelect');
+                select.innerHTML = '<option value="">Select a fix...</option>';
+                data.history.forEach(fix => {
+                    const option = document.createElement('option');
+                    option.value = fix.id;
+                    option.textContent = `${fix.issue_description || 'IT Issue'} - ${fix.created_at ? fix.created_at.substring(0, 10) : 'N/A'}`;
+                    select.appendChild(option);
+                });
+            } else {
+                document.getElementById('shareFixSelect').innerHTML = '<option>No fixes to share yet</option>';
+            }
+        });
+}
+
+function shareViaEmail() {
+    const fixId = document.getElementById('shareFixSelect').value;
+    if (!fixId) {
+        alert('Please select a fix to share');
+        return;
+    }
+    window.location.href = `mailto:?subject=Pingpal Fix Share&body=I found a solution to an IT issue using Pingpal! Check it out.`;
+}
+
+function shareViaLink() {
+    const fixId = document.getElementById('shareFixSelect').value;
+    if (!fixId) {
+        alert('Please select a fix to share');
+        return;
+    }
+    const link = `${window.location.origin}/share/fix/${fixId}`;
+    navigator.clipboard.writeText(link).then(() => {
+        alert('Link copied to clipboard!');
+    });
+}
+
+// Plans Modal
+function showPlans() {
+    const modal = new bootstrap.Modal(document.getElementById('plansModal'));
+    modal.show();
+    
+    // Update modal title based on current plan
+    const modalTitle = document.querySelector('#plansModal .modal-title');
+    {% if is_solo_plan %}
+    if (modalTitle) {
+        modalTitle.innerHTML = '<i class="fas fa-arrow-up me-2"></i>Upgrade Your Plan';
+    }
+    {% endif %}
+    
+    fetch('/api/subscription/plans')
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                let html = '<div class="row">';
+                {% if is_solo_plan %}
+                const isUpgrade = true;
+                {% else %}
+                const isUpgrade = false;
+                {% endif %}
+                data.plans.forEach(plan => {
+                    html += `
+                        <div class="col-md-6 mb-3">
+                            <div class="card border-primary h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">${plan.name}</h5>
+                                    <h3 class="text-primary">$${plan.price_monthly}/month</h3>
+                                    <p class="text-muted">${plan.features}</p>
+                                    <p class="small text-muted">Max users: ${plan.max_users}</p>
+                                    <button class="btn btn-primary w-100" onclick="subscribeToPlan(${plan.id})">
+                                        ${isUpgrade ? 'Upgrade Now' : 'Choose Plan'}
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+                html += '</div>';
+                document.getElementById('plansContent').innerHTML = html;
+            }
+        });
+}
+
+function subscribeToPlan(planId) {
+    fetch('/api/subscription/subscribe', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ plan_id: planId })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            alert('Subscription created successfully!');
+            location.reload();
+        } else {
+            alert('Error: ' + data.error);
+        }
+    });
+}
+
+// Family Management
+function showAddFamilyMemberModal() {
+    const modal = `
+        <div class="modal fade" id="addFamilyMemberModal" tabindex="-1">
+            <div class="modal-dialog">
+                <div class="modal-content" style="background: #252526; border: 1px solid #3c3c3c;">
+                    <div class="modal-header" style="background: #2d2d30; border-bottom: 1px solid #3c3c3c;">
+                        <h5 class="modal-title" style="color: #ffffff;">
+                            <i class="fas fa-user-plus me-2" style="color: #4ec9b0;"></i>Add Family Member
+                        </h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body" style="color: #cccccc;">
+                        <div class="alert alert-info mb-3" style="background: #1e3a5f; border: 1px solid #4ec9b0; color: #ffffff;">
+                            <i class="fas fa-info-circle me-2"></i>
+                            <strong>How it works:</strong> Enter the person's name and email. They'll receive an invite code to create their account. 
+                            They'll appear as "Pending" until they sign up.
+                        </div>
+                        <form id="addFamilyMemberForm">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="memberFirstName" class="form-label" style="color: #ffffff; font-weight: 500;">
+                                        First Name <span class="text-danger">*</span>
+                                    </label>
+                                    <input type="text" class="form-control" id="memberFirstName" required
+                                           style="background: #1e1e1e; border: 1px solid #3c3c3c; color: #ffffff;"
+                                           placeholder="Enter first name">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="memberLastName" class="form-label" style="color: #ffffff; font-weight: 500;">
+                                        Last Name <span class="text-danger">*</span>
+                                    </label>
+                                    <input type="text" class="form-control" id="memberLastName" required
+                                           style="background: #1e1e1e; border: 1px solid #3c3c3c; color: #ffffff;"
+                                           placeholder="Enter last name">
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="memberEmail" class="form-label" style="color: #ffffff; font-weight: 500;">
+                                    Email Address <span class="text-danger">*</span>
+                                </label>
+                                <input type="email" class="form-control" id="memberEmail" required
+                                       style="background: #1e1e1e; border: 1px solid #3c3c3c; color: #ffffff;"
+                                       placeholder="Enter email address">
+                                <small class="text-muted">They'll receive an invite code at this email</small>
+                            </div>
+                            <div class="alert alert-info" style="background: #1e3a5f; border: 1px solid #4ec9b0; color: #ffffff;">
+                                <i class="fas fa-info-circle me-2"></i><strong>Payment:</strong> The $1.00 one-time fee will be charged when the member accepts the invite and creates their account.
+                            </div>
+                            <div class="alert alert-danger" style="background: #5c1e1e; border: 1px solid #dc3545; color: #ffffff; display: none;" id="addMemberError">
+                                <i class="fas fa-exclamation-circle me-2"></i><span id="addMemberErrorMsg"></span>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="modal-footer" style="background: #2d2d30; border-top: 1px solid #3c3c3c;">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <button type="button" class="btn btn-primary" onclick="addFamilyMember()">
+                            <i class="fas fa-user-plus me-1"></i>Add Member ($1)
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    `;
+    
+    // Remove existing modal if any
+    const existing = document.getElementById('addFamilyMemberModal');
+    if (existing) existing.remove();
+    
+    // Add modal to body
+    document.body.insertAdjacentHTML('beforeend', modal);
+    const bsModal = new bootstrap.Modal(document.getElementById('addFamilyMemberModal'));
+    bsModal.show();
+}
+
+function addFamilyMember() {
+    const firstName = document.getElementById('memberFirstName').value.trim();
+    const lastName = document.getElementById('memberLastName').value.trim();
+    const email = document.getElementById('memberEmail').value.trim();
+    const errorDiv = document.getElementById('addMemberError');
+    
+    if (!firstName || !lastName) {
+        document.getElementById('addMemberErrorMsg').textContent = 'First name and last name are required';
+        errorDiv.style.display = 'block';
+        return;
+    }
+    
+    if (!email) {
+        document.getElementById('addMemberErrorMsg').textContent = 'Email is required';
+        errorDiv.style.display = 'block';
+        return;
+    }
+    
+    errorDiv.style.display = 'none';
+    
+    fetch('/api/family/add-member', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ 
+            first_name: firstName, 
+            last_name: lastName, 
+            email: email 
+        })
+    })
+    .then(async response => {
+        const responseText = await response.text();
+        console.log('Add member response status:', response.status);
+        console.log('Add member response text:', responseText);
+        
+        let data;
+        try {
+            data = JSON.parse(responseText);
+        } catch (e) {
+            console.error('Failed to parse response:', e);
+            throw new Error('Invalid server response');
+        }
+        
+        if (!response.ok) {
+            throw new Error(data.error || `Server error: ${response.status}`);
+        }
+        
+        return data;
+    })
+    .then(data => {
+        if (data.success) {
+            // Close the modal
+            const modal = bootstrap.Modal.getInstance(document.getElementById('addFamilyMemberModal'));
+            if (modal) modal.hide();
+            
+            // Show invite code in alert (or could show a modal like in family management)
+            alert('Family member added! Invite code: ' + data.invite_code + '\\n\\n' +
+                  'Share this code with ' + data.email + ' so they can create their account.\\n\\n' +
+                  'Note: Email sending will be set up later - for now, share the code manually.');
+            location.reload();
+        } else {
+            document.getElementById('addMemberErrorMsg').textContent = data.error || 'Failed to add member';
+            errorDiv.style.display = 'block';
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        document.getElementById('addMemberErrorMsg').textContent = error.message || 'Network error. Please try again.';
+        errorDiv.style.display = 'block';
+    });
+}
+
+function copyInviteCode(code) {
+    navigator.clipboard.writeText(code).then(() => {
+        alert('Invite code copied to clipboard: ' + code);
+    }).catch(() => {
+        alert('Invite code: ' + code);
+    });
+}
+
+function generateInviteCode() {
+    // Legacy function - redirects to new modal
+    showAddFamilyMemberModal();
+}
+
+function removeMember(memberId) {
+    if (!confirm('Are you sure you want to remove this family member?')) return;
+    
+    fetch('/api/family/remove-member', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ member_id: memberId })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            location.reload();
+        } else {
+            alert('Error: ' + data.error);
+        }
+    });
+}
+
+function showFixHistory() {
+    // Scroll to fixes section
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// Account settings now redirects to dedicated page - function removed
+// Use: <a href="{{ url_for('settings') }}">Profile Settings</a>
+function showAccountSettings() {
+    // Redirect to settings page
+    window.location.href = '/settings';
+}
+        <div class="modal fade" id="accountSettingsModal" tabindex="-1">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content" style="background: #252526; border: 1px solid #3c3c3c;">
+                    <div class="modal-header" style="background: #2d2d30; border-bottom: 1px solid #3c3c3c;">
+                        <h5 class="modal-title" style="color: #ffffff;">
+                            <i class="fas fa-cog me-2" style="color: #4ec9b0;"></i>Account Settings
+                        </h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body" style="color: #cccccc; max-height: 70vh; overflow-y: auto;">
+                        <!-- Tabs Navigation -->
+                        <ul class="nav nav-tabs mb-4" role="tablist" style="border-bottom: 1px solid #3c3c3c;">
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link active" id="profile-tab" data-bs-toggle="tab" data-bs-target="#profile" type="button" role="tab" 
+                                        style="color: #cccccc; background: transparent; border: none; border-bottom: 2px solid #4ec9b0;">
+                                    <i class="fas fa-user me-2"></i>Profile
+                                </button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="security-tab" data-bs-toggle="tab" data-bs-target="#security" type="button" role="tab"
+                                        style="color: #cccccc; background: transparent; border: none;">
+                                    <i class="fas fa-shield-alt me-2"></i>Security
+                                </button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="preferences-tab" data-bs-toggle="tab" data-bs-target="#preferences" type="button" role="tab"
+                                        style="color: #cccccc; background: transparent; border: none;">
+                                    <i class="fas fa-sliders-h me-2"></i>Preferences
+                                </button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="data-tab" data-bs-toggle="tab" data-bs-target="#data" type="button" role="tab"
+                                        style="color: #cccccc; background: transparent; border: none;">
+                                    <i class="fas fa-database me-2"></i>Data & Privacy
+                                </button>
+                            </li>
+                        </ul>
+                        
+                        <!-- Tab Content -->
+                        <div class="tab-content">
+                            <!-- Profile Tab -->
+                            <div class="tab-pane fade show active" id="profile" role="tabpanel">
+                                <h6 class="mb-3" style="color: #4ec9b0;"><i class="fas fa-user me-2"></i>Profile Information</h6>
+                                <form id="profileForm">
+                                    <div class="mb-3">
+                                        <label for="profileFirstName" class="form-label" style="color: #ffffff;">First Name</label>
+                                        <input type="text" class="form-control" id="profileFirstName" 
+                                               style="background: #1e1e1e; border: 1px solid #3c3c3c; color: #ffffff;"
+                                               placeholder="Enter your first name">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="profileLastName" class="form-label" style="color: #ffffff;">Last Name</label>
+                                        <input type="text" class="form-control" id="profileLastName"
+                                               style="background: #1e1e1e; border: 1px solid #3c3c3c; color: #ffffff;"
+                                               placeholder="Enter your last name">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="profileEmail" class="form-label" style="color: #ffffff;">Email Address</label>
+                                        <input type="email" class="form-control" id="profileEmail"
+                                               style="background: #1e1e1e; border: 1px solid #3c3c3c; color: #ffffff;"
+                                               placeholder="Enter your email address">
+                                        <small class="text-muted">We'll send a verification email to your new address</small>
+                                    </div>
+                                    <div class="alert alert-info" style="background: #1e3a5f; border: 1px solid #4ec9b0; color: #ffffff; display: none;" id="profileSuccess">
+                                        <i class="fas fa-check-circle me-2"></i><span id="profileSuccessMsg"></span>
+                                    </div>
+                                    <div class="alert alert-danger" style="background: #5c1e1e; border: 1px solid #dc3545; color: #ffffff; display: none;" id="profileError">
+                                        <i class="fas fa-exclamation-circle me-2"></i><span id="profileErrorMsg"></span>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary">
+                                        <i class="fas fa-save me-2"></i>Save Changes
+                                    </button>
+                                </form>
+                            </div>
+                            
+                            <!-- Security Tab -->
+                            <div class="tab-pane fade" id="security" role="tabpanel">
+                                <h6 class="mb-3" style="color: #4ec9b0;"><i class="fas fa-shield-alt me-2"></i>Security Settings</h6>
+                                
+                                <!-- Change Password -->
+                                <div class="mb-4 pb-3" style="border-bottom: 1px solid #3c3c3c;">
+                                    <h6 class="mb-3" style="color: #ffffff;">Change Password</h6>
+                                    <form id="changePasswordForm">
+                                        <div class="mb-3">
+                                            <label for="currentPassword" class="form-label" style="color: #ffffff;">Current Password</label>
+                                            <input type="password" class="form-control" id="currentPassword" required
+                                                   style="background: #1e1e1e; border: 1px solid #3c3c3c; color: #ffffff;"
+                                                   placeholder="Enter your current password">
+                                        </div>
+                                        <div class="mb-3">
+                                            <label for="newPassword" class="form-label" style="color: #ffffff;">New Password</label>
+                                            <input type="password" class="form-control" id="newPassword" required
+                                                   minlength="8" maxlength="128"
+                                                   style="background: #1e1e1e; border: 1px solid #3c3c3c; color: #ffffff;"
+                                                   placeholder="Enter your new password">
+                                            <small class="text-muted">Must be at least 8 characters with uppercase, lowercase, number, and special character</small>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label for="confirmNewPassword" class="form-label" style="color: #ffffff;">Confirm New Password</label>
+                                            <input type="password" class="form-control" id="confirmNewPassword" required
+                                                   style="background: #1e1e1e; border: 1px solid #3c3c3c; color: #ffffff;"
+                                                   placeholder="Re-enter your new password">
+                                        </div>
+                                        <div class="alert alert-danger" style="background: #5c1e1e; border: 1px solid #dc3545; color: #ffffff; display: none;" id="passwordError">
+                                            <i class="fas fa-exclamation-circle me-2"></i><span id="passwordErrorMsg"></span>
+                                        </div>
+                                        <div class="alert alert-success" style="background: #1e3a5f; border: 1px solid #4ec9b0; color: #ffffff; display: none;" id="passwordSuccess">
+                                            <i class="fas fa-check-circle me-2"></i>Password changed successfully!
+                                        </div>
+                                        <button type="submit" class="btn btn-primary">
+                                            <i class="fas fa-key me-2"></i>Update Password
+                                        </button>
+                                    </form>
+                                </div>
+                                
+                                <!-- Security Info -->
+                                <div>
+                                    <h6 class="mb-3" style="color: #ffffff;">Account Security</h6>
+                                    <div class="card" style="background: #1e1e1e; border: 1px solid #3c3c3c;">
+                                        <div class="card-body">
+                                            <p class="mb-2"><strong style="color: #ffffff;">Account Created:</strong> <span id="accountCreatedDate" style="color: #cccccc;">Loading...</span></p>
+                                            <p class="mb-2"><strong style="color: #ffffff;">Last Login:</strong> <span id="lastLoginDate" style="color: #cccccc;">Loading...</span></p>
+                                            <p class="mb-0"><strong style="color: #ffffff;">Two-Factor Authentication:</strong> <span class="badge bg-secondary">Coming Soon</span></p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Preferences Tab -->
+                            <div class="tab-pane fade" id="preferences" role="tabpanel">
+                                <h6 class="mb-3" style="color: #4ec9b0;"><i class="fas fa-sliders-h me-2"></i>Preferences</h6>
+                                <form id="preferencesForm">
+                                    <div class="mb-3">
+                                        <label class="form-label" style="color: #ffffff;">Email Notifications</label>
+                                        <div class="form-check mb-2">
+                                            <input class="form-check-input" type="checkbox" id="emailFixes" checked
+                                                   style="background: #1e1e1e; border: 1px solid #3c3c3c; accent-color: #4ec9b0;">
+                                            <label class="form-check-label" for="emailFixes" style="color: #cccccc;">
+                                                Receive email notifications when fixes are completed
+                                            </label>
+                                        </div>
+                                        <div class="form-check mb-2">
+                                            <input class="form-check-input" type="checkbox" id="emailUpdates" checked
+                                                   style="background: #1e1e1e; border: 1px solid #3c3c3c; accent-color: #4ec9b0;">
+                                            <label class="form-check-label" for="emailUpdates" style="color: #cccccc;">
+                                                Receive product updates and tips
+                                            </label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="emailMarketing"
+                                                   style="background: #1e1e1e; border: 1px solid #3c3c3c; accent-color: #4ec9b0;">
+                                            <label class="form-check-label" for="emailMarketing" style="color: #cccccc;">
+                                                Receive marketing emails (optional)
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="alert alert-success" style="background: #1e3a5f; border: 1px solid #4ec9b0; color: #ffffff; display: none;" id="preferencesSuccess">
+                                        <i class="fas fa-check-circle me-2"></i>Preferences saved successfully!
+                                    </div>
+                                    <button type="submit" class="btn btn-primary">
+                                        <i class="fas fa-save me-2"></i>Save Preferences
+                                    </button>
+                                </form>
+                            </div>
+                            
+                            <!-- Data & Privacy Tab -->
+                            <div class="tab-pane fade" id="data" role="tabpanel">
+                                <h6 class="mb-3" style="color: #4ec9b0;"><i class="fas fa-database me-2"></i>Data & Privacy</h6>
+                                
+                                <div class="mb-4">
+                                    <h6 style="color: #ffffff;"><i class="fas fa-download me-2"></i>Export Your Data</h6>
+                                    <p class="small">Download all your account data in JSON format (GDPR right to data portability).</p>
+                                    <button class="btn btn-outline-primary btn-sm" onclick="exportAccountData()">
+                                        <i class="fas fa-download me-1"></i>Export Data
+                                    </button>
+                                </div>
+                                
+                                <div class="pt-3" style="border-top: 1px solid #3c3c3c;">
+                                    <h6 style="color: #dc3545;"><i class="fas fa-trash me-2"></i>Delete Account</h6>
+                                    <p class="small text-warning">⚠️ This action cannot be undone. All your data will be permanently deleted within 30 days.</p>
+                                    <button class="btn btn-outline-danger btn-sm" onclick="confirmAccountDeletion()">
+                                        <i class="fas fa-trash me-1"></i>Delete Account
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    `;
+    
+    // Remove existing modal if any
+    const existing = document.getElementById('accountSettingsModal');
+    if (existing) existing.remove();
+    
+    // Add modal to body
+    document.body.insertAdjacentHTML('beforeend', modal);
+    const bsModal = new bootstrap.Modal(document.getElementById('accountSettingsModal'));
+    bsModal.show();
+    
+    // Load user profile data
+    loadUserProfile();
+    
+    // Setup form handlers
+    setupAccountSettingsForms();
+}
+
+function loadUserProfile() {
+    fetch('/api/account/profile')
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                const user = data.user;
+                // Split full name into first and last
+                const nameParts = (user.full_name || '').split(' ');
+                const firstNameField = document.getElementById('profileFirstName');
+                const lastNameField = document.getElementById('profileLastName');
+                const emailField = document.getElementById('profileEmail');
+                
+                if (firstNameField) firstNameField.value = nameParts[0] || '';
+                if (lastNameField) lastNameField.value = nameParts.slice(1).join(' ') || '';
+                if (emailField) emailField.value = user.email || '';
+                
+                // Load security info
+                const accountCreatedDate = document.getElementById('accountCreatedDate');
+                const lastLoginDate = document.getElementById('lastLoginDate');
+                if (accountCreatedDate && user.created_at) {
+                    accountCreatedDate.textContent = new Date(user.created_at).toLocaleDateString();
+                }
+                if (lastLoginDate) {
+                    if (user.last_login) {
+                        lastLoginDate.textContent = new Date(user.last_login).toLocaleDateString();
+                    } else {
+                        lastLoginDate.textContent = 'Never';
+                    }
+                }
+                
+                // Load preferences (if stored)
+                if (user.preferences) {
+                    const prefs = user.preferences;
+                    const emailFixes = document.getElementById('emailFixes');
+                    const emailUpdates = document.getElementById('emailUpdates');
+                    const emailMarketing = document.getElementById('emailMarketing');
+                    if (emailFixes && prefs.email_fixes !== undefined) emailFixes.checked = prefs.email_fixes;
+                    if (emailUpdates && prefs.email_updates !== undefined) emailUpdates.checked = prefs.email_updates;
+                    if (emailMarketing && prefs.email_marketing !== undefined) emailMarketing.checked = prefs.email_marketing;
+                }
+            }
+        })
+        .catch(error => {
+            console.error('Error loading profile:', error);
+        });
+}
+
+function setupAccountSettingsForms() {
+    // Profile form
+    const profileForm = document.getElementById('profileForm');
+    if (profileForm) {
+        profileForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const firstName = document.getElementById('profileFirstName').value.trim();
+            const lastName = document.getElementById('profileLastName').value.trim();
+            const email = document.getElementById('profileEmail').value.trim();
+            
+            const errorDiv = document.getElementById('profileError');
+            const successDiv = document.getElementById('profileSuccess');
+            if (errorDiv) errorDiv.style.display = 'none';
+            if (successDiv) successDiv.style.display = 'none';
+            
+            try {
+                const response = await fetch('/api/account/update-profile', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        first_name: firstName,
+                        last_name: lastName,
+                        email: email
+                    })
+                });
+                
+                const data = await response.json();
+                if (data.success) {
+                    if (successDiv) {
+                        document.getElementById('profileSuccessMsg').textContent = 'Profile updated successfully!';
+                        successDiv.style.display = 'block';
+                    }
+                    // Update session name if name changed
+                    if (data.user && data.user.full_name) {
+                        setTimeout(() => location.reload(), 1500);
+                    }
+                } else {
+                    if (errorDiv) {
+                        document.getElementById('profileErrorMsg').textContent = data.error || 'Failed to update profile';
+                        errorDiv.style.display = 'block';
+                    }
+                }
+            } catch (error) {
+                if (errorDiv) {
+                    document.getElementById('profileErrorMsg').textContent = 'Network error. Please try again.';
+                    errorDiv.style.display = 'block';
+                }
+            }
+        });
+    }
+    
+    // Change password form
+    const passwordForm = document.getElementById('changePasswordForm');
+    if (passwordForm) {
+        passwordForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const currentPassword = document.getElementById('currentPassword').value;
+            const newPassword = document.getElementById('newPassword').value;
+            const confirmPassword = document.getElementById('confirmNewPassword').value;
+            
+            const errorDiv = document.getElementById('passwordError');
+            const successDiv = document.getElementById('passwordSuccess');
+            if (errorDiv) errorDiv.style.display = 'none';
+            if (successDiv) successDiv.style.display = 'none';
+            
+            // Validate passwords match
+            if (newPassword !== confirmPassword) {
+                if (errorDiv) {
+                    document.getElementById('passwordErrorMsg').textContent = 'New passwords do not match';
+                    errorDiv.style.display = 'block';
+                }
+                return;
+            }
+            
+            // Validate password strength
+            if (newPassword.length < 8) {
+                if (errorDiv) {
+                    document.getElementById('passwordErrorMsg').textContent = 'Password must be at least 8 characters';
+                    errorDiv.style.display = 'block';
+                }
+                return;
+            }
+            
+            try {
+                const response = await fetch('/api/account/change-password', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        current_password: currentPassword,
+                        new_password: newPassword
+                    })
+                });
+                
+                const data = await response.json();
+                if (data.success) {
+                    if (successDiv) {
+                        successDiv.style.display = 'block';
+                        passwordForm.reset();
+                        setTimeout(() => {
+                            successDiv.style.display = 'none';
+                        }, 3000);
+                    }
+                } else {
+                    if (errorDiv) {
+                        document.getElementById('passwordErrorMsg').textContent = data.error || 'Failed to change password';
+                        errorDiv.style.display = 'block';
+                    }
+                }
+            } catch (error) {
+                if (errorDiv) {
+                    document.getElementById('passwordErrorMsg').textContent = 'Network error. Please try again.';
+                    errorDiv.style.display = 'block';
+                }
+            }
+        });
+    }
+    
+    // Preferences form
+    const preferencesForm = document.getElementById('preferencesForm');
+    if (preferencesForm) {
+        preferencesForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const preferences = {
+                email_fixes: document.getElementById('emailFixes').checked,
+                email_updates: document.getElementById('emailUpdates').checked,
+                email_marketing: document.getElementById('emailMarketing').checked
+            };
+            
+            const successDiv = document.getElementById('preferencesSuccess');
+            
+            try {
+                const response = await fetch('/api/account/update-preferences', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ preferences })
+                });
+                
+                const data = await response.json();
+                if (data.success && successDiv) {
+                    successDiv.style.display = 'block';
+                    setTimeout(() => {
+                        successDiv.style.display = 'none';
+                    }, 3000);
+                }
+            } catch (error) {
+                console.error('Error updating preferences:', error);
+            }
+        });
+    }
+}
+
+function exportAccountData() {
+    fetch('/api/account/export')
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                // Download as JSON file
+                const blob = new Blob([JSON.stringify(data.data, null, 2)], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `pingpal-data-export-${new Date().toISOString().split('T')[0]}.json`;
+                a.click();
+                URL.revokeObjectURL(url);
+                alert('Data exported successfully!');
+            } else {
+                alert('Error exporting data: ' + (data.error || 'Unknown error'));
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            alert('Error exporting data');
+        });
+}
+
+function confirmAccountDeletion() {
+    if (confirm('⚠️ WARNING: This will permanently delete your account and all data.\n\nThis action cannot be undone. Are you absolutely sure?')) {
+        if (confirm('Final confirmation: Delete your Pingpal account permanently?')) {
+            fetch('/api/account/delete', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' }
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    alert('Account deleted. You will be logged out.');
+                    window.location.href = '/';
+                } else {
+                    alert('Error deleting account: ' + (data.error || 'Unknown error'));
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Error deleting account');
+            });
+        }
+    }
+}
+
+function showBilling() {
+    alert('Billing information coming soon!');
+}
+
+function showFamilyManagement() {
+    // Scroll to family section
+    window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+}
+
+// Initialize tooltips
+document.addEventListener('DOMContentLoaded', function() {
+    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+    var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+        return new bootstrap.Tooltip(tooltipTriggerEl);
+    });
+});
+</script>
+{% endblock %}

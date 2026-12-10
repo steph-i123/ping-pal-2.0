@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pingpal</title>
+<link rel="icon" href="/static/pingpal/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/pingpal/pp.css">
+</head>
+<body data-mode="app" data-page="home">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="pp-logo" viewBox="0 0 64 64">
+    <defs><linearGradient id="ppg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2cc7bd"/><stop offset="1" stop-color="#0a7a86"/></linearGradient></defs>
+    <rect x="1" y="1" width="62" height="62" rx="16" fill="#fff" stroke="#bfe6e3" stroke-width="2"/>
+    <path d="M23 50V16h13a11.5 11.5 0 0 1 0 23H23" fill="none" stroke="url(#ppg)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <!-- the same P in white, for the teal side icon -->
+  <symbol id="pp-mark" viewBox="0 0 64 64">
+    <path d="M23 50V16h13a11.5 11.5 0 0 1 0 23H23" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+</svg>
+
+<!-- Minimised: a small docked widget -->
+<button id="bubble" type="button" aria-label="Open Pingpal chat" title="Chat with Pingpal">
+  <svg class="logo"><use href="#pp-mark"/></svg>
+  <span id="bubble-badge" hidden></span>
+</button>
+
+<!-- Hovering over the side icon: a small bar with the options -->
+<div id="hoverbar" role="toolbar" aria-label="Pingpal options">
+  <button id="hb-chat" type="button" title="Chat with Pingpal">💬 Chat</button>
+  <button id="hb-max" type="button" title="Open the full window" aria-label="Maximise">⤢</button>
+  <button id="hb-min" type="button" title="Minimise to the Dock or taskbar" aria-label="Minimise">–</button>
+  <button id="hb-exit" type="button" title="Close Pingpal" aria-label="Exit Pingpal">✕</button>
+  <span class="hb-logo"><svg class="logo"><use href="#pp-mark"/></svg></span>
+</div>
+
+<div id="shell">
+  <aside id="nav" aria-label="Pingpal sections">
+    <div class="brand" id="brand-home" style="cursor:pointer" title="Back to the welcome page"><svg class="logo"><use href="#pp-logo"/></svg><span>Pingpal</span></div>
+    <nav>
+      <button id="nav-welcome" type="button" class="nav-item" title="Back to the welcome page"><span class="ic">←</span><span>Welcome page</span></button>
+      <button data-page="home" class="nav-item"><span class="ic">⌂</span><span>Home</span></button>
+      <button data-page="chat" class="nav-item"><span class="ic">✦</span><span>Chat</span></button>
+      <button data-page="ideas" class="nav-item"><span class="ic">?</span><span>What can I ask?</span></button>
+      <button data-page="fixes" class="nav-item"><span class="ic">✓</span><span>Past fixes</span></button>
+      <button data-page="reminders" class="nav-item"><span class="ic">⟳</span><span>Reminders</span><em id="nav-count" hidden></em></button>
+      <button data-page="contacts" class="nav-item"><span class="ic">☺</span><span>Contacts</span></button>
+      <button data-page="notes" class="nav-item"><span class="ic">✎</span><span>Notes</span></button>
+      <button data-page="company" class="nav-item"><span class="ic">▤</span><span>Company help</span></button>
+      <button data-page="account" class="nav-item"><span class="ic">◉</span><span>Account</span></button>
+      <button data-page="privacy" class="nav-item"><span class="ic">⛨</span><span>Privacy</span></button>
+      <button data-page="brain" class="nav-item"><span class="ic">◈</span><span>Advanced</span></button>
+    </nav>
+    <div class="nav-foot">
+      <div id="brain-pill" class="pill" title="Pingpal status"><i></i><span>Checking…</span></div>
+      <p class="tiny">Your data stays on this computer.</p>
+    </div>
+  </aside>
+
+  <main id="main">
+    <header id="topbar">
+      <div class="brand-mini"><svg class="logo"><use href="#pp-logo"/></svg><div><b>Pingpal</b><small id="panel-status">Your personal assistant</small></div></div>
+      <h1 id="page-title">Home</h1>
+      <div class="chat-actions" id="chat-actions">
+        <button id="btn-newchat" type="button" title="Start a fresh conversation">＋ New chat</button>
+        <button id="btn-ideas" type="button" title="See what you can ask">💡 Ideas</button>
+        <button id="btn-fixes" type="button" title="Things Pingpal has done">Past fixes</button>
+      </div>
+      <div class="win-actions">
+        <button id="btn-expand" type="button" title="Open the full app" aria-label="Open the full app">⤢</button>
+        <button id="btn-min" type="button" title="Minimise" aria-label="Minimise">–</button>
+        <button id="btn-close" type="button" title="Close Pingpal" aria-label="Close Pingpal" hidden>✕</button>
+      </div>
+    </header>
+
+    <!-- HOME -->
+    <section class="page" id="page-home">
+      <div class="hero">
+        <h2 id="greeting">Hello</h2>
+        <p>What can I help you with today?</p>
+      </div>
+      <form id="home-ask" class="home-ask" autocomplete="off">
+        <input id="home-input" maxlength="2000" placeholder="Ask Pingpal anything…" aria-label="Ask Pingpal">
+        <button class="primary" type="submit">Ask</button>
+      </form>
+      <p class="tiny home-hint">Open apps, write emails, print files, check the weather, fix problems. <a href="#" id="see-ideas">See what you can ask</a>.</p>
+      <div id="headsup" class="card headsup" hidden><h3>Heads-up</h3><div id="headsup-list"></div></div>
+    </section>
+
+    <!-- CHAT -->
+    <section class="page" id="page-chat">
+      <div id="messages" role="log" aria-live="polite"></div>
+      <div id="chips">
+        <button data-say="What's my day look like?">My day</button>
+        <button data-say="What's the weather?">Weather</button>
+        <button data-say="Open Outlook">Open an app</button>
+        <button data-say="My internet is slow">Slow internet</button>
+      </div>
+      <div id="attach-row" hidden><img id="attach-thumb" alt="Attached image preview"><span>Image attached</span><button id="attach-remove" type="button" aria-label="Remove image">✕</button></div>
+      <form id="composer" autocomplete="off">
+        <input type="file" id="file" accept="image/png,image/jpeg,image/gif,image/webp" hidden>
+        <button type="button" id="btn-attach" title="Attach a screenshot or photo" aria-label="Attach an image">📎</button>
+        <textarea id="input" rows="2" placeholder="Ask Pingpal anything…  e.g. “open Safari and look up pizza near me”" aria-label="Message Pingpal"></textarea>
+        <button type="submit" id="btn-send" aria-label="Send">➤</button>
+      </form>
+      <p class="tiny composer-hint">Enter to send · Shift+Enter for a new line</p>
+    </section>
+
+    <!-- IDEAS -->
+    <section class="page" id="page-ideas">
+      <p class="lead">Just type it the way you'd say it. Click any example to try it. Pingpal asks before it changes anything.</p>
+      <div class="ideas">
+        <div class="card"><h3>Apps and email</h3>
+          <button data-say="Open Outlook">Open Outlook</button>
+          <button data-say="Find my notes app and open it">Find my notes app and open it</button>
+          <button data-say="Write an email to my manager saying I'll be late tomorrow">Write an email saying I'll be late</button>
+          <button data-say="Open ChatGPT">Open ChatGPT</button>
+        </div>
+        <div class="card"><h3>Files and printing</h3>
+          <button data-say="Find my latest invoice">Find my latest invoice</button>
+          <button data-say="Print my latest invoice">Print my latest invoice</button>
+          <button data-say="Which printers do I have?">Which printers do I have?</button>
+          <button data-say="Print a test page">Print a test page</button>
+        </div>
+        <div class="card"><h3>Your day</h3>
+          <button data-say="What's my day look like?">What's my day look like?</button>
+          <button data-say="What's the weather this week?">What's the weather this week?</button>
+          <button data-say="Remind me every Friday at 3pm to back up my files">Remind me every Friday at 3pm</button>
+          <button data-say="Focus for an hour">Focus for an hour</button>
+        </div>
+        <div class="card"><h3>Remember things</h3>
+          <button data-say="Remember that my locker number is 12">Remember my locker number</button>
+          <button data-say="What's my locker number?">What's my locker number?</button>
+          <button data-say="Make a routine called Start my work day that opens Outlook, Chrome and Teams">Make a "Start my work day" routine</button>
+          <button data-say="Start my work day">Start my work day</button>
+        </div>
+        <div class="card"><h3>Computer trouble</h3>
+          <button data-say="My internet is slow. Can you check what's wrong?">My internet is slow</button>
+          <button data-say="My computer feels slow. Can you take a look?">My computer feels slow</button>
+          <button data-say="Show me what an Ethernet cable looks like">Show me an Ethernet cable</button>
+          <button data-say="What have you changed on my computer recently?">What have you changed lately?</button>
+        </div>
+        <div class="card"><h3>Anything else</h3>
+          <button data-say="Explain this error message in plain English">Explain an error message</button>
+          <button data-say="Help me write a polite reply to a customer complaint">Help me write a reply</button>
+          <button data-say="What's the difference between RAM and storage?">RAM versus storage</button>
+          <button data-say="Give me a packing list for a 3 day work trip">A packing list</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FIXES -->
+    <section class="page" id="page-fixes">
+      <p class="lead">Everything Pingpal changed on this computer, newest first. Nothing happens without your OK.</p>
+      <div id="fixes-list"></div>
+    </section>
+
+    <!-- REMINDERS -->
+    <section class="page" id="page-reminders">
+      <div class="card">
+        <h3>Your reminders</h3>
+        <form id="rem-form" class="inline-form">
+          <input id="rem-text" maxlength="200" placeholder="Remind me to…" aria-label="What to be reminded about" required>
+          <input id="rem-when" type="datetime-local" aria-label="When" required>
+          <select id="rem-repeat" aria-label="Repeat">
+            <option value="none">Once</option><option value="daily">Every day</option><option value="weekdays">Every weekday</option>
+            <option value="weekly">Every week</option><option value="monthly">Every month</option>
+          </select>
+          <button class="primary" type="submit">Add</button>
+        </form>
+        <p class="tiny" id="rem-msg" role="status">You can also just tell Pingpal: “remind me in 30 minutes to restart my computer”.</p>
+        <div id="my-reminders"></div>
+        <p class="tiny">Reminders pop up while Pingpal is running. The side bubble counts as running.</p>
+      </div>
+      <h3 class="section">Keeps coming back</h3>
+      <p class="lead">When the same fix is needed again and again, the real cause is probably still there. Pingpal points those out.</p>
+      <div id="reminders-list"></div>
+    </section>
+
+    <!-- CONTACTS -->
+    <section class="page" id="page-contacts">
+      <p class="lead">Save the people you email or message often. Then you can say “email Sam about Friday” and Pingpal knows who you mean. Contacts stay on this computer.</p>
+      <div class="card">
+        <form id="contact-form" class="inline-form">
+          <input id="ct-name" maxlength="60" placeholder="Name" aria-label="Name" required>
+          <input id="ct-nick" maxlength="40" placeholder="Nickname (optional)" aria-label="Nickname">
+          <input id="ct-email" maxlength="120" placeholder="email@company.com" inputmode="email" aria-label="Email" required>
+          <button class="primary" type="submit">Add</button>
+        </form>
+        <p class="tiny" id="ct-msg" role="status"></p>
+        <div id="contacts-list"></div>
+      </div>
+    </section>
+
+    <!-- NOTES -->
+    <section class="page" id="page-notes">
+      <p class="lead">Things you want Pingpal to remember, like a locker number or a printer code. You can also say “remember that my locker is 12”, and later ask “what’s my locker number?”. Notes stay on this computer.</p>
+      <div class="card">
+        <form id="note-form" class="inline-form">
+          <input id="note-text" maxlength="600" placeholder="Remember that…" aria-label="Note" required>
+          <button class="primary" type="submit">Save</button>
+        </form>
+        <span id="note-msg" class="msg" role="status"></span>
+      </div>
+      <div class="card"><h3>Your notes</h3><div id="notes-list"></div></div>
+      <h3 class="section">Routines</h3>
+      <p class="lead">A routine opens your usual apps with one request. Say “start my work day” in the chat, or make a new one by saying “make a routine called Start my work day that opens Outlook, Chrome and Teams”.</p>
+      <div class="card">
+        <div id="routines-list"></div>
+        <form id="routine-form" class="inline-form">
+          <input id="rt-name" maxlength="40" placeholder="Name, e.g. Start my work day" aria-label="Routine name" required>
+          <input id="rt-apps" maxlength="300" placeholder="Apps, separated by commas: Outlook, Chrome, Teams" aria-label="Apps to open" required>
+          <button type="submit">Add routine</button>
+        </form>
+        <span id="rt-msg" class="msg" role="status"></span>
+      </div>
+    </section>
+
+    <!-- COMPANY HELP -->
+    <section class="page" id="page-company">
+      <p class="lead">Add your company's own IT instructions (how to join the VPN, reset a password, who to call). Pingpal looks here first, so employees get answers that fit your workplace.</p>
+      <div class="card">
+        <form id="doc-form">
+          <label>Title<input id="doc-title" maxlength="100" placeholder="e.g. VPN setup" required></label>
+          <label>The instructions<textarea id="doc-text" rows="7" placeholder="Paste the steps here…" required></textarea></label>
+          <div class="inline-form">
+            <input type="file" id="doc-file" accept=".txt,.md,text/plain,text/markdown" hidden>
+            <button type="button" id="doc-pick">Load from a .txt or .md file</button>
+            <button class="primary" type="submit">Save these notes</button>
+          </div>
+        </form>
+        <p class="tiny" id="doc-msg" role="status">Only add instructions you're happy for the AI brain to read. With Claude, matching snippets are sent to Anthropic to answer a question.</p>
+      </div>
+      <div class="card"><h3>Saved notes</h3><div id="docs-list"></div></div>
+    </section>
+
+    <!-- ACCOUNT -->
+    <section class="page" id="page-account">
+      <div class="card narrow">
+        <h3>Your details</h3>
+        <label>Your name<input id="acc-name" maxlength="60" placeholder="e.g. Alex"></label>
+        <label>Your email<input id="acc-email" maxlength="120" placeholder="you@example.com" inputmode="email"></label>
+        <label>Where should email drafts open?
+          <select id="acc-mail">
+            <option value="default">My default mail app (Outlook app, Mail…)</option>
+            <option value="gmail">Gmail (in my browser)</option>
+            <option value="yahoo">Yahoo Mail (in my browser)</option>
+            <option value="outlook_web">Outlook on the web (work or school)</option>
+            <option value="outlook_live">Outlook.com / Hotmail</option>
+          </select>
+        </label>
+        <label>Your city (for the weather)<input id="acc-city" maxlength="80" placeholder="e.g. Edmonton"></label>
+        <label>Temperature
+          <select id="acc-units"><option value="metric">Celsius (°C), km/h</option><option value="imperial">Fahrenheit (°F), mph</option></select>
+        </label>
+        <p class="tiny">Weather comes from Open-Meteo.com. Only your city name is sent, and only when you ask for the weather or your day.</p>
+        <button id="acc-save" class="primary" type="button">Save</button>
+        <span id="acc-msg" class="msg" role="status"></span>
+        <p class="tiny">Pingpal only opens drafts. You always press Send yourself.</p>
+      </div>
+      <div class="card narrow">
+        <h3>Start with my computer</h3>
+        <p class="muted">Pingpal waits quietly as the side bubble when you log in.</p>
+        <label class="check"><input type="checkbox" id="autostart"> Start Pingpal when I log in</label>
+        <span id="autostart-msg" class="msg" role="status"></span>
+      </div>
+      <div class="card narrow">
+        <h3>This computer</h3>
+        <p id="computer-info" class="muted">—</p>
+        <button id="btn-quit" type="button" hidden>Quit Pingpal</button>
+      </div>
+    </section>
+
+    <!-- PRIVACY -->
+    <section class="page" id="page-privacy">
+      <div class="card narrow">
+        <h3>What leaves this computer</h3>
+        <p id="pv-status" class="muted">Checking…</p>
+        <label class="check"><input type="checkbox" id="pv-consent"> Allow Pingpal to send my messages to its AI service (run by Anthropic).</label>
+        <label class="check"><input type="checkbox" id="pv-images"> Also allow the pictures I attach (screenshots can show private things).</label>
+        <p class="tiny">Before anything is sent, Pingpal hides obvious secrets: API keys, text like “password: …”, card numbers and ID-style numbers. That is a safety net, not a guarantee, so don’t paste secrets into chat. In offline mode nothing is sent out. Weather lookups send only a city name to Open-Meteo.com, and only when you ask for the weather or your day.</p>
+        <span id="pv-msg" class="msg" role="status"></span>
+      </div>
+      <div class="card narrow">
+        <h3>What Pingpal can do on its own</h3>
+        <label>Small computer fixes
+          <select id="ac-fix">
+            <option value="ask">Always ask me first</option>
+            <option value="auto_safe">Do small safe fixes automatically (flush DNS, clear temp files, test print)</option>
+          </select>
+        </label>
+        <p class="tiny">Email: Pingpal only ever writes drafts for you to check and send yourself. Deleting files, closing apps, printing files and anything else that changes your computer always asks first, whatever you choose here. A separate safety check inside Pingpal enforces this, so the AI can't skip it.</p>
+        <span id="ac-msg" class="msg" role="status"></span>
+      </div>
+      <div class="card narrow">
+        <h3>What Pingpal keeps on this computer</h3>
+        <p id="pv-stored" class="muted"></p>
+        <label>Delete old chats automatically
+          <select id="pv-retention">
+            <option value="7">After 7 days</option><option value="30">After 30 days</option>
+            <option value="90">After 90 days</option><option value="0">Keep until I delete them</option>
+          </select>
+        </label>
+        <p><a id="pv-export" href="/pp/api/privacy/export" download="pingpal-my-data.json">Download everything Pingpal keeps about me</a></p>
+        <p class="tiny">Your API key is never included in the download.</p>
+      </div>
+      <div class="card narrow">
+        <h3>Delete my data</h3>
+        <p class="muted">This cannot be undone. Type <b>DELETE</b> to confirm.</p>
+        <input id="pv-confirm" autocomplete="off" spellcheck="false" placeholder="DELETE" maxlength="10">
+        <button id="pv-del-history" type="button">Delete my chats and pictures</button>
+        <button id="pv-del-all" type="button" class="danger">Delete everything</button>
+        <span id="pv-del-msg" class="msg" role="status"></span>
+        <p class="tiny">“Everything” also removes the action log, contacts, company notes, reminders, your details and this consent. Your API key stays in the <code>.env</code> file until you remove it there.</p>
+      </div>
+      <div class="card narrow">
+        <h3>What Pingpal did on this computer</h3>
+        <p class="tiny">Every check and change, newest first. Changes only happen after you approve them.</p>
+        <div id="pv-audit"></div>
+      </div>
+    </section>
+
+    <!-- BRAIN -->
+    <section class="page" id="page-brain">
+      <div class="card narrow">
+        <h3>Advanced</h3>
+        <div id="brain-info" class="muted">Checking…</div>
+        <button id="brain-test" class="primary" type="button">Test the brain</button>
+        <span id="brain-msg" class="msg" role="status"></span>
+      </div>
+      <div class="card narrow" id="claude-card">
+        <h3>Connect your account</h3>
+        <p>Claude understands requests much better than a small local model, follows the safety rules more reliably, and can read screenshots you attach. It runs in the cloud and is billed to <b>your</b> Anthropic account for each message.</p>
+        <label>Anthropic API key<input id="claude-key" type="password" autocomplete="off" spellcheck="false" placeholder="sk-ant-…"></label>
+        <label>Model<select id="claude-model"></select></label>
+        <label class="check"><input type="checkbox" id="claude-accept"> I understand Claude is a paid service, and that my messages are sent to Anthropic (obvious secrets like passwords and card numbers are hidden first). Details are on the Privacy page.</label>
+        <label class="check"><input type="checkbox" id="claude-images"> Also let Pingpal send pictures I attach.</label>
+        <button id="claude-go" class="primary" type="button">Switch to Claude</button>
+        <button id="ollama-go" type="button">Use offline mode only</button>
+        <span id="claude-msg" class="msg" role="status"></span>
+        <p class="tiny" id="claude-limits"></p>
+        <p class="tiny">Your key is saved only in the <code>.env</code> file on this computer and is never shown again. Get one at console.anthropic.com, and set a monthly spending limit there too.</p>
+      </div>
+      <div class="card narrow" id="brain-models" hidden>
+        <h3>Installed on this computer</h3>
+        <ul id="brain-model-list"></ul>
+        <p class="tiny">Tiny models are fast but can misunderstand. For better answers during testing, try a bigger one (for example <code>ollama pull llama3.1:8b</code>) and set <code>AI_MODEL=llama3.1:8b</code> in your <code>.env</code> file.</p>
+      </div>
+      <div class="card narrow">
+        <h3>Switching to a better brain later</h3>
+        <p>For testing, Pingpal uses <b>Ollama</b>: free, private, and runs on this computer. When you are ready for a smarter brain, change three lines in the <code>.env</code> file and restart Pingpal:</p>
+        <pre>AI_PROVIDER=anthropic
+ALLOW_PAID_PROVIDER=true
+ANTHROPIC_API_KEY=your-key</pre>
+        <p class="tiny">Paid brains are never used unless you turn them on. Only the Claude brain can read pictures you attach.</p>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div id="consent" class="overlay" role="dialog" aria-modal="true" aria-labelledby="consent-h" hidden>
+  <div class="dialog">
+    <h3 id="consent-h">One quick thing before we start</h3>
+    <p>To understand and answer you, Pingpal sends your chat messages over the internet to a secure AI service run by <b>Anthropic</b>. Obvious secrets such as passwords and card numbers are hidden first. Nothing else on your computer is sent.</p>
+    <label class="check"><input type="checkbox" id="consent-images"> Also allow pictures I attach (screenshots can show private things).</label>
+    <p class="tiny">You can change this any time on the Privacy page. If you choose Decline, Pingpal can only give simple offline help, and will ask again next time.</p>
+    <div class="row-btns"><button id="consent-yes" class="primary" type="button">Allow</button><button id="consent-no" type="button">Decline</button></div>
+  </div>
+</div>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<script src="/static/pingpal/pp.js"></script>
+</body>
+</html>

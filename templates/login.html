@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+
+{% block title %}Login - Pingpal{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="card shadow-lg">
+                <div class="card-body p-5">
+                    <div class="text-center mb-4">
+                        <img src="{{ url_for('static', filename='assets/logo.svg') }}" alt="Pingpal Logo" class="hero-logo mb-3" style="height: 80px; width: 80px;">
+                        <h2 class="fw-bold" style="color: #ffffff;">Welcome Back</h2>
+                        <p class="text-muted">Sign in to your Pingpal account</p>
+                    </div>
+                    
+                    <form id="loginForm">
+                        <div class="mb-3">
+                            <label for="email" class="form-label" style="color: #cccccc;">Email</label>
+                            <input type="email" class="form-control" id="email" name="email" required 
+                                   style="background: #1e1e1e; border: 1px solid #3c3c3c; color: #ffffff;">
+                        </div>
+                        <div class="mb-3">
+                            <label for="password" class="form-label" style="color: #cccccc;">Password</label>
+                            <input type="password" class="form-control" id="password" name="password" required
+                                   style="background: #1e1e1e; border: 1px solid #3c3c3c; color: #ffffff;">
+                        </div>
+                        <div class="d-grid mb-3">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="fas fa-sign-in-alt me-2"></i>Sign In
+                            </button>
+                        </div>
+                        <div class="text-center">
+                            <p class="mb-0" style="color: #cccccc;">
+                                Don't have an account? 
+                                <a href="{{ url_for('signup') }}" style="color: #007acc;">Sign up</a>
+                            </p>
+                        </div>
+                    </form>
+                    
+                    <div id="errorMessage" class="alert alert-danger mt-3" style="display: none; background: #dc3545; border: 1px solid #dc3545; color: #ffffff;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.getElementById('loginForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    
+    const email = document.getElementById('email').value;
+    const password = document.getElementById('password').value;
+    const errorDiv = document.getElementById('errorMessage');
+    
+    errorDiv.style.display = 'none';
+    
+    try {
+        const response = await fetch('/login', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ email, password })
+        });
+        
+        // Get response text first for debugging
+        const responseText = await response.text();
+        console.log('Login response status:', response.status);
+        console.log('Login response text:', responseText);
+        
+        let data;
+        try {
+            data = JSON.parse(responseText);
+        } catch (e) {
+            console.error('Failed to parse response:', e);
+            errorDiv.innerHTML = '<i class="fas fa-exclamation-circle me-2"></i>Server error: ' + (responseText.substring(0, 200) || 'Please try again.');
+            errorDiv.style.display = 'block';
+            return;
+        }
+        
+        if (response.ok && data.success) {
+            window.location.href = '/dashboard';
+        } else {
+            const errorMsg = data.error || data.message || 'Invalid email or password';
+            errorDiv.innerHTML = '<i class="fas fa-exclamation-circle me-2"></i>' + errorMsg;
+            errorDiv.style.display = 'block';
+            console.error('Login failed - Status:', response.status, 'Response:', data);
+        }
+    } catch (error) {
+        console.error('Login error:', error);
+        errorDiv.innerHTML = '<i class="fas fa-exclamation-circle me-2"></i>Network error. Please check your connection and try again.';
+        errorDiv.style.display = 'block';
+    }
+});
+</script>
+{% endblock %}
+

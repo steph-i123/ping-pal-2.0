@@ -1,0 +1,691 @@
+{% extends "base.html" %}
+
+{% block title %}Account Settings - Pingpal{% endblock %}
+
+{% block content %}
+<div class="container-fluid mt-4">
+    <!-- Breadcrumb Navigation -->
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb" style="background: transparent; padding: 0;">
+            <li class="breadcrumb-item"><a href="{{ url_for('dashboard') }}" style="color: #4ec9b0; text-decoration: none;">Dashboard</a></li>
+            <li class="breadcrumb-item active" style="color: #cccccc;" aria-current="page">Settings</li>
+        </ol>
+    </nav>
+
+    <div class="row">
+        <!-- Sidebar Navigation -->
+        <div class="col-lg-3 mb-4">
+            <div class="card" style="background: #252526; border: 1px solid #3c3c3c; position: sticky; top: 20px;">
+                <div class="card-body p-0">
+                    <div class="p-3 border-bottom" style="border-color: #3c3c3c !important;">
+                        <h5 class="mb-0" style="color: #ffffff;">
+                            <i class="fas fa-cog me-2" style="color: #4ec9b0;"></i>Settings
+                        </h5>
+                    </div>
+                    <nav class="nav flex-column">
+                        <a class="nav-link settings-nav-item active" href="#profile" data-section="profile" 
+                           style="color: #cccccc; border-left: 3px solid #4ec9b0; background: #1e1e1e;">
+                            <i class="fas fa-user me-2"></i>Profile
+                        </a>
+                        <a class="nav-link settings-nav-item" href="#security" data-section="security"
+                           style="color: #cccccc; border-left: 3px solid transparent;">
+                            <i class="fas fa-shield-alt me-2"></i>Security
+                        </a>
+                        <a class="nav-link settings-nav-item" href="#preferences" data-section="preferences"
+                           style="color: #cccccc; border-left: 3px solid transparent;">
+                            <i class="fas fa-sliders-h me-2"></i>Preferences
+                        </a>
+                        <a class="nav-link settings-nav-item" href="#billing" data-section="billing"
+                           style="color: #cccccc; border-left: 3px solid transparent;">
+                            <i class="fas fa-credit-card me-2"></i>Billing
+                        </a>
+                        <a class="nav-link settings-nav-item" href="#privacy" data-section="privacy"
+                           style="color: #cccccc; border-left: 3px solid transparent;">
+                            <i class="fas fa-database me-2"></i>Data & Privacy
+                        </a>
+                    </nav>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content Area -->
+        <div class="col-lg-9">
+            <!-- Profile Section -->
+            <div class="settings-section" id="profile-section">
+                <div class="card mb-4" style="background: #252526; border: 1px solid #3c3c3c;">
+                    <div class="card-header" style="background: #2d2d30; border-bottom: 1px solid #3c3c3c;">
+                        <h4 class="mb-0" style="color: #ffffff;">
+                            <i class="fas fa-user me-2" style="color: #4ec9b0;"></i>Profile Information
+                        </h4>
+                        <p class="text-muted mb-0 small">Update your personal information and contact details</p>
+                    </div>
+                    <div class="card-body" style="color: #cccccc;">
+                        <form id="profileForm">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="profileFirstName" class="form-label" style="color: #ffffff; font-weight: 500;">
+                                        First Name <span class="text-danger">*</span>
+                                    </label>
+                                    <input type="text" class="form-control form-control-lg" id="profileFirstName" 
+                                           style="background: #1e1e1e; border: 1px solid #3c3c3c; color: #ffffff;"
+                                           placeholder="Enter your first name">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="profileLastName" class="form-label" style="color: #ffffff; font-weight: 500;">
+                                        Last Name <span class="text-danger">*</span>
+                                    </label>
+                                    <input type="text" class="form-control form-control-lg" id="profileLastName"
+                                           style="background: #1e1e1e; border: 1px solid #3c3c3c; color: #ffffff;"
+                                           placeholder="Enter your last name">
+                                </div>
+                            </div>
+                            <div class="mb-4">
+                                <label for="profileEmail" class="form-label" style="color: #ffffff; font-weight: 500;">
+                                    Email Address <span class="text-danger">*</span>
+                                </label>
+                                <input type="email" class="form-control form-control-lg" id="profileEmail"
+                                       style="background: #1e1e1e; border: 1px solid #3c3c3c; color: #ffffff;"
+                                       placeholder="Enter your email address">
+                                <small class="text-muted">
+                                    <i class="fas fa-info-circle me-1"></i>We'll send a verification email to your new address
+                                </small>
+                            </div>
+                            <div class="alert alert-info" style="background: #1e3a5f; border: 1px solid #4ec9b0; color: #ffffff; display: none;" id="profileSuccess">
+                                <i class="fas fa-check-circle me-2"></i><span id="profileSuccessMsg"></span>
+                            </div>
+                            <div class="alert alert-danger" style="background: #5c1e1e; border: 1px solid #dc3545; color: #ffffff; display: none;" id="profileError">
+                                <i class="fas fa-exclamation-circle me-2"></i><span id="profileErrorMsg"></span>
+                            </div>
+                            <div class="d-flex justify-content-end">
+                                <button type="submit" class="btn btn-primary btn-lg">
+                                    <i class="fas fa-save me-2"></i>Save Changes
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Security Section -->
+            <div class="settings-section" id="security-section" style="display: none;">
+                <div class="card mb-4" style="background: #252526; border: 1px solid #3c3c3c;">
+                    <div class="card-header" style="background: #2d2d30; border-bottom: 1px solid #3c3c3c;">
+                        <h4 class="mb-0" style="color: #ffffff;">
+                            <i class="fas fa-shield-alt me-2" style="color: #4ec9b0;"></i>Security Settings
+                        </h4>
+                        <p class="text-muted mb-0 small">Manage your password and account security</p>
+                    </div>
+                    <div class="card-body" style="color: #cccccc;">
+                        <!-- Change Password -->
+                        <div class="mb-4 pb-4" style="border-bottom: 1px solid #3c3c3c;">
+                            <h5 class="mb-3" style="color: #ffffff;">
+                                <i class="fas fa-key me-2" style="color: #4ec9b0;"></i>Change Password
+                            </h5>
+                            <form id="changePasswordForm">
+                                <div class="mb-3">
+                                    <label for="currentPassword" class="form-label" style="color: #ffffff; font-weight: 500;">
+                                        Current Password <span class="text-danger">*</span>
+                                    </label>
+                                    <input type="password" class="form-control form-control-lg" id="currentPassword" required
+                                           style="background: #1e1e1e; border: 1px solid #3c3c3c; color: #ffffff;"
+                                           placeholder="Enter your current password">
+                                </div>
+                                <div class="mb-3">
+                                    <label for="newPassword" class="form-label" style="color: #ffffff; font-weight: 500;">
+                                        New Password <span class="text-danger">*</span>
+                                    </label>
+                                    <input type="password" class="form-control form-control-lg" id="newPassword" required
+                                           minlength="8" maxlength="128"
+                                           style="background: #1e1e1e; border: 1px solid #3c3c3c; color: #ffffff;"
+                                           placeholder="Enter your new password">
+                                    <small class="text-muted">
+                                        <i class="fas fa-info-circle me-1"></i>Must be at least 8 characters with uppercase, lowercase, number, and special character
+                                    </small>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="confirmNewPassword" class="form-label" style="color: #ffffff; font-weight: 500;">
+                                        Confirm New Password <span class="text-danger">*</span>
+                                    </label>
+                                    <input type="password" class="form-control form-control-lg" id="confirmNewPassword" required
+                                           style="background: #1e1e1e; border: 1px solid #3c3c3c; color: #ffffff;"
+                                           placeholder="Re-enter your new password">
+                                </div>
+                                <div class="alert alert-danger" style="background: #5c1e1e; border: 1px solid #dc3545; color: #ffffff; display: none;" id="passwordError">
+                                    <i class="fas fa-exclamation-circle me-2"></i><span id="passwordErrorMsg"></span>
+                                </div>
+                                <div class="alert alert-success" style="background: #1e3a5f; border: 1px solid #4ec9b0; color: #ffffff; display: none;" id="passwordSuccess">
+                                    <i class="fas fa-check-circle me-2"></i>Password changed successfully!
+                                </div>
+                                <div class="d-flex justify-content-end">
+                                    <button type="submit" class="btn btn-primary btn-lg">
+                                        <i class="fas fa-key me-2"></i>Update Password
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                        
+                        <!-- Account Security Info -->
+                        <div>
+                            <h5 class="mb-3" style="color: #ffffff;">
+                                <i class="fas fa-info-circle me-2" style="color: #4ec9b0;"></i>Account Security
+                            </h5>
+                            <div class="card" style="background: #1e1e1e; border: 1px solid #3c3c3c;">
+                                <div class="card-body">
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <p class="mb-1"><strong style="color: #ffffff;">Account Created:</strong></p>
+                                            <p class="mb-0" style="color: #cccccc;" id="accountCreatedDate">Loading...</p>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <p class="mb-1"><strong style="color: #ffffff;">Last Login:</strong></p>
+                                            <p class="mb-0" style="color: #cccccc;" id="lastLoginDate">Loading...</p>
+                                        </div>
+                                    </div>
+                                    <div class="mt-3 pt-3" style="border-top: 1px solid #3c3c3c;">
+                                        <p class="mb-2"><strong style="color: #ffffff;">Two-Factor Authentication:</strong></p>
+                                        <span class="badge bg-secondary" style="font-size: 0.9rem; padding: 8px 12px;">
+                                            <i class="fas fa-lock me-1"></i>Coming Soon
+                                        </span>
+                                        <p class="text-muted small mt-2 mb-0">Enable 2FA for an extra layer of security</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Preferences Section -->
+            <div class="settings-section" id="preferences-section" style="display: none;">
+                <div class="card mb-4" style="background: #252526; border: 1px solid #3c3c3c;">
+                    <div class="card-header" style="background: #2d2d30; border-bottom: 1px solid #3c3c3c;">
+                        <h4 class="mb-0" style="color: #ffffff;">
+                            <i class="fas fa-sliders-h me-2" style="color: #4ec9b0;"></i>Preferences
+                        </h4>
+                        <p class="text-muted mb-0 small">Customize your notification and communication preferences</p>
+                    </div>
+                    <div class="card-body" style="color: #cccccc;">
+                        <form id="preferencesForm">
+                            <div class="mb-4">
+                                <h5 class="mb-3" style="color: #ffffff;">
+                                    <i class="fas fa-envelope me-2" style="color: #4ec9b0;"></i>Email Notifications
+                                </h5>
+                                <div class="form-check mb-3 p-3" style="background: #1e1e1e; border-radius: 8px; border: 1px solid #3c3c3c;">
+                                    <input class="form-check-input" type="checkbox" id="emailFixes" checked
+                                           style="width: 20px; height: 20px; margin-top: 4px; accent-color: #4ec9b0;">
+                                    <label class="form-check-label ms-3" for="emailFixes" style="color: #ffffff; cursor: pointer;">
+                                        <strong>Fix Completion Notifications</strong>
+                                        <p class="text-muted small mb-0">Receive email notifications when fixes are completed</p>
+                                    </label>
+                                </div>
+                                <div class="form-check mb-3 p-3" style="background: #1e1e1e; border-radius: 8px; border: 1px solid #3c3c3c;">
+                                    <input class="form-check-input" type="checkbox" id="emailUpdates" checked
+                                           style="width: 20px; height: 20px; margin-top: 4px; accent-color: #4ec9b0;">
+                                    <label class="form-check-label ms-3" for="emailUpdates" style="color: #ffffff; cursor: pointer;">
+                                        <strong>Product Updates</strong>
+                                        <p class="text-muted small mb-0">Receive product updates, tips, and helpful information</p>
+                                    </label>
+                                </div>
+                                <div class="form-check mb-3 p-3" style="background: #1e1e1e; border-radius: 8px; border: 1px solid #3c3c3c;">
+                                    <input class="form-check-input" type="checkbox" id="emailMarketing"
+                                           style="width: 20px; height: 20px; margin-top: 4px; accent-color: #4ec9b0;">
+                                    <label class="form-check-label ms-3" for="emailMarketing" style="color: #ffffff; cursor: pointer;">
+                                        <strong>Marketing Emails</strong>
+                                        <p class="text-muted small mb-0">Receive promotional emails and special offers (optional)</p>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="alert alert-success" style="background: #1e3a5f; border: 1px solid #4ec9b0; color: #ffffff; display: none;" id="preferencesSuccess">
+                                <i class="fas fa-check-circle me-2"></i>Preferences saved successfully!
+                            </div>
+                            <div class="d-flex justify-content-end">
+                                <button type="submit" class="btn btn-primary btn-lg">
+                                    <i class="fas fa-save me-2"></i>Save Preferences
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Billing Section -->
+            <div class="settings-section" id="billing-section" style="display: none;">
+                <div class="card mb-4" style="background: #252526; border: 1px solid #3c3c3c;">
+                    <div class="card-header" style="background: #2d2d30; border-bottom: 1px solid #3c3c3c;">
+                        <h4 class="mb-0" style="color: #ffffff;">
+                            <i class="fas fa-credit-card me-2" style="color: #4ec9b0;"></i>Billing & Subscription
+                        </h4>
+                        <p class="text-muted mb-0 small">Manage your subscription and payment methods</p>
+                    </div>
+                    <div class="card-body" style="color: #cccccc;">
+                        {% if subscription %}
+                        <div class="mb-4">
+                            <h5 class="mb-3" style="color: #ffffff;">
+                                <i class="fas fa-info-circle me-2" style="color: #4ec9b0;"></i>Current Subscription
+                            </h5>
+                            <div class="card" style="background: #1e1e1e; border: 1px solid #3c3c3c;">
+                                <div class="card-body">
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <p class="mb-1"><strong style="color: #ffffff;">Plan:</strong></p>
+                                            <p class="mb-0" style="color: #4ec9b0; font-size: 1.1rem;">{{ subscription.plan_name }}</p>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <p class="mb-1"><strong style="color: #ffffff;">Price:</strong></p>
+                                            <p class="mb-0" style="color: #cccccc;">${{ "%.2f"|format(subscription.price_monthly) }}/month</p>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <p class="mb-1"><strong style="color: #ffffff;">Status:</strong></p>
+                                            <span class="badge bg-success" style="font-size: 0.9rem; padding: 8px 12px;">
+                                                <i class="fas fa-check-circle me-1"></i>Active
+                                            </span>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <p class="mb-1"><strong style="color: #ffffff;">Renews:</strong></p>
+                                            <p class="mb-0" style="color: #cccccc;">
+                                                {{ subscription.period_end[:10] if subscription.period_end else 'N/A' }}
+                                            </p>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <p class="mb-1"><strong style="color: #ffffff;">Max Users:</strong></p>
+                                            <p class="mb-0" style="color: #cccccc;">{{ subscription.max_users }}</p>
+                                        </div>
+                                    </div>
+                                    {% if subscription.features %}
+                                    <div class="mt-3 pt-3" style="border-top: 1px solid #3c3c3c;">
+                                        <p class="mb-2"><strong style="color: #ffffff;">Features:</strong></p>
+                                        <p class="small text-muted mb-0">{{ subscription.features }}</p>
+                                    </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="d-flex justify-content-end">
+                            <a href="{{ url_for('billing') }}" class="btn btn-primary btn-lg">
+                                <i class="fas fa-credit-card me-2"></i>Manage Billing
+                            </a>
+                        </div>
+                        {% else %}
+                        <div class="text-center py-5">
+                            <i class="fas fa-credit-card fa-3x text-muted mb-3"></i>
+                            <p class="text-muted">No active subscription</p>
+                            <p class="small text-muted mb-3">Subscribe to a plan to get started with Pingpal.</p>
+                            <a href="{{ url_for('dashboard') }}" class="btn btn-primary">
+                                <i class="fas fa-arrow-left me-2"></i>Choose a Plan
+                            </a>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Data & Privacy Section -->
+            <div class="settings-section" id="privacy-section" style="display: none;">
+                <div class="card mb-4" style="background: #252526; border: 1px solid #3c3c3c;">
+                    <div class="card-header" style="background: #2d2d30; border-bottom: 1px solid #3c3c3c;">
+                        <h4 class="mb-0" style="color: #ffffff;">
+                            <i class="fas fa-database me-2" style="color: #4ec9b0;"></i>Data & Privacy
+                        </h4>
+                        <p class="text-muted mb-0 small">Manage your data and privacy settings</p>
+                    </div>
+                    <div class="card-body" style="color: #cccccc;">
+                        <!-- Export Data -->
+                        <div class="mb-4 pb-4" style="border-bottom: 1px solid #3c3c3c;">
+                            <h5 class="mb-3" style="color: #ffffff;">
+                                <i class="fas fa-download me-2" style="color: #4ec9b0;"></i>Export Your Data
+                            </h5>
+                            <p class="mb-3">Download all your account data in JSON format. This includes your profile information, subscription details, and fix history.</p>
+                            <p class="small text-muted mb-3">
+                                <i class="fas fa-info-circle me-1"></i>This is your right under GDPR (General Data Protection Regulation) for data portability.
+                            </p>
+                            <button class="btn btn-outline-primary" onclick="exportAccountData()">
+                                <i class="fas fa-download me-2"></i>Export Data
+                            </button>
+                        </div>
+                        
+                        <!-- Delete Account -->
+                        <div>
+                            <h5 class="mb-3" style="color: #dc3545;">
+                                <i class="fas fa-trash me-2"></i>Delete Account
+                            </h5>
+                            <div class="alert alert-warning" style="background: #3d2d1e; border: 1px solid #ffc107; color: #ffffff;">
+                                <i class="fas fa-exclamation-triangle me-2"></i>
+                                <strong>Warning:</strong> This action cannot be undone. All your data will be permanently deleted within 30 days.
+                            </div>
+                            <p class="mb-3">If you delete your account, we will:</p>
+                            <ul class="mb-3">
+                                <li>Immediately cancel your subscription</li>
+                                <li>Delete all your personal information</li>
+                                <li>Remove all your fix history and data</li>
+                                <li>Permanently delete your account after 30 days</li>
+                            </ul>
+                            <button class="btn btn-outline-danger" onclick="confirmAccountDeletion()">
+                                <i class="fas fa-trash me-2"></i>Delete My Account
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Navigation handling
+document.addEventListener('DOMContentLoaded', function() {
+    // Handle sidebar navigation clicks
+    document.querySelectorAll('.settings-nav-item').forEach(item => {
+        item.addEventListener('click', function(e) {
+            e.preventDefault();
+            const section = this.getAttribute('data-section');
+            showSection(section);
+        });
+    });
+    
+    // Handle hash navigation
+    if (window.location.hash) {
+        const section = window.location.hash.substring(1);
+        showSection(section);
+    }
+    
+    // Load user profile data
+    loadUserProfile();
+    
+    // Setup form handlers
+    setupAccountSettingsForms();
+});
+
+function showSection(section) {
+    // Hide all sections
+    document.querySelectorAll('.settings-section').forEach(sec => {
+        sec.style.display = 'none';
+    });
+    
+    // Remove active class from all nav items
+    document.querySelectorAll('.settings-nav-item').forEach(item => {
+        item.classList.remove('active');
+        item.style.borderLeft = '3px solid transparent';
+        item.style.background = 'transparent';
+    });
+    
+    // Show selected section
+    const sectionElement = document.getElementById(section + '-section');
+    if (sectionElement) {
+        sectionElement.style.display = 'block';
+        
+        // Update active nav item
+        const navItem = document.querySelector(`[data-section="${section}"]`);
+        if (navItem) {
+            navItem.classList.add('active');
+            navItem.style.borderLeft = '3px solid #4ec9b0';
+            navItem.style.background = '#1e1e1e';
+        }
+        
+        // Update URL hash
+        window.location.hash = section;
+        
+        // Scroll to top
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+}
+
+function loadUserProfile() {
+    fetch('/api/account/profile')
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                const user = data.user;
+                // Split full name into first and last
+                const nameParts = (user.full_name || '').split(' ');
+                const firstNameField = document.getElementById('profileFirstName');
+                const lastNameField = document.getElementById('profileLastName');
+                const emailField = document.getElementById('profileEmail');
+                
+                if (firstNameField) firstNameField.value = nameParts[0] || '';
+                if (lastNameField) lastNameField.value = nameParts.slice(1).join(' ') || '';
+                if (emailField) emailField.value = user.email || '';
+                
+                // Load security info
+                const accountCreatedDate = document.getElementById('accountCreatedDate');
+                const lastLoginDate = document.getElementById('lastLoginDate');
+                if (accountCreatedDate && user.created_at) {
+                    accountCreatedDate.textContent = new Date(user.created_at).toLocaleDateString('en-US', { 
+                        year: 'numeric', 
+                        month: 'long', 
+                        day: 'numeric' 
+                    });
+                }
+                if (lastLoginDate) {
+                    if (user.last_login) {
+                        lastLoginDate.textContent = new Date(user.last_login).toLocaleDateString('en-US', { 
+                            year: 'numeric', 
+                            month: 'long', 
+                            day: 'numeric',
+                            hour: '2-digit',
+                            minute: '2-digit'
+                        });
+                    } else {
+                        lastLoginDate.textContent = 'Never';
+                    }
+                }
+                
+                // Load preferences (if stored)
+                if (user.preferences) {
+                    const prefs = user.preferences;
+                    const emailFixes = document.getElementById('emailFixes');
+                    const emailUpdates = document.getElementById('emailUpdates');
+                    const emailMarketing = document.getElementById('emailMarketing');
+                    if (emailFixes && prefs.email_fixes !== undefined) emailFixes.checked = prefs.email_fixes;
+                    if (emailUpdates && prefs.email_updates !== undefined) emailUpdates.checked = prefs.email_updates;
+                    if (emailMarketing && prefs.email_marketing !== undefined) emailMarketing.checked = prefs.email_marketing;
+                }
+            }
+        })
+        .catch(error => {
+            console.error('Error loading profile:', error);
+        });
+}
+
+function setupAccountSettingsForms() {
+    // Profile form
+    const profileForm = document.getElementById('profileForm');
+    if (profileForm) {
+        profileForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const firstName = document.getElementById('profileFirstName').value.trim();
+            const lastName = document.getElementById('profileLastName').value.trim();
+            const email = document.getElementById('profileEmail').value.trim();
+            
+            const errorDiv = document.getElementById('profileError');
+            const successDiv = document.getElementById('profileSuccess');
+            if (errorDiv) errorDiv.style.display = 'none';
+            if (successDiv) successDiv.style.display = 'none';
+            
+            try {
+                const response = await fetch('/api/account/update-profile', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        first_name: firstName,
+                        last_name: lastName,
+                        email: email
+                    })
+                });
+                
+                const data = await response.json();
+                if (data.success) {
+                    if (successDiv) {
+                        document.getElementById('profileSuccessMsg').textContent = 'Profile updated successfully!';
+                        successDiv.style.display = 'block';
+                    }
+                    // Update session name if name changed
+                    if (data.user && data.user.full_name) {
+                        setTimeout(() => location.reload(), 1500);
+                    }
+                } else {
+                    if (errorDiv) {
+                        document.getElementById('profileErrorMsg').textContent = data.error || 'Failed to update profile';
+                        errorDiv.style.display = 'block';
+                    }
+                }
+            } catch (error) {
+                if (errorDiv) {
+                    document.getElementById('profileErrorMsg').textContent = 'Network error. Please try again.';
+                    errorDiv.style.display = 'block';
+                }
+            }
+        });
+    }
+    
+    // Change password form
+    const passwordForm = document.getElementById('changePasswordForm');
+    if (passwordForm) {
+        passwordForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const currentPassword = document.getElementById('currentPassword').value;
+            const newPassword = document.getElementById('newPassword').value;
+            const confirmPassword = document.getElementById('confirmNewPassword').value;
+            
+            const errorDiv = document.getElementById('passwordError');
+            const successDiv = document.getElementById('passwordSuccess');
+            if (errorDiv) errorDiv.style.display = 'none';
+            if (successDiv) successDiv.style.display = 'none';
+            
+            // Validate passwords match
+            if (newPassword !== confirmPassword) {
+                if (errorDiv) {
+                    document.getElementById('passwordErrorMsg').textContent = 'New passwords do not match';
+                    errorDiv.style.display = 'block';
+                }
+                return;
+            }
+            
+            // Validate password strength
+            if (newPassword.length < 8) {
+                if (errorDiv) {
+                    document.getElementById('passwordErrorMsg').textContent = 'Password must be at least 8 characters';
+                    errorDiv.style.display = 'block';
+                }
+                return;
+            }
+            
+            try {
+                const response = await fetch('/api/account/change-password', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        current_password: currentPassword,
+                        new_password: newPassword
+                    })
+                });
+                
+                const data = await response.json();
+                if (data.success) {
+                    if (successDiv) {
+                        successDiv.style.display = 'block';
+                        passwordForm.reset();
+                        setTimeout(() => {
+                            successDiv.style.display = 'none';
+                        }, 3000);
+                    }
+                } else {
+                    if (errorDiv) {
+                        document.getElementById('passwordErrorMsg').textContent = data.error || 'Failed to change password';
+                        errorDiv.style.display = 'block';
+                    }
+                }
+            } catch (error) {
+                if (errorDiv) {
+                    document.getElementById('passwordErrorMsg').textContent = 'Network error. Please try again.';
+                    errorDiv.style.display = 'block';
+                }
+            }
+        });
+    }
+    
+    // Preferences form
+    const preferencesForm = document.getElementById('preferencesForm');
+    if (preferencesForm) {
+        preferencesForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const preferences = {
+                email_fixes: document.getElementById('emailFixes').checked,
+                email_updates: document.getElementById('emailUpdates').checked,
+                email_marketing: document.getElementById('emailMarketing').checked
+            };
+            
+            const successDiv = document.getElementById('preferencesSuccess');
+            
+            try {
+                const response = await fetch('/api/account/update-preferences', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ preferences })
+                });
+                
+                const data = await response.json();
+                if (data.success && successDiv) {
+                    successDiv.style.display = 'block';
+                    setTimeout(() => {
+                        successDiv.style.display = 'none';
+                    }, 3000);
+                }
+            } catch (error) {
+                console.error('Error updating preferences:', error);
+            }
+        });
+    }
+}
+
+function exportAccountData() {
+    fetch('/api/account/export')
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                // Download as JSON file
+                const blob = new Blob([JSON.stringify(data.data, null, 2)], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `pingpal-data-export-${new Date().toISOString().split('T')[0]}.json`;
+                a.click();
+                URL.revokeObjectURL(url);
+                alert('Data exported successfully!');
+            } else {
+                alert('Error exporting data: ' + (data.error || 'Unknown error'));
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            alert('Error exporting data');
+        });
+}
+
+function confirmAccountDeletion() {
+    if (confirm('⚠️ WARNING: This will permanently delete your account and all data.\n\nThis action cannot be undone. Are you absolutely sure?')) {
+        if (confirm('Final confirmation: Delete your Pingpal account permanently?')) {
+            fetch('/api/account/delete', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' }
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    alert('Account deleted. You will be logged out.');
+                    window.location.href = '/';
+                } else {
+                    alert('Error deleting account: ' + (data.error || 'Unknown error'));
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Error deleting account');
+            });
+        }
+    }
+}
+</script>
+{% endblock %}
+

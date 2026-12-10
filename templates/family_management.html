@@ -1,0 +1,576 @@
+{% extends "base.html" %}
+
+{% block title %}Manage Members - Pingpal{% endblock %}
+
+{% block content %}
+<div class="container-fluid mt-4">
+    <!-- Breadcrumb Navigation -->
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb" style="background: transparent; padding: 0;">
+            <li class="breadcrumb-item"><a href="{{ url_for('dashboard') }}" style="color: #4ec9b0; text-decoration: none;">Dashboard</a></li>
+            <li class="breadcrumb-item active" style="color: #cccccc;" aria-current="page">Manage Members</li>
+        </ol>
+    </nav>
+
+    <div class="row">
+        <div class="col-lg-10 mx-auto">
+            <div class="card mb-4" style="background: #252526; border: 1px solid #3c3c3c;">
+                <div class="card-header" style="background: #2d2d30; border-bottom: 1px solid #3c3c3c;">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h4 class="mb-0" style="color: #ffffff;">
+                                <i class="fas fa-users me-2" style="color: #4ec9b0;"></i>Manage Family Members
+                            </h4>
+                            <p class="text-muted mb-0 small">Add and manage members on your Family Plan</p>
+                        </div>
+                        <button class="btn btn-primary" onclick="showAddMemberModal()">
+                            <i class="fas fa-plus me-2"></i>Add Member ($1)
+                        </button>
+                    </div>
+                </div>
+                <div class="card-body" style="color: #cccccc;">
+                    {% if subscription %}
+                    <div class="alert alert-info mb-4" style="background: #1e3a5f; border: 1px solid #4ec9b0; color: #ffffff;">
+                        <i class="fas fa-info-circle me-2"></i>
+                        <strong>Family Plan:</strong> You can add up to {{ subscription.max_users }} members to your Family Plan. 
+                        Each additional member costs a one-time fee of $1.00.
+                    </div>
+
+                    {% if family_members %}
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5 class="mb-0" style="color: #ffffff;">
+                            <i class="fas fa-users me-2"></i>Family Members ({{ family_members|length }})
+                        </h5>
+                        <small class="text-muted">Click a member to manage</small>
+                    </div>
+                    <div class="members-container" style="max-height: 400px; overflow-y: auto; padding-right: 10px;">
+                        <style>
+                            .members-container::-webkit-scrollbar {
+                                width: 8px;
+                            }
+                            .members-container::-webkit-scrollbar-track {
+                                background: #1e1e1e;
+                                border-radius: 4px;
+                            }
+                            .members-container::-webkit-scrollbar-thumb {
+                                background: #4ec9b0;
+                                border-radius: 4px;
+                            }
+                            .members-container::-webkit-scrollbar-thumb:hover {
+                                background: #3da89a;
+                            }
+                        </style>
+                        <div class="row g-2">
+                            {% for member in family_members %}
+                            <div class="col-md-6 col-lg-4">
+                                <div class="card member-card" 
+                                     onclick="event.stopPropagation(); showMemberDetails({{ loop.index0 }});"
+                                     style="background: #1e1e1e; border: 1px solid #3c3c3c; border-radius: 8px; cursor: pointer; transition: all 0.2s ease; margin-bottom: 10px;"
+                                     onmouseover="this.style.borderColor='#4ec9b0'; this.style.transform='translateY(-2px)'; this.style.boxShadow='0 4px 8px rgba(78, 201, 176, 0.2)'"
+                                     onmouseout="this.style.borderColor='#3c3c3c'; this.style.transform='translateY(0)'; this.style.boxShadow='none'">
+                                    <div class="card-body p-2">
+                                        <div class="d-flex align-items-center">
+                                            <div style="width: 32px; height: 32px; background: {% if member.status == 'pending' %}#ffc107{% else %}#4ec9b0{% endif %}; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 10px; flex-shrink: 0;">
+                                                <i class="fas fa-user" style="color: #ffffff; font-size: 0.85rem;"></i>
+                                            </div>
+                                            <div class="flex-grow-1" style="min-width: 0;">
+                                                <h6 class="mb-0" style="color: #ffffff; font-size: 0.9rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                                                    {{ member.full_name or member.email }}
+                                                </h6>
+                                                <p class="mb-0 small text-muted" style="font-size: 0.75rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{ member.email }}</p>
+                                            </div>
+                                        </div>
+                                        <div class="d-flex align-items-center justify-content-between mt-2">
+                                            {% if member.status == 'pending' %}
+                                            <span class="badge bg-warning text-dark" style="font-size: 0.7rem; padding: 3px 8px;">
+                                                <i class="fas fa-clock me-1"></i>Pending
+                                            </span>
+                                            {% else %}
+                                            <span class="badge bg-success" style="font-size: 0.7rem; padding: 3px 8px;">
+                                                <i class="fas fa-check-circle me-1"></i>Active
+                                            </span>
+                                            {% endif %}
+                                            <i class="fas fa-chevron-right text-muted" style="font-size: 0.7rem;"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    
+                    <!-- Store member data for modal -->
+                    <script>
+                        window.membersData = {{ family_members | tojson }};
+                    </script>
+                    {% else %}
+                    <div class="text-center py-5">
+                        <i class="fas fa-users fa-4x text-muted mb-4"></i>
+                        <h5 class="mb-3" style="color: #ffffff;">No Members Yet</h5>
+                        <p class="text-muted mb-4">Start by adding your first family member to your plan.</p>
+                        <button class="btn btn-primary btn-lg" onclick="showAddMemberModal()">
+                            <i class="fas fa-plus me-2"></i>Add Your First Member
+                        </button>
+                    </div>
+                    {% endif %}
+                    {% else %}
+                    <div class="text-center py-5">
+                        <i class="fas fa-exclamation-triangle fa-4x text-warning mb-4"></i>
+                        <h5 class="mb-3" style="color: #ffffff;">Family Plan Required</h5>
+                        <p class="text-muted mb-4">You need to be on a Family Plan to manage members.</p>
+                        <a href="{{ url_for('dashboard') }}" class="btn btn-primary btn-lg">
+                            <i class="fas fa-arrow-left me-2"></i>Upgrade to Family Plan
+                        </a>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Member Details Modal -->
+<div class="modal fade" id="memberDetailsModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content" style="background: #252526; border: 1px solid #3c3c3c;">
+            <div class="modal-header" style="background: #2d2d30; border-bottom: 1px solid #3c3c3c;">
+                <h5 class="modal-title" style="color: #ffffff;">
+                    <i class="fas fa-user me-2" style="color: #4ec9b0;"></i>Member Details
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" style="color: #cccccc;">
+                <div id="memberDetailsContent">
+                    <!-- Content will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Add Member Modal -->
+<div class="modal fade" id="addMemberModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content" style="background: #252526; border: 1px solid #3c3c3c;">
+            <div class="modal-header" style="background: #2d2d30; border-bottom: 1px solid #3c3c3c;">
+                <h5 class="modal-title" style="color: #ffffff;">
+                    <i class="fas fa-user-plus me-2" style="color: #4ec9b0;"></i>Add Family Member
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" style="color: #cccccc;">
+                <div class="alert alert-info mb-3" style="background: #1e3a5f; border: 1px solid #4ec9b0; color: #ffffff;">
+                    <i class="fas fa-info-circle me-2"></i>
+                    <strong>How it works:</strong> Enter the person's name and email. They'll receive an invite code to create their account. 
+                    They'll appear as "Pending" until they sign up.
+                </div>
+                <form id="addMemberForm">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="memberFirstName" class="form-label" style="color: #ffffff; font-weight: 500;">
+                                First Name <span class="text-danger">*</span>
+                            </label>
+                            <input type="text" class="form-control form-control-lg" id="memberFirstName" required
+                                   style="background: #1e1e1e; border: 1px solid #3c3c3c; color: #ffffff;"
+                                   placeholder="Enter first name">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="memberLastName" class="form-label" style="color: #ffffff; font-weight: 500;">
+                                Last Name <span class="text-danger">*</span>
+                            </label>
+                            <input type="text" class="form-control form-control-lg" id="memberLastName" required
+                                   style="background: #1e1e1e; border: 1px solid #3c3c3c; color: #ffffff;"
+                                   placeholder="Enter last name">
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="memberEmail" class="form-label" style="color: #ffffff; font-weight: 500;">
+                            Email Address <span class="text-danger">*</span>
+                        </label>
+                        <input type="email" class="form-control form-control-lg" id="memberEmail" required
+                               style="background: #1e1e1e; border: 1px solid #3c3c3c; color: #ffffff;"
+                               placeholder="Enter email address">
+                        <small class="text-muted">They'll receive an invite code at this email</small>
+                    </div>
+                    <div class="alert alert-info" style="background: #1e3a5f; border: 1px solid #4ec9b0; color: #ffffff;">
+                        <i class="fas fa-info-circle me-2"></i><strong>Payment:</strong> The $1.00 one-time fee will be charged when the member accepts the invite and creates their account.
+                    </div>
+                    <div class="alert alert-danger" style="background: #5c1e1e; border: 1px solid #dc3545; color: #ffffff; display: none;" id="addMemberError">
+                        <i class="fas fa-exclamation-circle me-2"></i><span id="addMemberErrorMsg"></span>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer" style="background: #2d2d30; border-top: 1px solid #3c3c3c;">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary" onclick="addFamilyMember()">
+                    <i class="fas fa-user-plus me-1"></i>Add Member ($1)
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+function showAddMemberModal() {
+    const modal = new bootstrap.Modal(document.getElementById('addMemberModal'));
+    modal.show();
+    // Clear form
+    document.getElementById('addMemberForm').reset();
+    document.getElementById('addMemberError').style.display = 'none';
+}
+
+function addFamilyMember() {
+    const firstName = document.getElementById('memberFirstName').value.trim();
+    const lastName = document.getElementById('memberLastName').value.trim();
+    const email = document.getElementById('memberEmail').value.trim();
+    const errorDiv = document.getElementById('addMemberError');
+    
+    if (!firstName || !lastName) {
+        document.getElementById('addMemberErrorMsg').textContent = 'First name and last name are required';
+        errorDiv.style.display = 'block';
+        return;
+    }
+    
+    if (!email) {
+        document.getElementById('addMemberErrorMsg').textContent = 'Email is required';
+        errorDiv.style.display = 'block';
+        return;
+    }
+    
+    errorDiv.style.display = 'none';
+    
+    fetch('/api/family/add-member', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ 
+            first_name: firstName, 
+            last_name: lastName, 
+            email: email 
+        })
+    })
+    .then(async response => {
+        // Get response text first for debugging
+        const responseText = await response.text();
+        console.log('Add member response status:', response.status);
+        console.log('Add member response text:', responseText);
+        
+        let data;
+        try {
+            data = JSON.parse(responseText);
+        } catch (e) {
+            console.error('Failed to parse response:', e);
+            throw new Error('Invalid server response: ' + responseText.substring(0, 100));
+        }
+        
+        if (!response.ok) {
+            throw new Error(data.error || `Server error: ${response.status}`);
+        }
+        
+        return data;
+    })
+    .then(data => {
+        if (data.success) {
+            // Close the add member modal
+            const modal = bootstrap.Modal.getInstance(document.getElementById('addMemberModal'));
+            if (modal) modal.hide();
+            
+            // Show invite code modal
+            showInviteCodeModal(data.invite_code, data.email, firstName + ' ' + lastName);
+        } else {
+            document.getElementById('addMemberErrorMsg').textContent = data.error || 'Failed to add member';
+            errorDiv.style.display = 'block';
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        // Try to get more details from the error
+        let errorMsg = 'Network error. Please try again.';
+        if (error.message) {
+            errorMsg = `Error: ${error.message}`;
+        }
+        document.getElementById('addMemberErrorMsg').textContent = errorMsg;
+        errorDiv.style.display = 'block';
+    });
+}
+
+function showMemberDetails(memberIndex) {
+    if (!window.membersData || !window.membersData[memberIndex]) {
+        console.error('Member data not found');
+        return;
+    }
+    
+    const member = window.membersData[memberIndex];
+    const modal = new bootstrap.Modal(document.getElementById('memberDetailsModal'));
+    const contentDiv = document.getElementById('memberDetailsContent');
+    
+    let html = `
+        <div class="mb-3">
+            <div class="d-flex align-items-center mb-3">
+                <div style="width: 50px; height: 50px; background: ${member.status === 'pending' ? '#ffc107' : '#4ec9b0'}; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 15px;">
+                    <i class="fas fa-user" style="color: #ffffff; font-size: 1.2rem;"></i>
+                </div>
+                <div>
+                    <h5 class="mb-0" style="color: #ffffff;">${member.full_name || member.email}</h5>
+                    <p class="mb-0 text-muted small">${member.email}</p>
+                </div>
+            </div>
+            <div class="mb-3">
+                ${member.status === 'pending' 
+                    ? '<span class="badge bg-warning text-dark"><i class="fas fa-clock me-1"></i>Pending Invitation</span>' 
+                    : '<span class="badge bg-success"><i class="fas fa-check-circle me-1"></i>Active Member</span>'}
+            </div>
+    `;
+    
+    if (member.status === 'pending') {
+        html += `
+            <div class="card mb-3" style="background: #1e1e1e; border: 1px solid #3c3c3c;">
+                <div class="card-body">
+                    <p class="mb-2"><strong style="color: #ffffff;">Invite Code:</strong></p>
+                    <div class="d-flex align-items-center mb-3">
+                        <code id="modalInviteCode" style="background: #252526; padding: 10px 15px; border-radius: 5px; color: #4ec9b0; font-size: 1.1rem; font-weight: bold; letter-spacing: 1px; flex: 1; margin-right: 10px;">${member.invite_code}</code>
+                        <button class="btn btn-sm btn-outline-secondary" onclick="copyInviteCodeFromModal('${member.invite_code}')" title="Copy invite code">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                    </div>
+                    <p class="small text-muted mb-0">
+                        <i class="fas fa-info-circle me-1"></i>Share this code with ${member.email} so they can create their account.
+                    </p>
+                </div>
+            </div>
+            <div class="d-grid gap-2">
+                <button class="btn btn-outline-warning" onclick="resendInvite('${member.invite_code}', '${member.email}'); bootstrap.Modal.getInstance(document.getElementById('memberDetailsModal')).hide();">
+                    <i class="fas fa-paper-plane me-2"></i>Resend Invitation
+                </button>
+                <button class="btn btn-outline-danger" onclick="cancelInviteFromModal('${member.invite_code}', '${member.email}')">
+                    <i class="fas fa-times me-2"></i>Cancel Invitation
+                </button>
+            </div>
+        `;
+    } else {
+        const safeName = (member.full_name || member.email).replace(/'/g, "\\'");
+        html += `
+            <div class="mb-3">
+                <p class="mb-1"><strong style="color: #ffffff;">Status:</strong> <span class="text-success">Active Member</span></p>
+                ${member.created_at ? `<p class="mb-0 small text-muted">Joined: ${new Date(member.created_at).toLocaleDateString()}</p>` : ''}
+            </div>
+            <div class="d-grid">
+                <button class="btn btn-outline-danger" onclick="removeMember(${member.id}, '${safeName}'); bootstrap.Modal.getInstance(document.getElementById('memberDetailsModal')).hide();">
+                    <i class="fas fa-trash me-2"></i>Remove Member
+                </button>
+            </div>
+        `;
+    }
+    
+    html += `</div>`;
+    contentDiv.innerHTML = html;
+    modal.show();
+}
+
+function copyInviteCodeFromModal(code) {
+    navigator.clipboard.writeText(code).then(() => {
+        const codeElement = document.getElementById('modalInviteCode');
+        if (codeElement) {
+            const originalText = codeElement.textContent;
+            codeElement.textContent = 'Copied!';
+            codeElement.style.color = '#4ec9b0';
+            setTimeout(() => {
+                codeElement.textContent = originalText;
+                codeElement.style.color = '#4ec9b0';
+            }, 2000);
+        }
+    }).catch(() => {
+        alert('Invite code: ' + code);
+    });
+}
+
+function cancelInviteFromModal(inviteCode, email) {
+    if (!confirm(`Are you sure you want to cancel the invitation for ${email}?\n\nThis will remove the pending invitation and the invite code will no longer be valid.`)) {
+        return;
+    }
+    
+    fetch('/api/family/cancel-invite', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ invite_code: inviteCode })
+    })
+    .then(async response => {
+        const responseText = await response.text();
+        let data;
+        try {
+            data = JSON.parse(responseText);
+        } catch (e) {
+            throw new Error('Invalid server response');
+        }
+        if (!response.ok) {
+            throw new Error(data.error || `Server error: ${response.status}`);
+        }
+        return data;
+    })
+    .then(data => {
+        if (data.success) {
+            bootstrap.Modal.getInstance(document.getElementById('memberDetailsModal')).hide();
+            alert('Invitation canceled successfully.');
+            location.reload();
+        } else {
+            alert('Error: ' + (data.error || 'Failed to cancel invitation'));
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        alert('Error canceling invitation: ' + (error.message || 'Please try again'));
+    });
+}
+
+function showInviteCodeModal(inviteCode, email, fullName) {
+    const modalHtml = `
+        <div class="modal fade" id="inviteCodeModal" tabindex="-1">
+            <div class="modal-dialog">
+                <div class="modal-content" style="background: #252526; border: 1px solid #3c3c3c;">
+                    <div class="modal-header" style="background: #2d2d30; border-bottom: 1px solid #3c3c3c;">
+                        <h5 class="modal-title" style="color: #ffffff;">
+                            <i class="fas fa-check-circle me-2" style="color: #4ec9b0;"></i>Invitation Sent!
+                        </h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body" style="color: #cccccc;">
+                        <div class="alert alert-success mb-3" style="background: #1e3a5f; border: 1px solid #4ec9b0; color: #ffffff;">
+                            <i class="fas fa-user-plus me-2"></i>
+                            <strong>${fullName}</strong> has been added to your Family Plan!
+                        </div>
+                        <p class="mb-3">Share this invite code with <strong style="color: #4ec9b0;">${email}</strong>:</p>
+                        <div class="card mb-3" style="background: #1e1e1e; border: 2px solid #4ec9b0;">
+                            <div class="card-body text-center">
+                                <p class="mb-2 small text-muted">Invite Code</p>
+                                <h3 class="mb-0" style="color: #4ec9b0; font-family: monospace; letter-spacing: 2px;" id="displayInviteCode">${inviteCode}</h3>
+                            </div>
+                        </div>
+                        <div class="d-grid gap-2">
+                            <button class="btn btn-primary" onclick="copyInviteCodeToClipboard('${inviteCode}')">
+                                <i class="fas fa-copy me-2"></i>Copy Invite Code
+                            </button>
+                        </div>
+                        <div class="alert alert-info mt-3" style="background: #1e3a5f; border: 1px solid #4ec9b0; color: #ffffff;">
+                            <i class="fas fa-info-circle me-2"></i>
+                            <strong>Next Steps:</strong> Share this code with ${fullName}. They'll need to enter it when creating their Pingpal account. 
+                            The $1.00 fee will be charged when they accept the invitation.
+                        </div>
+                    </div>
+                    <div class="modal-footer" style="background: #2d2d30; border-top: 1px solid #3c3c3c;">
+                        <button type="button" class="btn btn-primary" data-bs-dismiss="modal" onclick="location.reload()">
+                            <i class="fas fa-check me-2"></i>Done
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    `;
+    
+    // Remove existing modal if any
+    const existing = document.getElementById('inviteCodeModal');
+    if (existing) existing.remove();
+    
+    // Add modal to body
+    document.body.insertAdjacentHTML('beforeend', modalHtml);
+    const bsModal = new bootstrap.Modal(document.getElementById('inviteCodeModal'));
+    bsModal.show();
+}
+
+function copyInviteCodeToClipboard(code) {
+    navigator.clipboard.writeText(code).then(() => {
+        const codeElement = document.getElementById('displayInviteCode');
+        if (codeElement) {
+            const originalText = codeElement.textContent;
+            codeElement.textContent = 'Copied!';
+            codeElement.style.color = '#4ec9b0';
+            setTimeout(() => {
+                codeElement.textContent = originalText;
+                codeElement.style.color = '#4ec9b0';
+            }, 2000);
+        }
+    }).catch(() => {
+        alert('Invite code: ' + code);
+    });
+}
+
+function cancelInvite(inviteCode, email) {
+    if (!confirm(`Are you sure you want to cancel the invitation for ${email}?\n\nThis will remove the pending invitation and the invite code will no longer be valid.`)) {
+        return;
+    }
+    
+    fetch('/api/family/cancel-invite', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ invite_code: inviteCode })
+    })
+    .then(async response => {
+        // Get response text first for debugging
+        const responseText = await response.text();
+        console.log('Cancel invite response status:', response.status);
+        console.log('Cancel invite response text:', responseText);
+        
+        let data;
+        try {
+            data = JSON.parse(responseText);
+        } catch (e) {
+            console.error('Failed to parse response:', e);
+            throw new Error('Invalid server response');
+        }
+        
+        if (!response.ok) {
+            throw new Error(data.error || `Server error: ${response.status}`);
+        }
+        
+        return data;
+    })
+    .then(data => {
+        if (data.success) {
+            alert('Invitation canceled successfully.');
+            location.reload();
+        } else {
+            alert('Error: ' + (data.error || 'Failed to cancel invitation'));
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        alert('Error canceling invitation: ' + (error.message || 'Please try again'));
+    });
+}
+
+// Legacy function - kept for compatibility
+function copyInviteCode(code, index) {
+    copyInviteCodeFromModal(code);
+}
+
+function removeMember(memberId, memberName) {
+    if (!confirm(`Are you sure you want to remove ${memberName} from your Family Plan?`)) return;
+    
+    fetch('/api/family/remove-member', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ member_id: memberId })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            location.reload();
+        } else {
+            alert('Error: ' + (data.error || 'Failed to remove member'));
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        alert('Error removing member');
+    });
+}
+
+function resendInvite(inviteCode, email) {
+    if (confirm(`Resend invitation to ${email}?`)) {
+        // TODO: Implement resend invite functionality
+        alert('Invite code: ' + inviteCode + '\\n\\nShare this code with ' + email + '. Email sending will be available soon.');
+    }
+}
+</script>
+{% endblock %}
+

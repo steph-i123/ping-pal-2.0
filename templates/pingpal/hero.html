@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pingpal: your personal computer assistant</title>
+<link rel="icon" href="/static/pingpal/logo.svg" type="image/svg+xml">
+<style>
+:root {
+  --bg:#f5f4ef; --surface:#fff; --surface-2:#eef0ec; --ink:#14202b; --muted:#5d6b76; --line:#dfe3df;
+  --brand:#0e7c86; --brand-soft:#d9eef0; --green:#1f8a4c; --green-soft:#dcf2e4; --amber:#c27803; --amber-soft:#fdf0d5;
+  --shadow:0 24px 60px rgba(15,30,40,.16); --radius:16px;
+  --font: ui-rounded,"SF Pro Rounded","Segoe UI Variable","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+}
+*{box-sizing:border-box} html,body{margin:0}
+body{font-family:var(--font);background:var(--bg);color:var(--ink);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+nav{display:flex;align-items:center;justify-content:space-between;padding:20px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:12px 22px;font-weight:600;font-size:15.5px;border:1px solid var(--line);background:var(--surface);cursor:pointer}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 8px 22px rgba(14,124,134,.28)}
+.btn.primary:hover{filter:brightness(1.06)}
+.btn:focus-visible{outline:3px solid var(--brand-soft);outline-offset:2px}
+.hero{display:grid;grid-template-columns:1fr 1.15fr;gap:48px;align-items:center;padding:36px 0 72px}
+.eyebrow{display:inline-block;background:var(--brand-soft);color:var(--brand);font-weight:600;font-size:13.5px;padding:5px 12px;border-radius:999px;margin-bottom:18px}
+h1{font-size:clamp(34px,4.6vw,54px);line-height:1.08;margin:0 0 18px;letter-spacing:-.02em}
+h1 em{font-style:normal;color:var(--brand)}
+.sub{font-size:18px;color:var(--muted);max-width:30em;margin:0 0 28px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.note{margin-top:18px;font-size:13.5px;color:var(--muted)}
+/* window mock */
+.win{background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
+.win-bar{display:flex;align-items:center;gap:7px;padding:11px 14px;background:#f3f4f1;border-bottom:1px solid var(--line)}
+.dot{width:11px;height:11px;border-radius:50%}
+.win-bar .t{margin-left:8px;font-size:13px;color:var(--muted);font-weight:600}
+.win-head{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.win-head b{display:block;line-height:1.15} .win-head small{color:var(--green);font-size:12.5px;font-weight:600}
+.chat{display:flex;flex-direction:column;gap:10px;padding:18px 16px 20px;background:var(--bg)}
+.m{max-width:86%;padding:10px 14px;border-radius:18px;font-size:14.5px;line-height:1.45}
+.m.bot{align-self:flex-start;background:var(--surface);border:1px solid var(--line);border-bottom-left-radius:6px}
+.m.user{align-self:flex-end;background:var(--brand);color:#fff;border-bottom-right-radius:6px}
+.m.ask{border-color:#bcdfe2;background:#f2fafa}
+.btns{display:flex;gap:8px;margin-top:10px}
+.pill{border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600;border:1px solid var(--line);background:#fff}
+.pill.go{background:var(--brand);color:#fff;border-color:var(--brand)}
+.chat-pair{display:flex;flex-direction:column;gap:10px}[data-os][hidden]{display:none}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:var(--green);background:var(--green-soft);border-radius:999px;padding:3px 10px;margin-top:6px}
+.how{padding:72px 0;border-top:1px solid var(--line)}
+.how h2,.feat h2{font-size:clamp(28px,3.4vw,38px);margin:0 0 10px;letter-spacing:-.015em}
+.how .lead{color:var(--muted);max-width:36em;margin:0 0 36px;font-size:17px}
+.flow{display:grid;grid-template-columns:1fr 64px 1fr;gap:12px;align-items:center}
+.arrow{text-align:center;color:var(--brand);font-size:34px}
+.printer-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:22px;display:flex;flex-direction:column;align-items:center}
+.printer-card figcaption{margin-top:6px;color:var(--muted);font-size:14px;text-align:center}
+.feat{padding:24px 0 80px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.card .ic{width:40px;height:40px;border-radius:12px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;font-size:20px;margin-bottom:12px}
+.card h3{margin:0 0 6px;font-size:17px} .card p{margin:0;color:var(--muted);font-size:15px}
+.final{text-align:center;padding:64px 0 80px;border-top:1px solid var(--line)}
+.final h2{font-size:clamp(28px,3.4vw,38px);margin:0 0 20px}
+footer{padding:0 0 36px;text-align:center;color:var(--muted);font-size:13.5px}
+@media (max-width:900px){.hero{grid-template-columns:1fr}.flow{grid-template-columns:1fr}.arrow{transform:rotate(90deg)}.cards{grid-template-columns:1fr}}
+.cards.two{grid-template-columns:repeat(2,1fr);margin-top:0}
+.ask-bubble{align-self:flex-end;margin-bottom:12px;max-width:100%}
+.opens{padding-top:56px}
+@media (max-width:900px){.cards.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="pp-logo" viewBox="0 0 64 64">
+    <defs><linearGradient id="ppg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2cc7bd"/><stop offset="1" stop-color="#0a7a86"/></linearGradient></defs>
+    <rect x="1" y="1" width="62" height="62" rx="16" fill="#fff" stroke="#bfe6e3" stroke-width="2"/>
+    <path d="M23 50V16h13a11.5 11.5 0 0 1 0 23H23" fill="none" stroke="url(#ppg)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+</svg>
+
+<div class="wrap">
+  <nav>
+    <div class="brand"><svg width="34" height="34"><use href="#pp-logo"/></svg>Pingpal</div>
+    <a class="btn primary open-chat" href="/?view=app">Open chat</a>
+  </nav>
+
+  <section class="hero">
+    <div>
+      <span class="eyebrow">Your personal computer assistant</span>
+      <h1>Say what you need. <em>Pingpal does it.</em></h1>
+      <p class="sub">Open apps, draft emails, print files, set reminders and fix everyday computer problems. Just ask in your own words and watch it get done.</p>
+      <div class="cta">
+        <a class="btn primary open-chat" href="/?view=app">Open chat &rarr;</a>
+        <a class="btn" href="#opens">See it in action</a>
+      </div>
+      <p class="note">It asks before it changes or removes anything, and keeps a log of what it did.</p>
+    </div>
+
+    <div class="win" aria-label="Pingpal chat example">
+      <div class="win-bar"><span class="dot" style="background:#ff5f57"></span><span class="dot" style="background:#febc2e"></span><span class="dot" style="background:#28c840"></span><span class="t">Pingpal</span></div>
+      <div class="win-head"><svg width="34" height="34"><use href="#pp-logo"/></svg><div><b>Pingpal</b><small>● Ready to help</small></div></div>
+      <div class="chat">
+        <div data-os="mac">
+          <div class="chat-pair">
+            <div class="m user">Open Safari and look up the weather, then draft an email to my manager saying I'll be late.</div>
+            <div class="m bot">Done. I opened Safari and searched for the weather, and started a draft to your manager in Mail. Have a look and press Send when you're happy.
+              <div class="chip">✓ Safari opened &nbsp;✓ Draft ready</div></div>
+          </div>
+        </div>
+        <div data-os="win" hidden>
+          <div class="chat-pair">
+            <div class="m user">Open PowerPoint and start a new presentation, then draft an email to my manager saying I'll be late.</div>
+            <div class="m bot">Done. PowerPoint is open with a blank presentation, and I started a draft to your manager in Outlook. Have a look and press Send when you're happy.
+              <div class="chip">✓ PowerPoint opened &nbsp;✓ Draft ready</div></div>
+          </div>
+        </div>
+        <div class="m user">Remind me at 5pm to pick up the parcel.</div>
+        <div class="m bot">Reminder set for 5:00 PM today: “pick up the parcel”.</div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="wrap" id="opens">
+  <section class="how opens">
+    <h2>Watch it open things for you.</h2>
+    <p class="lead">Ask in plain words. Pingpal opens the app, does the step and tells you when it's done.</p>
+    <div class="cards two">
+      <figure class="printer-card" data-os="mac" style="margin:0">
+        <div class="m user ask-bubble">Open Safari and look up the weather.</div>
+        <svg viewBox="0 0 360 250" width="100%" style="max-width:400px" role="img" aria-label="Illustration of a browser window showing a weather page"><defs><filter id="shB" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#14202b" flood-opacity=".18"/></filter></defs><g filter="url(#shB)">
+            <rect x="20" y="14" width="320" height="214" rx="14" fill="#fff" stroke="#cfd5d0"/>
+            <path d="M20 28a14 14 0 0 1 14-14h292a14 14 0 0 1 14 14v22H20z" fill="#f3f4f1"/>
+            <circle cx="38" cy="32" r="4.5" fill="#ff5f57"/><circle cx="54" cy="32" r="4.5" fill="#febc2e"/><circle cx="70" cy="32" r="4.5" fill="#28c840"/>
+            <rect x="92" y="23" width="228" height="18" rx="9" fill="#fff" stroke="#dfe3df"/>
+            <text x="206" y="36" font-size="10.5" text-anchor="middle" fill="#5d6b76" font-family="system-ui">weather</text>
+            <rect x="38" y="66" width="284" height="64" rx="12" fill="#d9eef0"/>
+            <circle cx="76" cy="98" r="15" fill="#f6b73c"/>
+            <g stroke="#f6b73c" stroke-width="3" stroke-linecap="round"><path d="M76 72v5M76 119v5M50 98h5M97 98h5M58 80l4 4M90 112l4 4M94 80l-4 4M62 112l-4 4"/></g>
+            <rect x="112" y="84" width="96" height="10" rx="4" fill="#0e7c86"/>
+            <rect x="112" y="102" width="150" height="7" rx="3" fill="#9ccfd3"/>
+            <rect x="112" y="115" width="110" height="7" rx="3" fill="#9ccfd3"/>
+            <g fill="#eef0ec"><rect x="38" y="142" width="66" height="74" rx="10"/><rect x="112" y="142" width="66" height="74" rx="10"/><rect x="186" y="142" width="66" height="74" rx="10"/><rect x="260" y="142" width="62" height="74" rx="10"/></g>
+            <g fill="#cfd5d0"><rect x="48" y="152" width="30" height="6" rx="3"/><rect x="122" y="152" width="30" height="6" rx="3"/><rect x="196" y="152" width="30" height="6" rx="3"/><rect x="270" y="152" width="30" height="6" rx="3"/></g>
+            <g fill="#f6b73c"><circle cx="71" cy="182" r="9"/><circle cx="145" cy="182" r="9" fill="#9ccfd3"/><circle cx="219" cy="182" r="9" fill="#9ccfd3"/><circle cx="291" cy="182" r="9" fill="#f6b73c"/></g>
+          </g></svg>
+        <figcaption>Safari opens with your search, and Pingpal checks that it's really open.</figcaption>
+      </figure>
+      <figure class="printer-card" data-os="win" hidden style="margin:0">
+        <div class="m user ask-bubble">Open PowerPoint and start a new presentation.</div>
+        <svg viewBox="0 0 360 250" width="100%" style="max-width:400px" role="img" aria-label="Illustration of a presentation app with a blank slide"><defs><filter id="shS" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#14202b" flood-opacity=".18"/></filter></defs><g filter="url(#shS)">
+            <rect x="20" y="14" width="320" height="214" rx="14" fill="#fff" stroke="#cfd5d0"/>
+            <path d="M20 28a14 14 0 0 1 14-14h292a14 14 0 0 1 14 14v18H20z" fill="#d35230"/>
+            <text x="36" y="36" font-size="11" fill="#fff" font-weight="700" font-family="system-ui">Presentation1</text>
+            <rect x="20" y="46" width="320" height="22" fill="#f3f4f1"/>
+            <g fill="#cfd5d0"><rect x="34" y="53" width="30" height="8" rx="4"/><rect x="72" y="53" width="30" height="8" rx="4"/><rect x="110" y="53" width="30" height="8" rx="4"/></g>
+            <rect x="20" y="68" width="62" height="160" fill="#f7f8f6"/>
+            <rect x="30" y="80" width="42" height="28" rx="3" fill="#fff" stroke="#d35230" stroke-width="2"/>
+            <rect x="30" y="118" width="42" height="28" rx="3" fill="#fff" stroke="#dfe3df"/>
+            <rect x="96" y="80" width="230" height="138" rx="4" fill="#fff" stroke="#dfe3df"/>
+            <rect x="124" y="124" width="174" height="14" rx="5" fill="#dfe3df"/>
+            <rect x="148" y="146" width="126" height="9" rx="4" fill="#eef0ec"/>
+            <text x="211" y="112" font-size="11" text-anchor="middle" fill="#5d6b76" font-family="system-ui">Click to add title</text>
+          </g></svg>
+        <figcaption>PowerPoint opens with a blank presentation, ready for your first slide.</figcaption>
+      </figure>
+      <figure class="printer-card" style="margin:0">
+        <div class="m user ask-bubble">Remind me at 5pm to pick up the parcel.</div>
+        <svg viewBox="0 0 360 250" width="100%" style="max-width:400px" role="img" aria-label="Illustration of a reminder notification"><defs><filter id="shR" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#14202b" flood-opacity=".18"/></filter></defs><rect x="10" y="10" width="340" height="230" rx="16" fill="#d9eef0"/>
+          <rect x="10" y="10" width="340" height="230" rx="16" fill="url(#wall)" opacity=".5"/>
+          <defs><linearGradient id="wall" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bfe6e3"/><stop offset="1" stop-color="#f5f4ef"/></linearGradient></defs>
+          <g filter="url(#shR)">
+            <rect x="40" y="70" width="280" height="96" rx="18" fill="#fff" stroke="#dfe3df"/>
+            <rect x="58" y="88" width="38" height="38" rx="10" fill="#fdf0d5"/>
+            <path d="M77 96a10 10 0 0 0-10 10v8l-4 6h28l-4-6v-8a10 10 0 0 0-10-10zM72 124a5 5 0 0 0 10 0z" fill="#c27803"/>
+            <text x="108" y="99" font-size="11.5" fill="#5d6b76" font-weight="700" font-family="system-ui">REMINDER · 5:00 PM</text>
+            <text x="108" y="120" font-size="16" fill="#14202b" font-weight="700" font-family="system-ui">Pick up the parcel</text>
+            <text x="108" y="140" font-size="12" fill="#5d6b76" font-family="system-ui">Set by Pingpal</text>
+            <g><rect x="204" y="176" width="116" height="0" /></g>
+          </g>
+          <g transform="translate(86,186)"><rect width="188" height="26" rx="13" fill="#dcf2e4"/><text x="94" y="17.5" font-size="12" text-anchor="middle" fill="#1f8a4c" font-weight="700" font-family="system-ui">✓ Reminder set</text></g></svg>
+        <figcaption>The reminder is saved at once. At 5:00 PM it pops up with a sound.</figcaption>
+      </figure>
+    </div>
+  </section>
+</div>
+
+<div class="wrap" id="how">
+  <section class="how">
+    <h2>Ask it to print. Then pick up the page.</h2>
+    <p class="lead">Tell Pingpal what to print. It finds the file, checks with you once, sends it to your printer and confirms the job went through.</p>
+    <div class="flow">
+      <div class="win">
+        <div class="win-bar"><span class="dot" style="background:#ff5f57"></span><span class="dot" style="background:#febc2e"></span><span class="dot" style="background:#28c840"></span><span class="t">Pingpal</span></div>
+        <div class="chat">
+          <div class="m user">Print my boarding pass from Downloads.</div>
+          <div class="m bot ask">I found “Boarding-Pass-YEG.pdf”. I'll print it on <b>HP OfficeJet</b>. OK?
+            <div class="btns"><span class="pill go">Yes, go ahead.</span><span class="pill">No thanks</span></div></div>
+          <div class="m user">Yes, go ahead.</div>
+          <div class="m bot">Sent to your HP OfficeJet. The job is printing now.<div class="chip">✓ Print job confirmed</div></div>
+        </div>
+      </div>
+      <div class="arrow">&rarr;</div>
+      <figure class="printer-card" style="margin:0">
+        <svg viewBox="0 0 360 300" width="100%" style="max-width:380px" role="img" aria-label="Illustration of a printer with a page coming out">
+          <defs>
+            <linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e6e9e5"/></linearGradient>
+            <filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="10" stdDeviation="9" flood-color="#14202b" flood-opacity=".18"/></filter>
+          </defs>
+          <ellipse cx="180" cy="278" rx="140" ry="12" fill="#14202b" opacity=".07"/>
+          <!-- paper tray at back -->
+          <rect x="92" y="44" width="176" height="46" rx="5" fill="#fff" stroke="#cfd5d0"/>
+          <!-- body -->
+          <g filter="url(#sh)">
+            <rect x="40" y="86" width="280" height="118" rx="22" fill="url(#body)" stroke="#cfd5d0"/>
+            <rect x="40" y="86" width="280" height="30" rx="22" fill="#fff" opacity=".7"/>
+          </g>
+          <rect x="62" y="134" width="236" height="12" rx="6" fill="#2a3640"/>
+          <circle cx="288" cy="104" r="5" fill="#1f8a4c"/>
+          <rect x="62" y="98" width="62" height="16" rx="8" fill="#d9eef0"/>
+          <text x="93" y="110" font-size="10" text-anchor="middle" fill="#0e7c86" font-weight="700" font-family="system-ui">Printing…</text>
+          <!-- page coming out -->
+          <g>
+            <rect x="96" y="140" width="168" height="130" rx="4" fill="#fff" stroke="#cfd5d0"/>
+            <rect x="112" y="158" width="64" height="9" rx="3" fill="#0e7c86"/>
+            <rect x="112" y="176" width="136" height="6" rx="3" fill="#cfd5d0"/>
+            <rect x="112" y="190" width="120" height="6" rx="3" fill="#cfd5d0"/>
+            <rect x="112" y="204" width="136" height="6" rx="3" fill="#cfd5d0"/>
+            <rect x="112" y="224" width="52" height="30" rx="4" fill="#14202b"/>
+            <g fill="#fff"><rect x="118" y="230" width="3" height="18"/><rect x="124" y="230" width="2" height="18"/><rect x="130" y="230" width="4" height="18"/><rect x="138" y="230" width="2" height="18"/><rect x="144" y="230" width="3" height="18"/><rect x="151" y="230" width="2" height="18"/><rect x="157" y="230" width="3" height="18"/></g>
+            <circle cx="226" cy="240" r="14" fill="#dcf2e4"/><path d="M219 240l5 5 9-10" stroke="#1f8a4c" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+        </svg>
+        <figcaption>Your page comes out of the printer, confirmed by Pingpal.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="feat">
+    <h2>An assistant that actually does things</h2>
+    <div class="cards">
+      <div class="card"><div class="ic">✦</div><h3>Does every part of a request</h3><p>“Open Notes, then email Sam and remind me at 3.” Pingpal handles each step and tells you what happened.</p></div>
+      <div class="card"><div class="ic">⛨</div><h3>Asks before it changes anything</h3><p>Opening and drafting are instant. Printing, closing apps and deleting always ask first, in plain words.</p></div>
+      <div class="card"><div class="ic">⟳</div><h3>Remembers and keeps learning</h3><p>It remembers your earlier chats and notes, and keeps track of what it couldn't do yet so it can try again.</p></div>
+    </div>
+  </section>
+
+  <section class="final">
+    <h2>Ready when you are.</h2>
+    <a class="btn primary open-chat" href="/?view=app">Open chat &rarr;</a>
+  </section>
+  <footer>Pingpal · made in Edmonton, Alberta</footer>
+</div>
+
+<script>
+// Keep the window type (app / widget) when moving from this page into the chat.
+(function () {
+  var win = /Win/i.test(navigator.platform || '') || /Windows/i.test(navigator.userAgent || '');
+  document.querySelectorAll('[data-os]').forEach(function (el) { el.hidden = (el.getAttribute('data-os') === 'win') !== win; });
+})();
+(function () {
+  var q = new URLSearchParams(location.search); q.set('view', 'app');
+  document.querySelectorAll('.open-chat').forEach(function (a) { a.setAttribute('href', '/?' + q.toString()); });
+})();
+</script>
+</body>
+</html>

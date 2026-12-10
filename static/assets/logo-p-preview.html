@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pingpal P Logo Options</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e1e1e 0%, #252526 100%);
+            color: #e0e0e0;
+            padding: 40px 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #4ec9b0;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+            text-shadow: 0 0 10px rgba(78, 201, 176, 0.5);
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #cccccc;
+            margin-bottom: 40px;
+            font-size: 1.1em;
+        }
+        
+        .logo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .logo-card {
+            background: #252526;
+            border: 2px solid #3c3c3c;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .logo-card:hover {
+            border-color: #4ec9b0;
+            box-shadow: 0 0 20px rgba(78, 201, 176, 0.3);
+            transform: translateY(-5px);
+        }
+        
+        .logo-card.selected {
+            border-color: #4ec9b0;
+            box-shadow: 0 0 25px rgba(78, 201, 176, 0.5);
+            background: rgba(78, 201, 176, 0.1);
+        }
+        
+        .logo-preview {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto 20px;
+            background: #1e1e1e;
+            border-radius: 10px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .logo-preview svg {
+            width: 100%;
+            height: 100%;
+        }
+        
+        .logo-title {
+            color: #4ec9b0;
+            font-size: 1.3em;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .logo-description {
+            color: #cccccc;
+            font-size: 0.95em;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        
+        .logo-theme {
+            color: #007acc;
+            font-size: 0.85em;
+            font-style: italic;
+        }
+        
+        .preview-section {
+            background: #252526;
+            border: 2px solid #3c3c3c;
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 40px;
+            text-align: center;
+        }
+        
+        .preview-title {
+            color: #4ec9b0;
+            font-size: 1.5em;
+            margin-bottom: 20px;
+        }
+        
+        .preview-logo {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto;
+            background: #1e1e1e;
+            border-radius: 10px;
+            padding: 15px;
+        }
+        
+        .preview-logo svg {
+            width: 100%;
+            height: 100%;
+        }
+        
+        .select-btn {
+            background: #4ec9b0;
+            color: #ffffff;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 10px rgba(78, 201, 176, 0.3);
+        }
+        
+        .select-btn:hover {
+            background: #3db89a;
+            box-shadow: 0 0 15px rgba(78, 201, 176, 0.5);
+            transform: scale(1.05);
+        }
+        
+        .selected-badge {
+            display: inline-block;
+            background: #4ec9b0;
+            color: #ffffff;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            margin-top: 10px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎨 Pingpal "P" Logo Options</h1>
+        <p class="subtitle">Choose the "P" logo that best represents Pingpal's identity</p>
+        
+        <div class="logo-grid">
+            <!-- Option 1: Bold Modern P -->
+            <div class="logo-card" data-option="1">
+                <div class="logo-preview">
+                    <object data="logo-p-option-1.svg" type="image/svg+xml"></object>
+                </div>
+                <div class="logo-title">Bold Modern P</div>
+                <div class="logo-description">
+                    A bold, rounded "P" with tech accent dots. Clean and modern design that's instantly recognizable. Perfect for a professional IT support brand.
+                </div>
+                <div class="logo-theme">Theme: Modern & Bold</div>
+                <button class="select-btn" onclick="selectLogo(1)">Select This Logo</button>
+            </div>
+            
+            <!-- Option 2: Sleek P with Circuit Lines -->
+            <div class="logo-card" data-option="2">
+                <div class="logo-preview">
+                    <object data="logo-p-option-2.svg" type="image/svg+xml"></object>
+                </div>
+                <div class="logo-title">Sleek P with Circuit Lines</div>
+                <div class="logo-description">
+                    Angular "P" design with circuit line accents. Represents technology and connectivity. Sleek and professional with a tech-forward feel.
+                </div>
+                <div class="logo-theme">Theme: Tech & Connectivity</div>
+                <button class="select-btn" onclick="selectLogo(2)">Select This Logo</button>
+            </div>
+            
+            <!-- Option 3: P with Arrow -->
+            <div class="logo-card" data-option="3">
+                <div class="logo-preview">
+                    <object data="logo-p-option-3.svg" type="image/svg+xml"></object>
+                </div>
+                <div class="logo-title">P with Arrow</div>
+                <div class="logo-description">
+                    Bold "P" with an arrow accent representing progress and forward movement. Shows Pingpal as a solution that moves things forward and fixes issues.
+                </div>
+                <div class="logo-theme">Theme: Progress & Forward Movement</div>
+                <button class="select-btn" onclick="selectLogo(3)">Select This Logo</button>
+            </div>
+            
+            <!-- Option 4: Minimalist P -->
+            <div class="logo-card" data-option="4">
+                <div class="logo-preview">
+                    <object data="logo-p-option-4.svg" type="image/svg+xml"></object>
+                </div>
+                <div class="logo-title">Minimalist P with Glow</div>
+                <div class="logo-description">
+                    Clean, minimalist "P" with a strong glow effect. Simple yet elegant, perfect for a modern AI tool. The glow represents energy and activity.
+                </div>
+                <div class="logo-theme">Theme: Minimalist & Elegant</div>
+                <button class="select-btn" onclick="selectLogo(4)">Select This Logo</button>
+            </div>
+            
+            <!-- Option 5: 3D P -->
+            <div class="logo-card" data-option="5">
+                <div class="logo-preview">
+                    <object data="logo-p-option-5.svg" type="image/svg+xml"></object>
+                </div>
+                <div class="logo-title">3D P with Tech Elements</div>
+                <div class="logo-description">
+                    "P" with a 3D shadow effect and tech accent nodes. Adds depth and dimension, making it stand out. Professional and eye-catching.
+                </div>
+                <div class="logo-theme">Theme: 3D & Dimensional</div>
+                <button class="select-btn" onclick="selectLogo(5)">Select This Logo</button>
+            </div>
+        </div>
+        
+        <div class="preview-section">
+            <div class="preview-title">Selected Logo Preview</div>
+            <div class="preview-logo" id="preview-logo">
+                <p style="color: #666;">Select a logo to preview</p>
+            </div>
+            <div id="selected-badge" style="display: none;">
+                <span class="selected-badge">✓ Selected</span>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        let selectedLogo = null;
+        
+        function selectLogo(option) {
+            // Remove previous selection
+            document.querySelectorAll('.logo-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            
+            // Add selection to clicked card
+            const card = document.querySelector(`[data-option="${option}"]`);
+            card.classList.add('selected');
+            
+            selectedLogo = option;
+            
+            // Update preview
+            const previewLogo = document.getElementById('preview-logo');
+            const logoFile = `logo-p-option-${option}.svg`;
+            previewLogo.innerHTML = `<object data="${logoFile}" type="image/svg+xml"></object>`;
+            
+            // Show badge
+            document.getElementById('selected-badge').style.display = 'block';
+            
+            console.log(`Selected P logo option ${option}`);
+        }
+    </script>
+</body>
+</html>
+
+
+
+
+
+

@@ -1,0 +1,68 @@
+<!-- Option 5: Pulse/Wave Theme - Represents active monitoring, real-time support, energy -->
+<svg width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="pulseGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#007acc;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#4ec9b0;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#0e639c;stop-opacity:1" />
+    </linearGradient>
+    <filter id="pulseGlow">
+      <feGaussianBlur stdDeviation="5" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  
+  <!-- Central circle -->
+  <circle cx="100" cy="100" r="40" fill="url(#pulseGradient)" filter="url(#pulseGlow)" stroke="#ffffff" stroke-width="2"/>
+  <circle cx="100" cy="100" r="30" fill="rgba(255,255,255,0.2)"/>
+  <circle cx="100" cy="100" r="15" fill="#ffffff" opacity="0.8"/>
+  
+  <!-- Pulse waves radiating outward -->
+  <circle cx="100" cy="100" r="50" fill="none" stroke="#4ec9b0" stroke-width="2" opacity="0.4">
+    <animate attributeName="r" from="50" to="70" dur="2s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" from="0.4" to="0" dur="2s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="100" cy="100" r="50" fill="none" stroke="#007acc" stroke-width="2" opacity="0.4">
+    <animate attributeName="r" from="50" to="70" dur="2s" begin="0.5s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" from="0.4" to="0" dur="2s" begin="0.5s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="100" cy="100" r="50" fill="none" stroke="#4ec9b0" stroke-width="2" opacity="0.4">
+    <animate attributeName="r" from="50" to="70" dur="2s" begin="1s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" from="0.4" to="0" dur="2s" begin="1s" repeatCount="indefinite"/>
+  </circle>
+  
+  <!-- Signal bars (represents monitoring/scanning) -->
+  <rect x="60" y="80" width="8" height="20" rx="4" fill="#4ec9b0" filter="url(#pulseGlow)" opacity="0.9">
+    <animate attributeName="height" from="20" to="30" dur="1.5s" repeatCount="indefinite"/>
+  </rect>
+  <rect x="72" y="75" width="8" height="30" rx="4" fill="#4ec9b0" filter="url(#pulseGlow)" opacity="0.9">
+    <animate attributeName="height" from="30" to="40" dur="1.5s" begin="0.2s" repeatCount="indefinite"/>
+  </rect>
+  <rect x="84" y="70" width="8" height="40" rx="4" fill="#007acc" filter="url(#pulseGlow)" opacity="0.9">
+    <animate attributeName="height" from="40" to="50" dur="1.5s" begin="0.4s" repeatCount="indefinite"/>
+  </rect>
+  <rect x="96" y="65" width="8" height="50" rx="4" fill="#007acc" filter="url(#pulseGlow)" opacity="0.9">
+    <animate attributeName="height" from="50" to="60" dur="1.5s" begin="0.6s" repeatCount="indefinite"/>
+  </rect>
+  <rect x="108" y="70" width="8" height="40" rx="4" fill="#007acc" filter="url(#pulseGlow)" opacity="0.9">
+    <animate attributeName="height" from="40" to="50" dur="1.5s" begin="0.4s" repeatCount="indefinite"/>
+  </rect>
+  <rect x="120" y="75" width="8" height="30" rx="4" fill="#4ec9b0" filter="url(#pulseGlow)" opacity="0.9">
+    <animate attributeName="height" from="30" to="40" dur="1.5s" begin="0.2s" repeatCount="indefinite"/>
+  </rect>
+  <rect x="132" y="80" width="8" height="20" rx="4" fill="#4ec9b0" filter="url(#pulseGlow)" opacity="0.9">
+    <animate attributeName="height" from="20" to="30" dur="1.5s" repeatCount="indefinite"/>
+  </rect>
+  
+  <!-- Bottom accent -->
+  <rect x="85" y="130" width="30" height="4" rx="2" fill="#4ec9b0" filter="url(#pulseGlow)" opacity="0.7"/>
+</svg>
+
+
+
+
+
+

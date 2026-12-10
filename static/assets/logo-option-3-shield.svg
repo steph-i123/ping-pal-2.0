@@ -1,0 +1,64 @@
+<!-- Option 3: Shield Theme - Represents protection, security, and reliability -->
+<svg width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="shieldGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#4ec9b0;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#007acc;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#0e639c;stop-opacity:1" />
+    </linearGradient>
+    <filter id="shieldGlow">
+      <feGaussianBlur stdDeviation="6" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  
+  <!-- Shield shape -->
+  <path d="M 100 30 
+           Q 60 30 60 60 
+           Q 60 90 80 120 
+           Q 90 150 100 170 
+           Q 110 150 120 120 
+           Q 140 90 140 60 
+           Q 140 30 100 30 Z" 
+        fill="url(#shieldGradient)" 
+        filter="url(#shieldGlow)"
+        stroke="#ffffff" 
+        stroke-width="2"/>
+  
+  <!-- Inner shield highlight -->
+  <path d="M 100 40 
+           Q 70 40 70 65 
+           Q 70 90 85 115 
+           Q 95 140 100 160 
+           Q 105 140 115 115 
+           Q 130 90 130 65 
+           Q 130 40 100 40 Z" 
+        fill="rgba(255,255,255,0.15)"/>
+  
+  <!-- Checkmark (represents fixing/solving) -->
+  <path d="M 75 100 L 90 115 L 125 80" 
+        fill="none" 
+        stroke="#ffffff" 
+        stroke-width="6" 
+        stroke-linecap="round" 
+        stroke-linejoin="round"
+        opacity="0.9"/>
+  
+  <!-- Tech accent lines -->
+  <line x1="100" y1="50" x2="100" y2="70" stroke="rgba(255,255,255,0.4)" stroke-width="2"/>
+  <line x1="85" y1="85" x2="115" y2="85" stroke="rgba(255,255,255,0.3)" stroke-width="1.5"/>
+  
+  <!-- Corner accents -->
+  <circle cx="100" cy="50" r="3" fill="#ffffff" opacity="0.8"/>
+  <circle cx="80" cy="70" r="2" fill="#4ec9b0" opacity="0.6"/>
+  <circle cx="120" cy="70" r="2" fill="#4ec9b0" opacity="0.6"/>
+</svg>
+
+
+
+
+
+

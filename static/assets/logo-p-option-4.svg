@@ -1,0 +1,55 @@
+<!-- P Logo Option 4: Minimalist P with Glow -->
+<svg width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="pGrad4" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#007acc;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#4ec9b0;stop-opacity:1" />
+    </linearGradient>
+    <filter id="pGlow4">
+      <feGaussianBlur stdDeviation="8" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="strongGlow4">
+      <feGaussianBlur stdDeviation="12" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  
+  <!-- Outer glow circle -->
+  <circle cx="100" cy="100" r="75" fill="url(#pGrad4)" opacity="0.2" filter="url(#strongGlow4)"/>
+  
+  <!-- P letter - Clean minimalist design -->
+  <!-- Main vertical stroke -->
+  <rect x="60" y="45" width="30" height="110" rx="15" fill="url(#pGrad4)" filter="url(#pGlow4)"/>
+  
+  <!-- Top horizontal bar -->
+  <rect x="60" y="45" width="85" height="30" rx="15" fill="url(#pGrad4)" filter="url(#pGlow4)"/>
+  
+  <!-- Right vertical stroke (P loop) -->
+  <rect x="141" y="45" width="30" height="85" rx="15" fill="url(#pGrad4)" filter="url(#pGlow4)"/>
+  
+  <!-- Bottom horizontal bar of P loop -->
+  <rect x="60" y="100" width="81" height="30" rx="15" fill="url(#pGrad4)" filter="url(#pGlow4)"/>
+  
+  <!-- Rounded corners -->
+  <circle cx="156" cy="60" r="15" fill="url(#pGrad4)" filter="url(#pGlow4)"/>
+  <circle cx="156" cy="115" r="15" fill="url(#pGrad4)" filter="url(#pGlow4)"/>
+  
+  <!-- Inner highlight for depth -->
+  <rect x="64" y="49" width="22" height="102" rx="11" fill="rgba(255,255,255,0.35)"/>
+  <rect x="64" y="49" width="77" height="22" rx="11" fill="rgba(255,255,255,0.35)"/>
+  <rect x="64" y="104" width="69" height="22" rx="11" fill="rgba(255,255,255,0.35)"/>
+  <rect x="145" y="49" width="22" height="77" rx="11" fill="rgba(255,255,255,0.35)"/>
+</svg>
+
+
+
+
+
+

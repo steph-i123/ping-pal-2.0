@@ -1,0 +1,188 @@
+{% extends "base.html" %}
+
+{% block title %}User Guide - Pingpal{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-lg-10 mx-auto">
+            <h1 class="mb-4" style="color: #ffffff;">
+                <i class="fas fa-book me-2" style="color: #4ec9b0;"></i>Pingpal User Guide
+            </h1>
+            <p class="lead mb-5" style="color: #cccccc;">
+                Learn how to get the most out of Pingpal - your personal AI IT support specialist
+            </p>
+
+            <!-- Quick Start -->
+            <div class="card mb-4" style="background: #252526; border: 1px solid #3c3c3c;">
+                <div class="card-header" style="background: #2d2d30; border-bottom: 1px solid #3c3c3c;">
+                    <h3 style="color: #4ec9b0; margin: 0;">
+                        <i class="fas fa-rocket me-2"></i>Quick Start
+                    </h3>
+                </div>
+                <div class="card-body" style="color: #cccccc;">
+                    <ol>
+                        <li class="mb-3">
+                            <strong style="color: #ffffff;">Sign Up:</strong> Create your account and choose your plan (Solo or Family)
+                        </li>
+                        <li class="mb-3">
+                            <strong style="color: #ffffff;">Start Chatting:</strong> Go to the Chat page and describe your IT issue in plain English
+                        </li>
+                        <li class="mb-3">
+                            <strong style="color: #ffffff;">Let Pingpal Fix It:</strong> Pingpal will automatically diagnose and fix your issue
+                        </li>
+                        <li class="mb-3">
+                            <strong style="color: #ffffff;">Review Results:</strong> Check your Dashboard to see your fix history and statistics
+                        </li>
+                    </ol>
+                </div>
+            </div>
+
+            <!-- How to Use -->
+            <div class="card mb-4" style="background: #252526; border: 1px solid #3c3c3c;">
+                <div class="card-header" style="background: #2d2d30; border-bottom: 1px solid #3c3c3c;">
+                    <h3 style="color: #4ec9b0; margin: 0;">
+                        <i class="fas fa-comments me-2"></i>How to Use Pingpal
+                    </h3>
+                </div>
+                <div class="card-body" style="color: #cccccc;">
+                    <div class="mb-4">
+                        <h5 style="color: #ffffff;">1. Describe Your Issue</h5>
+                        <p>Simply type your problem in the chat box. Examples:</p>
+                        <ul>
+                            <li>"My computer is running slow"</li>
+                            <li>"I can't connect to the internet"</li>
+                            <li>"My printer won't print"</li>
+                            <li>"I'm running out of disk space"</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <h5 style="color: #ffffff;">2. Pingpal Analyzes & Fixes</h5>
+                        <p>Pingpal will:</p>
+                        <ul>
+                            <li>Understand your issue using AI</li>
+                            <li>Run diagnostic commands to identify the problem</li>
+                            <li>Automatically execute fix commands</li>
+                            <li>Provide explanations of what was done</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <h5 style="color: #ffffff;">3. Review & Confirm</h5>
+                        <p>You'll see:</p>
+                        <ul>
+                            <li>What commands were run</li>
+                            <li>Explanations of each action</li>
+                            <li>Results and success status</li>
+                            <li>Alternative solutions if needed</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Tools -->
+            <div class="card mb-4" style="background: #252526; border: 1px solid #3c3c3c;">
+                <div class="card-header" style="background: #2d2d30; border-bottom: 1px solid #3c3c3c;">
+                    <h3 style="color: #4ec9b0; margin: 0;">
+                        <i class="fas fa-bolt me-2"></i>Quick Tools
+                    </h3>
+                </div>
+                <div class="card-body" style="color: #cccccc;">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <h5 style="color: #ffffff;"><i class="fas fa-stethoscope me-2" style="color: #4ec9b0;"></i>Diagnostic Scan</h5>
+                            <p>Click "Diagnose" to proactively scan your system for potential issues like low storage, high memory usage, outdated software, and network problems.</p>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <h5 style="color: #ffffff;"><i class="fas fa-info-circle me-2" style="color: #007acc;"></i>System Info</h5>
+                            <p>Get instant information about your operating system, hardware, and system resources.</p>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <h5 style="color: #ffffff;"><i class="fas fa-wifi me-2" style="color: #4ec9b0;"></i>Network Test</h5>
+                            <p>Test your internet connectivity and DNS resolution with one click.</p>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <h5 style="color: #ffffff;"><i class="fas fa-tasks me-2" style="color: #007acc;"></i>Process List</h5>
+                            <p>View all running processes and applications on your system.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Best Practices -->
+            <div class="card mb-4" style="background: #252526; border: 1px solid #3c3c3c;">
+                <div class="card-header" style="background: #2d2d30; border-bottom: 1px solid #3c3c3c;">
+                    <h3 style="color: #4ec9b0; margin: 0;">
+                        <i class="fas fa-lightbulb me-2"></i>Best Practices
+                    </h3>
+                </div>
+                <div class="card-body" style="color: #cccccc;">
+                    <ul>
+                        <li class="mb-2"><strong style="color: #ffffff;">Be Specific:</strong> The more details you provide, the better Pingpal can help. Instead of "it's broken," say "my internet connection keeps dropping."</li>
+                        <li class="mb-2"><strong style="color: #ffffff;">Use Natural Language:</strong> You don't need technical jargon. Just describe your problem as you would to a friend.</li>
+                        <li class="mb-2"><strong style="color: #ffffff;">Run Diagnostic Scans:</strong> Use the "Diagnose" button regularly to catch issues before they become problems.</li>
+                        <li class="mb-2"><strong style="color: #ffffff;">Check Your Dashboard:</strong> Review your fix history to see what's been resolved and track your success rate.</li>
+                        <li class="mb-2"><strong style="color: #ffffff;">Follow Up:</strong> If a fix doesn't work, tell Pingpal and it will try alternative solutions automatically.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Common Issues -->
+            <div class="card mb-4" style="background: #252526; border: 1px solid #3c3c3c;">
+                <div class="card-header" style="background: #2d2d30; border-bottom: 1px solid #3c3c3c;">
+                    <h3 style="color: #4ec9b0; margin: 0;">
+                        <i class="fas fa-list me-2"></i>Common Issues Pingpal Can Fix
+                    </h3>
+                </div>
+                <div class="card-body" style="color: #cccccc;">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <ul>
+                                <li>Slow computer performance</li>
+                                <li>Internet connectivity issues</li>
+                                <li>Wi-Fi connection problems</li>
+                                <li>Printer not working</li>
+                                <li>Low disk space</li>
+                                <li>High memory usage</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <ul>
+                                <li>Outdated software</li>
+                                <li>Application crashes</li>
+                                <li>Network configuration</li>
+                                <li>System updates</li>
+                                <li>Cache and temp file cleanup</li>
+                                <li>System optimization</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <div class="card mt-5" style="background: #252526; border: 1px solid #3c3c3c;">
+                <div class="card-body text-center">
+                    <h4 style="color: #4ec9b0;" class="mb-3">Ready to get started?</h4>
+                    <a href="{{ url_for('chat') }}" class="btn btn-primary me-2">
+                        <i class="fas fa-comments me-2"></i>Start Chatting
+                    </a>
+                    <a href="{{ url_for('help_center') }}" class="btn btn-outline-secondary me-2">
+                        <i class="fas fa-question-circle me-2"></i>Help Center
+                    </a>
+                    <a href="{{ url_for('dashboard') }}" class="btn btn-outline-secondary">
+                        <i class="fas fa-tachometer-alt me-2"></i>Dashboard
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+
+
+
+
+

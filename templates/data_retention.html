@@ -1,0 +1,156 @@
+{% extends "base.html" %}
+
+{% block title %}Data Retention Policy - Pingpal{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-lg-10 mx-auto">
+            <h1 class="mb-4" style="color: #ffffff;">Data Retention Policy</h1>
+            <p class="text-muted mb-4">Last Updated: {{ "now"|date }}</p>
+
+            <div class="card mb-4" style="background: #252526; border: 1px solid #3c3c3c; color: #cccccc;">
+                <div class="card-body">
+                    <h3 style="color: #4ec9b0;">Overview</h3>
+                    <p>This Data Retention Policy explains how long Pingpal retains your data and when it is deleted. We only retain data for as long as necessary to provide the Service and comply with legal obligations.</p>
+                </div>
+            </div>
+
+            <div class="card mb-4" style="background: #252526; border: 1px solid #3c3c3c; color: #cccccc;">
+                <div class="card-body">
+                    <h3 style="color: #4ec9b0;">Data Retention Periods</h3>
+                    
+                    <table class="table table-dark" style="background: #1e1e1e;">
+                        <thead>
+                            <tr>
+                                <th style="color: #4ec9b0;">Data Type</th>
+                                <th style="color: #4ec9b0;">Retention Period</th>
+                                <th style="color: #4ec9b0;">Reason</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Account Information</td>
+                                <td>While account is active + 30 days after deletion</td>
+                                <td>Service provision, account management</td>
+                            </tr>
+                            <tr>
+                                <td>Chat History</td>
+                                <td>90 days</td>
+                                <td>Support continuity, then automatically deleted</td>
+                            </tr>
+                            <tr>
+                                <td>Fix History</td>
+                                <td>1 year, then anonymized</td>
+                                <td>Analytics, then anonymized for aggregate statistics</td>
+                            </tr>
+                            <tr>
+                                <td>Payment Records</td>
+                                <td>7 years</td>
+                                <td>Legal requirement (tax, accounting, financial records)</td>
+                            </tr>
+                            <tr>
+                                <td>System Logs</td>
+                                <td>30 days</td>
+                                <td>Security monitoring, debugging</td>
+                            </tr>
+                            <tr>
+                                <td>Error Logs</td>
+                                <td>90 days</td>
+                                <td>Bug fixing, service improvement</td>
+                            </tr>
+                            <tr>
+                                <td>Session Data</td>
+                                <td>30 days of inactivity</td>
+                                <td>Session management, automatically cleaned</td>
+                            </tr>
+                            <tr>
+                                <td>Backup Data</td>
+                                <td>90 days after primary deletion</td>
+                                <td>Disaster recovery, then permanently deleted</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card mb-4" style="background: #252526; border: 1px solid #3c3c3c; color: #cccccc;">
+                <div class="card-body">
+                    <h3 style="color: #4ec9b0;">Automatic Deletion</h3>
+                    <p>We automatically delete data when:</p>
+                    <ul>
+                        <li><strong>Account Deletion:</strong> All account data is deleted within 30 days of account deletion request</li>
+                        <li><strong>Retention Period Expires:</strong> Data is automatically deleted after the retention period</li>
+                        <li><strong>Inactive Sessions:</strong> Session data is cleaned after 30 days of inactivity</li>
+                        <li><strong>Old Chat History:</strong> Chat messages older than 90 days are automatically purged</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card mb-4" style="background: #252526; border: 1px solid #3c3c3c; color: #cccccc;">
+                <div class="card-body">
+                    <h3 style="color: #4ec9b0;">Data Anonymization</h3>
+                    <p>Some data is anonymized rather than deleted:</p>
+                    <ul>
+                        <li><strong>Fix History:</strong> After 1 year, personal identifiers are removed, but aggregate statistics (success rates, issue types) are retained for analytics</li>
+                        <li><strong>Analytics Data:</strong> Usage statistics are anonymized and retained indefinitely for service improvement</li>
+                    </ul>
+                    <p>Anonymized data cannot be linked back to individual users.</p>
+                </div>
+            </div>
+
+            <div class="card mb-4" style="background: #252526; border: 1px solid #3c3c3c; color: #cccccc;">
+                <div class="card-body">
+                    <h3 style="color: #4ec9b0;">Legal Holds</h3>
+                    <p>We may retain data longer than the retention period if:</p>
+                    <ul>
+                        <li>Required by law or court order</li>
+                        <li>Subject to an ongoing legal investigation</li>
+                        <li>Necessary for legal defense or claims</li>
+                    </ul>
+                    <p>Data under legal hold will be retained until the legal matter is resolved.</p>
+                </div>
+            </div>
+
+            <div class="card mb-4" style="background: #252526; border: 1px solid #3c3c3c; color: #cccccc;">
+                <div class="card-body">
+                    <h3 style="color: #4ec9b0;">Your Rights</h3>
+                    <p>You have the right to:</p>
+                    <ul>
+                        <li><strong>Request Deletion:</strong> Request immediate deletion of your data (subject to legal requirements)</li>
+                        <li><strong>Request Export:</strong> Request a copy of your data before deletion</li>
+                        <li><strong>Modify Retention:</strong> Some data retention can be modified (e.g., deleting chat history early)</li>
+                    </ul>
+                    <p>To exercise these rights, contact us at [YOUR SUPPORT EMAIL] or use the account deletion feature in your dashboard.</p>
+                </div>
+            </div>
+
+            <div class="card mb-4" style="background: #252526; border: 1px solid #3c3c3c; color: #cccccc;">
+                <div class="card-body">
+                    <h3 style="color: #4ec9b0;">Backup Retention</h3>
+                    <p>We maintain backups for disaster recovery:</p>
+                    <ul>
+                        <li>Backups are retained for 90 days</li>
+                        <li>When you delete your account, your data is removed from backups within 90 days</li>
+                        <li>Backups are encrypted and stored securely</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card mb-4" style="background: #252526; border: 1px solid #3c3c3c; color: #cccccc;">
+                <div class="card-body">
+                    <h3 style="color: #4ec9b0;">Changes to This Policy</h3>
+                    <p>We may update this Data Retention Policy from time to time. Material changes will be communicated via email or through the Service. Continued use of the Service after changes constitutes acceptance of the updated policy.</p>
+                </div>
+            </div>
+
+            <div class="text-center mt-4 mb-5">
+                <a href="{{ url_for('index') }}" class="btn btn-primary me-2">Back to Home</a>
+                <a href="{{ url_for('privacy') }}" class="btn btn-outline-secondary me-2">Privacy Policy</a>
+                <a href="{{ url_for('help_center') }}" class="btn btn-outline-secondary">Help Center</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

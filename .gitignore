@@ -1,0 +1,17 @@
+# secrets and personal data: never commit these
+.env
+data/
+uploads/
+*.db
+*.sqlite3
+privacy.json
+profile.json
+# environments and caches
+.venv/
+venv/
+__pycache__/
+*.pyc
+.DS_Store
+# scratch
+test_results_*.json
+screenshots/

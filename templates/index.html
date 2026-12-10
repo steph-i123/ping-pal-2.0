@@ -1,0 +1,143 @@
+{% extends "base.html" %}
+
+{% block title %}Pingpal — Local IT help that actually fixes things{% endblock %}
+{% block body_class %}pp-landing{% endblock %}
+
+{% block content %}
+<section class="pp-hero" aria-label="Pingpal introduction">
+    <div class="pp-hero-bg" aria-hidden="true"></div>
+    <div class="pp-hero-inner">
+        <div class="pp-hero-copy">
+            <div class="pp-brand-lockup">
+                <img src="{{ url_for('static', filename='assets/logo.svg') }}?v=3" alt="">
+                <h1 class="pp-brand-name">Pingpal</h1>
+            </div>
+            <p class="pp-hero-headline">Local IT help that checks, explains, and fixes with your approval.</p>
+            <p class="pp-hero-sub">Describe what’s wrong. Pingpal runs safe diagnostics on your machine — no waiting on tickets, no silent cloud bills.</p>
+            <div class="pp-hero-actions">
+                <a href="{{ url_for('chat') }}" class="btn-pp-primary">Start chatting</a>
+                <a href="#how-it-works" class="btn-pp-ghost">See how it works</a>
+            </div>
+        </div>
+
+        <div class="pp-hero-visual" aria-hidden="true">
+            <div class="pp-product-mock">
+                <div class="pp-mock-top">
+                    <div class="pp-mock-top-left">
+                        <span class="pp-mock-dot"></span>
+                        Pingpal
+                    </div>
+                    <span class="pp-mock-badge">Local AI · Ready</span>
+                </div>
+                <div class="pp-mock-body">
+                    <div class="pp-mock-msg user">My computer is really slow and keeps freezing</div>
+                    <div class="pp-mock-msg bot">
+                        Checking memory usage shows whether RAM is nearly exhausted.<br><br>
+                        I can run <strong>check memory usage, check cpu usage</strong> — this only reads information. Would you like me to run it?
+                    </div>
+                </div>
+                <div class="pp-mock-input">yeah do it</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<hr class="pp-divider">
+
+<section class="pp-section" id="how-it-works">
+    <div class="pp-section-label">How it works</div>
+    <h2 class="pp-section-title">A clear fix loop, not an interview</h2>
+    <p class="pp-section-sub">Pingpal measures first when the issue is clear, asks one focused question when it isn’t, and always waits for approval before changing your system.</p>
+    <div class="pp-steps">
+        <article class="pp-step">
+            <h3>Describe the issue</h3>
+            <p>Use ordinary language — slow PC, no Wi‑Fi, disk full, printer offline.</p>
+        </article>
+        <article class="pp-step">
+            <h3>Approve a safe check</h3>
+            <p>Pingpal offers allowlisted diagnostics. Nothing system-changing runs without your say-so.</p>
+        </article>
+        <article class="pp-step">
+            <h3>Verify or DIY</h3>
+            <p>See what was found, try the next step, or get clear manual instructions if you decline.</p>
+        </article>
+    </div>
+</section>
+
+<hr class="pp-divider">
+
+<section class="pp-section">
+    <div class="pp-section-label">Common fixes</div>
+    <h2 class="pp-section-title">Start with something familiar</h2>
+    <p class="pp-section-sub">Any real IT snag — not just a demo script. Jump in and describe what’s broken.</p>
+    <div class="pp-issues">
+        <a class="pp-issue" href="{{ url_for('chat') }}">
+            <span class="pp-issue-title">Slow computer</span>
+            <span class="pp-issue-quote">“My laptop is mad slow and keeps freezing”</span>
+        </a>
+        <a class="pp-issue" href="{{ url_for('chat') }}">
+            <span class="pp-issue-title">No internet</span>
+            <span class="pp-issue-quote">“No internet on my computer but my phone works”</span>
+        </a>
+        <a class="pp-issue" href="{{ url_for('chat') }}">
+            <span class="pp-issue-title">No sound</span>
+            <span class="pp-issue-quote">“Headphones connected but I hear nothing”</span>
+        </a>
+        <a class="pp-issue" href="{{ url_for('chat') }}">
+            <span class="pp-issue-title">Bluetooth</span>
+            <span class="pp-issue-quote">“My Bluetooth mouse won’t stay connected”</span>
+        </a>
+        <a class="pp-issue" href="{{ url_for('chat') }}">
+            <span class="pp-issue-title">Disk almost full</span>
+            <span class="pp-issue-quote">“I’m running out of disk space”</span>
+        </a>
+        <a class="pp-issue" href="{{ url_for('chat') }}">
+            <span class="pp-issue-title">Printer offline</span>
+            <span class="pp-issue-quote">“My printer won’t print”</span>
+        </a>
+    </div>
+</section>
+
+<hr class="pp-divider">
+
+<section class="pp-section">
+    <div class="pp-trust">
+        <div>
+            <div class="pp-section-label">Why Pingpal</div>
+            <h2 class="pp-section-title">Built for trust on your machine</h2>
+            <p class="pp-section-sub">Professional support energy without pretending to be magic. Local by default. Clear when something needs you.</p>
+        </div>
+        <ul class="pp-trust-list">
+            <li>
+                <span class="pp-trust-mark"><i class="fas fa-check"></i></span>
+                <div>
+                    <strong>Local-first AI</strong>
+                    <span>Runs with Ollama on your computer. Paid cloud stays off unless you enable it.</span>
+                </div>
+            </li>
+            <li>
+                <span class="pp-trust-mark"><i class="fas fa-check"></i></span>
+                <div>
+                    <strong>Allowlisted actions</strong>
+                    <span>Only approved diagnostics and safe fixes — no arbitrary shell from the model.</span>
+                </div>
+            </li>
+            <li>
+                <span class="pp-trust-mark"><i class="fas fa-check"></i></span>
+                <div>
+                    <strong>You stay in control</strong>
+                    <span>Approve before changes. Decline and get detailed DIY steps instead.</span>
+                </div>
+            </li>
+        </ul>
+    </div>
+</section>
+
+<div class="pp-cta-band">
+    <div>
+        <h2>Ready when your computer isn’t</h2>
+        <p>Open chat and tell Pingpal what’s going wrong.</p>
+    </div>
+    <a href="{{ url_for('chat') }}" class="btn-pp-primary">Open Pingpal chat</a>
+</div>
+{% endblock %}

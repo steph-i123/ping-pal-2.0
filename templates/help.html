@@ -1,0 +1,204 @@
+{% extends "base.html" %}
+
+{% block title %}Help Center - Pingpal{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-lg-10 mx-auto">
+            <h1 class="mb-4" style="color: #ffffff;">
+                <i class="fas fa-question-circle me-2" style="color: #4ec9b0;"></i>Help Center
+            </h1>
+            <p class="lead mb-5" style="color: #cccccc;">
+                Find answers to common questions and learn how to get the most out of Pingpal
+            </p>
+
+            <!-- Search Bar -->
+            <div class="card mb-4" style="background: #252526; border: 1px solid #3c3c3c;">
+                <div class="card-body">
+                    <div class="input-group">
+                        <span class="input-group-text" style="background: #2d2d30; border: 1px solid #3c3c3c; color: #cccccc;">
+                            <i class="fas fa-search"></i>
+                        </span>
+                        <input type="text" class="form-control" id="faq-search" placeholder="Search for help..." 
+                               style="background: #1e1e1e; border: 1px solid #3c3c3c; color: #ffffff;">
+                    </div>
+                </div>
+            </div>
+
+            <!-- FAQ Categories -->
+            <div class="accordion" id="faqAccordion">
+                <!-- Getting Started -->
+                <div class="accordion-item mb-3" style="background: #252526; border: 1px solid #3c3c3c;">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#gettingStarted" 
+                                style="background: #2d2d30; color: #ffffff; border: none;">
+                            <i class="fas fa-rocket me-2" style="color: #4ec9b0;"></i>Getting Started
+                        </button>
+                    </h2>
+                    <div id="gettingStarted" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body" style="background: #252526; color: #cccccc;">
+                            <div class="mb-3">
+                                <h5 style="color: #4ec9b0;">How do I get started with Pingpal?</h5>
+                                <p>Simply sign up for an account, choose your plan (Solo or Family), and start chatting! Pingpal will automatically detect your operating system and help you fix IT issues.</p>
+                            </div>
+                            <div class="mb-3">
+                                <h5 style="color: #4ec9b0;">What makes Pingpal different from other IT support tools?</h5>
+                                <p>Pingpal doesn't just diagnose problems - it <strong>automatically fixes them</strong>. No waiting for help desk tickets or searching forums. Just describe your issue and Pingpal handles it instantly.</p>
+                            </div>
+                            <div class="mb-3">
+                                <h5 style="color: #4ec9b0;">Do I need technical knowledge to use Pingpal?</h5>
+                                <p>Not at all! Pingpal is designed for everyone. Just describe your problem in plain English, and Pingpal will understand and fix it automatically.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- How It Works -->
+                <div class="accordion-item mb-3" style="background: #252526; border: 1px solid #3c3c3c;">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#howItWorks" 
+                                style="background: #2d2d30; color: #ffffff; border: none;">
+                            <i class="fas fa-cogs me-2" style="color: #007acc;"></i>How It Works
+                        </button>
+                    </h2>
+                    <div id="howItWorks" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body" style="background: #252526; color: #cccccc;">
+                            <div class="mb-3">
+                                <h5 style="color: #4ec9b0;">How does Pingpal automatically fix issues?</h5>
+                                <p>Pingpal uses advanced AI (GPT-4o) to understand your problem, then executes safe system commands to fix it automatically. All commands are whitelisted and secure.</p>
+                            </div>
+                            <div class="mb-3">
+                                <h5 style="color: #4ec9b0;">What if a fix doesn't work?</h5>
+                                <p>Pingpal is smart enough to detect failures and try alternative solutions. If automatic fixes don't work, Pingpal will provide step-by-step manual instructions.</p>
+                            </div>
+                            <div class="mb-3">
+                                <h5 style="color: #4ec9b0;">Is it safe to let Pingpal run commands on my computer?</h5>
+                                <p>Yes! Pingpal only uses whitelisted, safe diagnostic and fix commands. All commands are validated for security before execution, and dangerous operations are blocked.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Features -->
+                <div class="accordion-item mb-3" style="background: #252526; border: 1px solid #3c3c3c;">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#features" 
+                                style="background: #2d2d30; color: #ffffff; border: none;">
+                            <i class="fas fa-star me-2" style="color: #4ec9b0;"></i>Features
+                        </button>
+                    </h2>
+                    <div id="features" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body" style="background: #252526; color: #cccccc;">
+                            <div class="mb-3">
+                                <h5 style="color: #4ec9b0;">What is the Diagnostic Scan feature?</h5>
+                                <p>The Diagnostic Scan proactively checks your system for common issues like low storage, high memory usage, outdated software, and network problems. Click "Diagnose" in the Quick Tools section to run a scan.</p>
+                            </div>
+                            <div class="mb-3">
+                                <h5 style="color: #4ec9b0;">Can I see my fix history?</h5>
+                                <p>Yes! Visit your Dashboard to see all your fix history, success rates, and statistics. You can track which issues were resolved and when.</p>
+                            </div>
+                            <div class="mb-3">
+                                <h5 style="color: #4ec9b0;">What operating systems does Pingpal support?</h5>
+                                <p>Pingpal supports Windows, macOS, and Linux. It automatically detects your OS and provides appropriate commands and fixes.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Plans & Billing -->
+                <div class="accordion-item mb-3" style="background: #252526; border: 1px solid #3c3c3c;">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#plans" 
+                                style="background: #2d2d30; color: #ffffff; border: none;">
+                            <i class="fas fa-credit-card me-2" style="color: #007acc;"></i>Plans & Billing
+                        </button>
+                    </h2>
+                    <div id="plans" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body" style="background: #252526; color: #cccccc;">
+                            <div class="mb-3">
+                                <h5 style="color: #4ec9b0;">What's the difference between Solo and Family plans?</h5>
+                                <p><strong>Pingpal Solo:</strong> Single user, unlimited fixes, priority support ($4.99/month)<br>
+                                <strong>Pingpal Family:</strong> Up to 7 users, unlimited fixes, family dashboard, priority support ($9.99/month)</p>
+                            </div>
+                            <div class="mb-3">
+                                <h5 style="color: #4ec9b0;">Can I upgrade or downgrade my plan?</h5>
+                                <p>Yes! Visit your Dashboard and click "Upgrade Plan" to change your subscription. Changes take effect immediately.</p>
+                            </div>
+                            <div class="mb-3">
+                                <h5 style="color: #4ec9b0;">How do I add family members?</h5>
+                                <p>If you're on the Family plan, go to your Dashboard and click "Add Family Member". You'll get an invite code to share with them.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Troubleshooting -->
+                <div class="accordion-item mb-3" style="background: #252526; border: 1px solid #3c3c3c;">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#troubleshooting" 
+                                style="background: #2d2d30; color: #ffffff; border: none;">
+                            <i class="fas fa-tools me-2" style="color: #4ec9b0;"></i>Troubleshooting
+                        </button>
+                    </h2>
+                    <div id="troubleshooting" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body" style="background: #252526; color: #cccccc;">
+                            <div class="mb-3">
+                                <h5 style="color: #4ec9b0;">Pingpal says I have no internet, but I do. What's wrong?</h5>
+                                <p>This can happen if network commands are still running. Pingpal will automatically detect when connectivity is restored. Try running a diagnostic scan to verify your connection.</p>
+                            </div>
+                            <div class="mb-3">
+                                <h5 style="color: #4ec9b0;">A command failed. What should I do?</h5>
+                                <p>Pingpal will automatically try alternative solutions. If all automatic fixes fail, Pingpal will provide manual step-by-step instructions. You can also try rephrasing your issue.</p>
+                            </div>
+                            <div class="mb-3">
+                                <h5 style="color: #4ec9b0;">I'm being asked for my password. Is this safe?</h5>
+                                <p>Yes! Some fixes require administrator privileges (especially on macOS). Your password is encrypted and stored temporarily in memory only, then automatically cleared after use.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact Support -->
+            <div class="card mt-5" style="background: #252526; border: 1px solid #3c3c3c;">
+                <div class="card-body text-center">
+                    <h4 style="color: #4ec9b0;" class="mb-3">Still need help?</h4>
+                    <p style="color: #cccccc;" class="mb-3">Can't find what you're looking for? We're here to help!</p>
+                    <a href="{{ url_for('chat') }}" class="btn btn-primary me-2">
+                        <i class="fas fa-comments me-2"></i>Chat with Pingpal
+                    </a>
+                    <a href="{{ url_for('dashboard') }}" class="btn btn-outline-secondary">
+                        <i class="fas fa-tachometer-alt me-2"></i>Go to Dashboard
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// FAQ Search functionality
+document.getElementById('faq-search').addEventListener('input', function(e) {
+    const searchTerm = e.target.value.toLowerCase();
+    const accordionItems = document.querySelectorAll('.accordion-item');
+    
+    accordionItems.forEach(item => {
+        const text = item.textContent.toLowerCase();
+        if (text.includes(searchTerm) || searchTerm === '') {
+            item.style.display = '';
+        } else {
+            item.style.display = 'none';
+        }
+    });
+});
+</script>
+{% endblock %}
+
+
+
+
+
+
