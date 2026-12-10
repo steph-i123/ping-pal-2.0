@@ -37,7 +37,7 @@ Built with Python (Flask, Flask-SocketIO, SQLite) and pywebview for the native w
 
 
 
-## Run it
+## Download installation 
 
 Click code on then select download zip
 Requires Python 3.9+.
