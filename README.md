@@ -28,6 +28,15 @@ Built with Python (Flask, Flask-SocketIO, SQLite) and pywebview for the native w
 - Data files created owner-only
 - Designed with Alberta PIPA and federal PIPEDA in mind. This is not legal advice, and a real release needs a lawyer-reviewed privacy policy and terms.
 
+
+## Application screenshots
+
+<img width="2560" height="1600" alt="03-print-job-confirmed" src="https://github.com/user-attachments/assets/8da4dcb3-8dd2-4240-a63f-0efa56b66688" />  <img width="2560" height="1600" alt="06-reminders" src="https://github.com/user-attachments/assets/fbbee9d4-b630-4db2-83d5-905d7b5706db" />. <img width="2560" height="1600" alt="01-opens-apps-and-drafts-email" src="https://github.com/user-attachments/assets/2ff4cb74-a2d8-4e5d-9aa6-64b59e22a1e3" />  <img width="2560" height="1600" alt="07-activity-log" src="https://github.com/user-attachments/assets/9a1086f8-afe9-4d64-bc5e-5597018ee7eb" />
+
+
+
+
+
 ## Run it
 
 Requires Python 3.9+.
